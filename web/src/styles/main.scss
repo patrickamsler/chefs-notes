@@ -1,17 +1,13 @@
-@use "tokens";
+// Only what several components share. The styles of one component or page are next to it.
+// main.tsx loads this file first, so that components can override it.
+@use "theme";
 @use "base";
-@use "components/app";
-@use "components/button"; // before the components that resize buttons
-@use "components/app-bar";
-@use "components/icon";
-@use "components/search";
-@use "components/breadcrumb";
-@use "components/card";
-@use "components/tag";
-@use "components/empty-state";
-@use "components/recipe-header";
-@use "components/ingredients";
-@use "components/steps";
-@use "components/cooking";
-@use "components/timer";
-@use "components/file-error";
+@use "button";
+@use "icon";
+@use "card";
+@use "tag";
+
+// For components that don't exist yet. Move each next to its component once that is built.
+@use "search";
+@use "cooking";
+@use "timer";

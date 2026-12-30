@@ -1,25 +1,4 @@
-@use "../tokens" as t;
-@use "../mixins" as m;
-
-.card {
-  overflow: hidden;
-  background: var(--kn-card);
-  border-radius: t.$radius-card;
-  box-shadow: t.$shadow-card;
-  color: var(--kn-text);
-}
-
-.card-grid {
-  display: grid;
-  gap: 24px;
-  grid-auto-rows: 1fr; // all cards have the same height
-  grid-template-columns: minmax(0, 1fr);
-
-  @include m.desktop {
-    gap: 32px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+@use "../styles/mixins" as m;
 
 // Used for recipes and folders. The whole card is one button or link.
 .recipe-card {

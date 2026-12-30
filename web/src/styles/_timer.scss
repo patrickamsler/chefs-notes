@@ -1,5 +1,5 @@
-@use "../tokens" as t;
-@use "../mixins" as m;
+@use "tokens" as t;
+@use "mixins" as m;
 
 // Time inside a cooking step: starts a timer
 .timer-button {

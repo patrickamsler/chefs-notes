@@ -1,0 +1,14 @@
+@use "../styles/mixins" as m;
+
+// Ingredients left, steps right. One column on mobile.
+.recipe-layout {
+  display: grid;
+  align-items: start;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include m.desktop {
+    gap: 48px;
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
+}

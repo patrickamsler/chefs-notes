@@ -3,6 +3,7 @@ import { EmptyState } from "../components/empty-state.tsx";
 import { Layout } from "../components/layout.tsx";
 import { useApi } from "../use-api.ts";
 import { NotFoundPage } from "./not-found-page.tsx";
+import "./api-page.scss";
 
 interface ApiPageProps<T> {
   /** The API address of the page's data. */

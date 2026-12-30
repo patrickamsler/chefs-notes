@@ -4,6 +4,7 @@ import type { FolderCard as FolderCardData, RecipeCard as RecipeCardData } from 
 import { folderAddress, photoAddress, recipeAddress } from "../addresses.ts";
 import { formatCount } from "../format.ts";
 import { Icon } from "./icon.tsx";
+import "./cards.scss";
 
 const TAGS_ON_CARD = 3;
 

@@ -1,5 +1,6 @@
 import type { FaultyRecipe, FileError as RecipeFileError } from "server";
 import { Icon } from "./icon.tsx";
+import "./file-error.scss";
 
 export function FileError({ recipe: { title, file, text, error } }: { recipe: FaultyRecipe }) {
   const badLine = "line" in error ? error.line : null;

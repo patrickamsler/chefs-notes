@@ -4,6 +4,7 @@ import type { IngredientMention, Note as NoteBlock, NoteRun, RecipeSection, Step
 import { photoAddress, recipeAddress } from "../addresses.ts";
 import { formatAmount } from "../format.ts";
 import { Icon } from "./icon.tsx";
+import "./steps.scss";
 
 export function Steps({ sections }: { sections: RecipeSection[] }) {
   return (

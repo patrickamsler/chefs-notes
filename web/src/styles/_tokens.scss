@@ -1,85 +1,9 @@
 // Design tokens: Fluent 2 look, Blueberry colours, soft corners, normal density.
-// Colours are CSS custom properties so light and dark can switch at runtime.
-// Sizes that never change at runtime are Sass variables.
+// Sizes that never change at runtime. The colours are in _theme.scss. This file is used by
+// every component, so it must not output any CSS.
 @use "sass:map";
 
 $breakpoint-desktop: 760px; // below this: mobile layout
-
-$light: (
-  "bg": #fafafa,
-  // page
-  "bar": #ffffff,
-  // top bar, timer tray
-  "card": #ffffff,
-  // cards, steps, search field
-  "sunk": #f0f0f0,
-  // photo placeholder, notes, file source
-  "text": #242424,
-  "text-muted": #616161,
-  "border-strong": #8a8a8a,
-  // search field, stepper, outlined button
-  "border": #e0e0e0,
-  // dividers
-  "primary": #4e5b92,
-  "on-primary": #ffffff,
-  "primary-soft": #dde1ff,
-  // logo tile, empty-state circle
-  "on-primary-soft": #364379,
-  "accent-soft": #dee1f9,
-  // tags, running timer, open progress segments
-  "on-accent-soft": #424659,
-  "error": #ba1a1a,
-  // finished timer
-  "on-error": #ffffff,
-  "error-soft": #ffdad6,
-  // file error
-  "on-error-soft": #93000a,
-);
-
-$dark: (
-  "bg": #1f1f1f,
-  "bar": #292929,
-  "card": #292929,
-  "sunk": #333333,
-  "text": #ffffff,
-  "text-muted": #d6d6d6,
-  "border-strong": #8f8f8f,
-  "border": #3d3d3d,
-  "primary": #b8c4ff,
-  "on-primary": #1f2d61,
-  "primary-soft": #364379,
-  "on-primary-soft": #dde1ff,
-  "accent-soft": #424659,
-  "on-accent-soft": #dee1f9,
-  "error": #ffb4ab,
-  "on-error": #690005,
-  "error-soft": #93000a,
-  "on-error-soft": #ffdad6,
-);
-
-@mixin theme($colors) {
-  @each $name, $value in $colors {
-    --kn-#{$name}: #{$value};
-  }
-}
-
-:root {
-  color-scheme: light;
-  @include theme($light);
-}
-
-// Follows the system unless <html data-theme="light"> or "dark" is set.
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    @include theme($dark);
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  @include theme($dark);
-}
 
 $font-heading: "Segoe UI Variable Display", "Segoe UI", "Inter Variable", "Inter", system-ui, sans-serif;
 $font-body: "Segoe UI Variable Text", "Segoe UI", "Inter Variable", "Inter", system-ui, sans-serif;

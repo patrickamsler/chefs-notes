@@ -2,6 +2,7 @@ import type { Recipe, RecipeTime, Source } from "server";
 import { photoAddress } from "../addresses.ts";
 import { formatDuration } from "../format.ts";
 import { Icon } from "./icon.tsx";
+import "./recipe-header.scss";
 
 export function RecipeHeader({ recipe }: { recipe: Recipe }) {
   const { title, description, tags, source, photo } = recipe;

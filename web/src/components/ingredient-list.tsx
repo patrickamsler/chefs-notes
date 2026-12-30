@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { Cookware, Ingredient, Recipe } from "server";
 import { formatAmount, formatCount } from "../format.ts";
+import "./ingredient-list.scss";
 
 export function IngredientList({ recipe }: { recipe: Recipe }) {
   const { servings, ingredients, cookware } = recipe;

@@ -5,6 +5,7 @@ import { FolderCard, RecipeCard } from "../components/cards.tsx";
 import { EmptyState } from "../components/empty-state.tsx";
 import { formatCount } from "../format.ts";
 import { ApiPage } from "./api-page.tsx";
+import "./folder-page.scss";
 
 /** The page of a folder, or home for the recipe directory itself. */
 export function FolderPage({ path }: { path: string }) {

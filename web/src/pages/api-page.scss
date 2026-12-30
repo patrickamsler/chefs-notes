@@ -1,0 +1,16 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.page {
+  display: flex;
+  max-width: t.$page-max-width;
+  flex-direction: column;
+  padding: 16px 16px 56px;
+  margin: 0 auto;
+  gap: 28px;
+
+  @include m.desktop {
+    padding: 32px 40px 88px;
+    gap: 36px;
+  }
+}

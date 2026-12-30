@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useTheme } from "../theme.ts";
 import { useMediaQuery } from "../use-media-query.ts";
 import { Icon } from "./icon.tsx";
+import "./app-bar.scss";
 
 export function AppBar({ back }: { back?: string | undefined }) {
   // The breakpoint of styles/_tokens.scss.

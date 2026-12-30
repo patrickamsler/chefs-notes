@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect } from "react";
 import { AppBar } from "./app-bar.tsx";
+import "./layout.scss";
 
 interface LayoutProps {
   /** Shown in the browser tab. */

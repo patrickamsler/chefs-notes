@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { Link } from "react-router";
 import { folderAddress, pathName } from "../addresses.ts";
+import "./breadcrumb.scss";
 
 interface BreadcrumbProps {
   /** The folder whose page this is, or that holds the recipe. */
