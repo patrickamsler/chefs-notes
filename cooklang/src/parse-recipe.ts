@@ -1,4 +1,15 @@
-import { type Character, isMarker, isWhiteSpace, type Line, NEW_LINE, readLines, SOFT_BREAK, toText, trim } from "./characters.ts";
+import {
+  type Character,
+  isMarker,
+  isWhiteSpace,
+  joinLines,
+  type Line,
+  NEW_LINE,
+  readLines,
+  toText,
+  trim,
+  WHITE_SPACE,
+} from "./characters.ts";
 import { parseNote } from "./note.ts";
 import { parseStep } from "./step.ts";
 import type { Block, InformationBlock, ParseResult, ParseWarning, Section } from "./types.ts";
@@ -24,7 +35,8 @@ function splitInformationBlock(
   }
   lines.push({ start, end: source.length, next: source.length });
 
-  const isFence = ({ start, end }: { start: number; end: number }) => /^---[\p{Zs}\t]*$/u.test(source.slice(start, end));
+  const fence = new RegExp(`^---${WHITE_SPACE}*$`, "u");
+  const isFence = ({ start, end }: { start: number; end: number }) => fence.test(source.slice(start, end));
   const [opening, ...rest] = lines;
   if (!opening || !isFence(opening)) return { informationBlock: null, body: source, bodyLine: 1 };
 
@@ -72,7 +84,7 @@ function parseParagraph(lines: Character[][]): Block | null {
   if (!first) return null;
   // ">>" is kept for the deprecated metadata, so it doesn't start a note.
   if (isMarker(first[0], ">") && !isMarker(first[1], ">")) return parseNote(lines);
-  return parseStep(lines.flatMap((line, index) => (index === 0 ? line : [SOFT_BREAK, ...line])));
+  return parseStep(joinLines(lines));
 }
 
 function isDeprecatedMetadata(line: Character[]): boolean {

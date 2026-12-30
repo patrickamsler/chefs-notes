@@ -37,7 +37,7 @@ test("a > after a hard break is text", () => {
 });
 
 test("a note without text is left out", () => {
-  expect(blocks(">\n\n>  \n> ")).toEqual([]);
+  expect(blocks(">\n\n>  \n> \n\n> [](/url)")).toEqual([]);
 });
 
 // Expected results from the examples of CommonMark 0.31.2

@@ -1,10 +1,10 @@
-import { type Character, isHardBreak, isMarker, isWhiteSpace, SOFT_BREAK, toText } from "./characters.ts";
+import { type Character, isAnyWhiteSpace, isHardBreak, isMarker, isWhiteSpace, joinLines, toText } from "./characters.ts";
 import type { Note, NoteRun } from "./types.ts";
 
 /** The formatting of one character, or null if it is markup and not part of the text. */
 type Format = Omit<NoteRun, "value"> | null;
 
-/** A row of the same unescaped `*` or `_`. `start` and `end` close in as its characters are used up. */
+/** What CommonMark calls a delimiter run: a row of the same unescaped `*` or `_`. `start` and `end` close in as its characters are used up. */
 interface DelimiterRow {
   marker: string;
   start: number;
@@ -22,9 +22,7 @@ interface OpenBracket {
 
 /** Parses the lines of a note, whose first starts with `>`. Returns null if it has no text. */
 export function parseNote(lines: Character[][]): Note | null {
-  const characters = joinNoteLines(lines);
-  if (characters.every(isWhiteSpace)) return null;
-
+  const characters = joinLines(lines.map(dropNoteMarker));
   const formats = readFormats(characters);
   const runs: NoteRun[] = [];
   let previous: Format = null;
@@ -35,15 +33,12 @@ export function parseNote(lines: Character[][]): Note | null {
     else runs.push({ value, ...format });
     previous = format;
   }
-  return { type: "note", runs };
+  return runs.some((run) => run.value.trim() !== "") ? { type: "note", runs } : null;
 }
 
-/** Drops the `>` of each line and the white space after it. */
-function joinNoteLines(lines: Character[][]): Character[] {
-  return lines.flatMap((line, index) => {
-    const text = isMarker(line[0], ">") ? line.slice(skipWhiteSpace(line, 1)) : line;
-    return index === 0 ? text : [SOFT_BREAK, ...text];
-  });
+/** Drops the `>` that a line of a note may start with, and the white space after it. */
+function dropNoteMarker(line: Character[]): Character[] {
+  return isMarker(line[0], ">") ? line.slice(skipWhiteSpace(line, 1)) : line;
 }
 
 function isSameFormat(a: NonNullable<Format>, b: NonNullable<Format>): boolean {
@@ -115,7 +110,7 @@ function readDelimiterRow(characters: Character[], start: number): DelimiterRow 
 }
 
 function classify(character: Character | undefined): "space" | "punctuation" | "other" {
-  if (character === undefined || /[\p{Zs}\t\n]/u.test(character.value)) return "space";
+  if (character === undefined || isAnyWhiteSpace(character) || isHardBreak(character)) return "space";
   return /[\p{P}\p{S}]/u.test(character.value) ? "punctuation" : "other";
 }
 
@@ -192,7 +187,7 @@ function matchBareDestination(characters: Character[], start: number): Destinati
   for (; end < characters.length; end++) {
     const character = characters[end]!;
     if (isWhiteSpace(character) || isHardBreak(character)) break;
-    if (/[\p{Zs}\t]/u.test(character.value)) {
+    if (isAnyWhiteSpace(character)) {
       // White space ends the destination even when escaped, and leaves the "\" in it.
       return openParentheses === 0
         ? { text: `${toText(characters.slice(start, end))}\\`, end: end + 1, endsInWhiteSpace: true }

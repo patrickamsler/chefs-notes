@@ -1,7 +1,6 @@
-import { type Character, toText } from "./characters.ts";
+import { type Character, toText, WHITE_SPACE } from "./characters.ts";
 import type { Quantity } from "./types.ts";
 
-const WHITE_SPACE = String.raw`[\p{Zs}\t]`;
 const INTEGER = "(?:0|[1-9][0-9]*)";
 const FRACTION = `${INTEGER}${WHITE_SPACE}*/${WHITE_SPACE}*${INTEGER}`;
 const NUMBER = `(?:${INTEGER})?\\.[0-9]+|(?:${INTEGER}${WHITE_SPACE}+)?${FRACTION}|${INTEGER}`;

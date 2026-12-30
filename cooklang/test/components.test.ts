@@ -30,6 +30,14 @@ test("the longest fitting component is taken", () => {
   ]);
 });
 
+test("a preparation counts towards the longest fit", () => {
+  expect(items("@butter(soft {see tip} and cold) now")).toEqual([
+    ingredient("butter", { preparation: "soft {see tip} and cold" }),
+    text(" now"),
+  ]);
+  expect(items("@half(ish) cream{}")).toEqual([ingredient("half(ish) cream")]);
+});
+
 test("text that fits no component stays plain text", () => {
   for (const source of ["@{}", "@", "#{2}", "~{}", "~ {5}", "@?{}", "@? thyme", "me@", "~{%min}", "@(raw)", "5 # 6 ~ 7"]) {
     expect(items(source)).toEqual([text(source)]);

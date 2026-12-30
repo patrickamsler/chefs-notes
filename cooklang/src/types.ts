@@ -1,6 +1,6 @@
 export type ParseResult = { ok: true; recipe: Recipe } | { ok: false; error: ParseError };
 
-/** The only way a recipe can be faulty. `line` is where the block was opened. */
+/** The only error the parser reports. `line` is where the block was opened. */
 export interface ParseError {
   kind: "unclosed-information-block";
   line: number;

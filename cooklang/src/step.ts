@@ -46,21 +46,36 @@ function matchComponent(characters: Character[], start: number): Match<StepItem>
 
 function matchIngredient(characters: Character[], start: number): Match<StepItem> | null {
   const optional = isMarker(characters[start], "?");
-  const component = matchNameAndAmount(characters, optional ? start + 1 : start);
-  if (!component) return null;
+  const nameStart = optional ? start + 1 : start;
+  const multiword = matchPrepared(characters, matchMultiword(characters, nameStart));
+  const oneWord = matchPrepared(characters, matchOneWord(characters, nameStart));
+  const longest = multiword && oneWord && oneWord.end > multiword.end ? oneWord : (multiword ?? oneWord);
+  if (!longest) return null;
 
-  const { name, amount } = component.value;
-  const preparation = matchPreparation(characters, component.end);
+  const { name, amount, preparation } = longest.value;
   return {
     value: {
       type: "ingredient",
       name: toText(name),
       amount,
-      preparation: preparation?.value ?? null,
+      preparation,
       optional,
       isRecipeReference: startsWithMarkers(name, "./") || startsWithMarkers(name, "../"),
     },
-    end: preparation?.end ?? component.end,
+    end: longest.end,
+  };
+}
+
+/** Extends a match by the preparation that may follow it. */
+function matchPrepared(
+  characters: Character[],
+  match: Match<NameAndAmount> | null,
+): Match<NameAndAmount & { preparation: string | null }> | null {
+  if (!match) return null;
+  const preparation = matchPreparation(characters, match.end);
+  return {
+    value: { ...match.value, preparation: preparation?.value ?? null },
+    end: preparation?.end ?? match.end,
   };
 }
 
@@ -84,7 +99,7 @@ function matchTimer(characters: Character[], start: number): Match<StepItem> | n
   return { value: { type: "timer", name: null, amount: braces.value }, end: braces.end };
 }
 
-/** Takes a name of several words if one fits, else a single word with or without braces. */
+/** Takes the longest fit. Without a preparation, a name of several words is never the shorter one. */
 function matchNameAndAmount(characters: Character[], start: number): Match<NameAndAmount> | null {
   return matchMultiword(characters, start) ?? matchOneWord(characters, start);
 }

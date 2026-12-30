@@ -18,9 +18,13 @@ test("every sample recipe has an expected result", () => {
 });
 
 test.each(Object.entries(expectedRecipes))("%s", (path, expected) => {
-  const recipe = parsed(read(path));
+  const source = read(path);
+  const recipe = parsed(source);
   expect(recipe.blocks.flatMap(describeBlock)).toEqual(expected);
   expect(recipe.warnings).toEqual([]);
+
+  expect(recipe.informationBlock !== null).toBe(source.startsWith("---"));
+  if (recipe.informationBlock) expect(source).toContain(`---\n${recipe.informationBlock.text}---\n`);
 });
 
 test("the sample with an unclosed information block is faulty", () => {

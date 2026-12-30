@@ -14,17 +14,22 @@ export interface Line {
 /** "\r\n" counts as one new line. */
 export const NEW_LINE = /\r\n|[\n\v\f\r\u0085\u2028\u2029]/;
 
+/** The source of a pattern for one white space character. Needs the "u" flag. */
+export const WHITE_SPACE = String.raw`[\p{Zs}\t]`;
+
+const ONE_WHITE_SPACE = new RegExp(WHITE_SPACE, "u");
+
 /** An escaped new line. It continues the line it stands in. */
 const HARD_BREAK: Character = { value: "\n", escaped: true };
 
 /** A new line inside a paragraph, read as a space. */
-export const SOFT_BREAK: Character = { value: " ", escaped: false };
+const SOFT_BREAK: Character = { value: " ", escaped: false };
 
 const LEXEME = new RegExp(
   [
     String.raw`\\(?<escaped>${NEW_LINE.source}|[^])`,
     // The grammar would start a comment here, but the official tests keep a bare "---" as text.
-    String.raw`(?<dashes>---(?=[\p{Zs}\t]*(?:${NEW_LINE.source}|$)))`,
+    String.raw`(?<dashes>---(?=${WHITE_SPACE}*(?:${NEW_LINE.source}|$)))`,
     String.raw`(?<comment>--.*?(?=${NEW_LINE.source}|$)|\[-[^]*?-\])`,
     `(?<newLine>${NEW_LINE.source})`,
     "[^]",
@@ -46,9 +51,9 @@ export function readLines(source: string, firstNumber: number): Line[] {
   for (const match of source.matchAll(LEXEME)) {
     const { escaped, dashes, comment, newLine } = match.groups!;
     if (escaped !== undefined) {
-      const isHardBreak = NEW_LINE.test(escaped);
-      add(isHardBreak ? HARD_BREAK : { value: escaped, escaped: true });
-      if (isHardBreak) number++;
+      const escapesNewLine = NEW_LINE.test(escaped);
+      add(escapesNewLine ? HARD_BREAK : { value: escaped, escaped: true });
+      if (escapesNewLine) number++;
     } else if (dashes !== undefined) {
       for (const value of dashes) add({ value, escaped: false });
     } else if (comment !== undefined) {
@@ -74,7 +79,17 @@ export function isHardBreak(character: Character): boolean {
 }
 
 export function isWhiteSpace(character: Character): boolean {
-  return !character.escaped && /[\p{Zs}\t]/u.test(character.value);
+  return !character.escaped && isAnyWhiteSpace(character);
+}
+
+/** Whether this is white space, escaped or not. */
+export function isAnyWhiteSpace(character: Character): boolean {
+  return ONE_WHITE_SPACE.test(character.value);
+}
+
+/** Joins the lines of a paragraph. */
+export function joinLines(lines: Character[][]): Character[] {
+  return lines.flatMap((line, index) => (index === 0 ? line : [SOFT_BREAK, ...line]));
 }
 
 export function toText(characters: Character[]): string {
