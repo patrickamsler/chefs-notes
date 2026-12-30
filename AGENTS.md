@@ -50,3 +50,6 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
   short, then wait for a yes before installing it.
 - **Commits and pull requests carry no `Co-Authored-By`, "Generated with" or other
   attribution lines** — a commit is the message alone, a PR is its description alone.
+- **Work on a branch, never directly on `main`.** Finish each ticket with a pull request
+  whose description says `Closes #<ticket>`. A whole-spec run gets one pull request that
+  closes the spec and all its tickets. Leave merging to the user.
