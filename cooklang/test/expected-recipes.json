@@ -1,0 +1,286 @@
+{
+  "docs/design/recipes/Asian/Cold Sesame Noodles.cook": [
+    "Cook the @[wheat noodles | 200 g] as the packet says, then rinse under cold water until chilled and drain well.",
+    "Whisk @[tahini | 3 tbsp], @[soy sauce | 2 tbsp], @[black vinegar | 1 tbsp], @[chilli oil | 1 tbsp], @[sugar | 1 tsp] and @[garlic | 1 clove | (grated)] with @[warm water | 2–3 tbsp] until it’s the texture of double cream.",
+    "Toss the noodles with the dressing, pile on the @[cucumber | 1 | (julienned)] and @[spring onions | 2 | (sliced)], and finish with @[toasted sesame seeds | 1 tbsp].",
+    "> Loosen leftovers with a splash of water. The dressing thickens in the fridge."
+  ],
+  "docs/design/recipes/Asian/Miso Butter Mushrooms.cook": [
+    "Tear the @[mixed mushrooms | 500 g] into bite-sized pieces. Leave smaller ones whole.",
+    "Whisk @[white miso paste | 2 tbsp], @[soy sauce | 1 tbsp] and @[rice vinegar | 1 tsp] in a #[small bowl] until smooth.",
+    "Heat a #[wide pan] over high heat. Add the @[unsalted butter | 3 tbsp]; once it foams, add the mushrooms in a single layer. Don’t stir for ~[ | 3 minutes].",
+    "Toss and cook another ~[ | 4 minutes]. Pour in the miso mixture and stir until glossy.",
+    "Off the heat, scatter with @[spring onions | 2 | (sliced)] and @[toasted sesame seeds | 1 tsp]."
+  ],
+  "docs/design/recipes/Asian/Pad Kra Pao.cook": [
+    "Pound the @[garlic | 4 cloves] and @[bird’s eye chillies | 3] to a rough paste.",
+    "Fry the @[eggs | 2] in plenty of hot @[oil] until lacy and crisp at the edges; set aside.",
+    "Stir-fry the paste for ~[ | 20 seconds], add the @[pork mince | 300 g] and cook over high heat until browned.",
+    "Add the @[oyster sauce | 1 tbsp], @[soy sauce | 1 tbsp], @[fish sauce | 1 tsp] and @[sugar | 1 tsp], toss, then throw in the @[holy basil | 1 large handful]. Serve over @[jasmine rice | 2 portions | (cooked)] with an egg on top."
+  ],
+  "docs/design/recipes/Asian/Teriyaki Salmon Bowl.cook": [
+    "= Rice",
+    "Cook the @[jasmine rice | 350 g].",
+    "= Asian Cucumber Salad",
+    "Slice or cut the @[cucumber | 1] and grate the @[carrots | 2]. Add @[soy sauce | 3 tbsp], @[rice vinegar | 2 tbsp], @[sesame oil | 1 tbsp], @[cane sugar | 1 tsp], @[crispy chili oil | 1 tbsp] and @[garlic | 1 clove].",
+    "= Teriyaki Salmon",
+    "Cut the @[salmon fillet | 400 g] into small pieces. For a perfect crust, dust them with @[cornstarch | 1 tbsp].",
+    "Sear the salmon pieces in @[vegetable oil] in a #[frying pan] for ~[ | 4 minutes]. Once they are brown on the outside, deglaze with the @[./Basics/Sauces/Teriyaki Sauce | 100 ml].",
+    "> Optional: add water and cornstarch and let the sauce thicken.",
+    "Serve the cucumber salad with the salmon on the rice and top with @[sesame seeds] and @[spring onions | 0.5 bunch]."
+  ],
+  "docs/design/recipes/Baking/Almond Olive Oil Cake.cook": [
+    "Heat the oven to 170°C. Line a #[22 cm round tin] with parchment.",
+    "Whisk the @[eggs | 3 large] and @[caster sugar | 180 g] until pale, about ~[ | 2 minutes].",
+    "Stream in the @[olive oil | 180 ml] while whisking, then add the zest and juice of the @[lemons | 2].",
+    "Fold in the @[ground almonds | 200 g], @[fine semolina | 100 g] and @[baking powder | 1 tsp] gently.",
+    "Bake ~[ | 40–45 minutes] until a skewer comes out with a few moist crumbs."
+  ],
+  "docs/design/recipes/Baking/Brown-Butter Plum Tart.cook": [
+    "Line a #[24 cm tart tin] with the @[shortcrust pastry | 1 sheet] and chill for ~[ | 20 minutes]. Heat the oven to 190°C.",
+    "Whisk the @[butter | 100 g | (browned and cooled)], @[ground almonds | 100 g], @[sugar | 80 g], @[eggs | 2] and @[plain flour | 1 tbsp] until smooth. Spread it in the case.",
+    "Fan the @[plums | 600 g | (sliced)] over the top in tight circles.",
+    "Bake ~[ | 40 minutes] until golden and set. Brush with warm @[apricot jam | 2 tbsp] while hot."
+  ],
+  "docs/design/recipes/Basics/Sauces/Teriyaki Sauce.cook": [
+    "Bring @[soy sauce | 100 ml], @[mirin | 100 ml] and @[cane sugar | 2 tbsp] to the boil in a #[small saucepan].",
+    "Simmer for ~[ | 5 minutes] until slightly syrupy. Keeps two weeks in the fridge."
+  ],
+  "docs/design/recipes/Italian/Desserts/Tiramisu.cook": [
+    "Whisk the yolks of the @[eggs | 4 | (separated)] and the @[caster sugar | 100 g] until pale and thick, about ~[ | 3 minutes]. Beat in the @[mascarpone | 500 g] until smooth.",
+    "Whisk the whites to soft peaks and fold them in.",
+    "Mix the @[strong espresso | 300 ml | (cooled)] and @[Marsala | 3 tbsp] in a #[shallow dish]. Dip each of the @[savoiardi biscuits | 250 g] for one second per side and lay them in the dish.",
+    "Spread half the cream over, repeat the layers, and finish with cream. Chill overnight. Dust with @[cocoa powder | 2 tbsp]."
+  ],
+  "docs/design/recipes/Italian/Late-Summer Panzanella.cook": [
+    "= Bread",
+    "Toast the @[day-old sourdough | 400 g | (torn)] on a #[baking tray] with @[olive oil | 2 tbsp] and @[salt | =1 pinch] at 200°C for ~[ | 8–10 minutes] until golden but still chewy in the middle. Cool on the tray.",
+    "= Dressing",
+    "Whisk @[olive oil | 4 tbsp], @[red wine vinegar | 3 tbsp], @[garlic | 1 clove | (grated)] and @[Dijon mustard | 1 tsp] in the bottom of a #[big bowl]. Add the @[heirloom tomatoes | 5 | (ripe)] and @[cherry tomatoes | 200 g | (halved)]; let them sit for ~[ | 10 minutes] to draw out their juice.",
+    "= Salad",
+    "Pile in the bread, @[cucumber | 1 | (peeled in strips)], @[red onion | 1 small | (sliced thin)], @[yellow pepper | 1 | (charred)], @[Castelvetrano olives | 100 g | (torn)], @[anchovy fillets | 8], @[capers | 2 tbsp] and @[basil | 1 bunch]. Toss with your hands until soaked.",
+    "Tear the @?[burrata | 1 ball] over the top, finish with @[flaky salt] and @[black pepper], and serve immediately.",
+    "> The bread should drink up the dressing. That’s the whole point."
+  ],
+  "docs/design/recipes/Italian/Saffron Risotto.cook": [
+    "Steep the @[saffron threads | 1 pinch] in a ladle of hot @[stock | 1.2 l].",
+    "Soften the @[leek | 1 small | (finely chopped)] in half the @[butter | 60 g] for ~[ | 8 minutes] without colouring. Add the @[carnaroli rice | 300 g] and toast for ~[ | 2 minutes].",
+    "Add the @[dry white wine | 125 ml], then the stock a ladle at a time, stirring, for ~[ | 18 minutes]. Stir in the saffron stock halfway.",
+    "Off the heat, beat in the remaining butter and the @[Parmesan | 60 g | (finely grated)]. Rest ~[ | 2 minutes] and serve loose."
+  ],
+  "docs/design/recipes/Italian/Slow-Roasted Tomato Bread.cook": [
+    "Heat the oven to 140°C. Halve the @[vine tomatoes | 8] and lay them cut-side up on a #[parchment-lined tray].",
+    "Drizzle with @[olive oil | 4 tbsp], scatter @[thyme | 2 sprigs] and @[flaky sea salt | 1 tsp]. Roast for ~[ | 105 minutes] until shrunken and sweet.",
+    "Toast the @[sourdough | 4 thick slices] until deeply golden. Rub each slice with the cut side of the @[garlic | 1 clove | (halved)].",
+    "Pile the tomatoes onto the toast and spoon over the rich oil from the tray."
+  ],
+  "docs/design/recipes/Soups/Leek and Potato Soup.cook": [
+    "Slice the @[leeks | 4 large] finely and wash thoroughly.",
+    "Melt the @[unsalted butter | 60 g] over low heat. Add the leeks and @[salt]; sweat for ~[ | 15 minutes] until soft, never coloured.",
+    "Dice the @[floury potatoes | 500 g]. Add with the @[bay leaf | 1] and @[stock | 1.2 l].",
+    "Simmer gently for ~[ | 20 minutes] until the potatoes are completely tender. Remove the bay.",
+    "Blend until silky. Stir in the @[double cream | 150 ml] and season with @[white pepper]."
+  ],
+  "docs/design/recipes/Sunday Zopf.cook": [
+    "Mix the @[plain flour | 500 g] and @[salt | 1.5 tsp] in a #[large bowl]. Crumble in the @[fresh yeast | 20 g], add the @[butter | 60 g | (soft)] and @[milk | 300 ml | (lukewarm)] and knead for ~[ | 10 minutes] until smooth and elastic.",
+    "Cover and leave to rise for ~[ | 90 minutes] until doubled.",
+    "Divide in two, roll into long strands and braid. Leave to rise ~[ | 30 minutes] more.",
+    "Brush with @[egg yolk | 1] and bake at 200°C for ~[ | 35–40 minutes] until deep golden.",
+    "> Brush twice with yolk for that deep Sunday shine."
+  ],
+  "test-data/cook-seed/recipes/Breakfast/Chocolate Toast Delight.cook": [
+    "= First",
+    "Toast a slice of @[bread]",
+    "= Second",
+    "Spread the @[butter] on the toast",
+    "= Third",
+    "Spread the @[chocolate spread] on the slice"
+  ],
+  "test-data/cook-seed/recipes/Breakfast/Easy Pancakes.cook": [
+    "Crack the @[eggs | 3] into a blender, then add the @[flour | 125 g], @[milk | 250 ml] and @[sea salt | \"pinch\"], and blitz until smooth.",
+    "Pour into a bowl and leave to stand for ~[ | 15 minutes].",
+    "Melt @[butter | \"knob\"] in a #[large non-stick frying pan] on \na medium heat, then tilt the pan so the butter coats the surface.",
+    "Pour in 1 ladle of batter and tilt again, so that the batter spreads all over the base, then cook for 1 to 2 minutes, or until it starts to come away from the sides.",
+    "Once golden underneath, flip the pancake over and cook for 1 further minute, or until cooked through.",
+    "Add a bit more of @[sea salt | 1 tbsp] to ruin it.",
+    "Serve straightaway with your favourite topping."
+  ],
+  "test-data/cook-seed/recipes/Breakfast/Mexican Style Burrito.cook": [
+    "Coarsely grate the @[cheddar cheese | 75 g]. Cut @[lime | 1] in half and the other @[lime | 1] into six wedges.",
+    "Preheat your oven to the lowest setting. Loosely wrap the @[tortillas | 6 large] in tin foil then pop in the oven to warm through. Finely chop the @[fresh red chilli | 2] and put it aside for later.",
+    "Make your table look respectable - get the cutlery, salt and pepper and drinks laid out nicely.",
+    "Put a #[small non-stick saucepan] on a low heat. Add the @[butter | 30 g] and leave to melt.",
+    "Crack the @[eggs | 8 large] into a #[bowl], add a pinch of @[salt] and @[black pepper] and beat with a fork.",
+    "When the butter has melted, add the eggs to the pan. Stir the eggs slowly with a #[spatula], getting right into the sides of the pan. Cook gently for 5 to 10 minutes until they just start to scramble then turn the heat off - they'll continue to cook on their own.",
+    "Pop a warm tortilla on each plate. Divide the scrambled eggs between them then top with a good spoonful of your home-made @[./Shared/Red Beans].",
+    "Scatter each portion with grated cheese and as much chilli as you dare, then roll each tortilla up.",
+    "Spoon @[./Shared/Guacamole] and @[sour cream | 200 ml] on top of each one, scatter with coriander leaves and dust with a little @[smoked paprika | 1 pinch].",
+    "Serve each portion with wedge of lime for squeezing over, and tuck in."
+  ],
+  "test-data/cook-seed/recipes/Neapolitan Pizza.cook": [
+    "Preheat your #[outdoor oven] so it’s around 450/500°C (842/932°F).",
+    "Prepare your pizza toppings because from now on you wanna work fast. Sprinkle some @[semolina] on your work surface.",
+    "Use a #[spatula] to remove the @[./Shared/Pizza Dough | 6 balls] from the dough box and place it upside down in the @[flour]. Sprinkle the bottom of the dough ball generously with @[semolina], then flip it over again so that the top remains the top.",
+    "Press with your fingertips from both hands in the center of the dough ball towards the outer edges so that the air goes to the crust. Rotate the dough clockwise and make the same movement again until you have gone all around and a nice crust has formed. Now lift the dough and place it on top of your knuckles. Gently stretch the dough and rotate, making circular movements to stretch it into a pizza base of about 25 cm (9.8 inches).",
+    "Place the base on a lightly floured surface and spread @[San Marzano tomato sauce | 5 tbsp] on it. Add some fresh @[basil leaves] and fresh @[mozzarella cheese | 100 grams].",
+    "Spike up your fire by standing up some small logs of wood against the back panel, this will generate lots of heat and the fire will go up and over the pizza.  Sprinkle some flour on your pizza peel and slide the pizza onto it. Use your peel to slide the pizza into your oven and bake the pizza at 450/500°C (842/932°F). Watch out; this can go fast. Rotate the pizza every couple of seconds to prevent burning. After 60 to 90 seconds, your pizza is done. Slice your pizza and enjoy!"
+  ],
+  "test-data/cook-seed/recipes/Risotto.cook": [
+    "= Prepare the base",
+    "Finely dice the @[onion | 1]. Warm the @[vegetable stock | 1 l] in a #[saucepan] and keep it at a gentle simmer.",
+    "> Use homemade stock if possible — it makes a big difference.",
+    "Dissolve @[saffron threads | 1 pinch] in @[warm water | 2 tbsp] and set aside.",
+    "= Cook the rice",
+    "Melt @[butter | 30 g] in a #[large heavy-bottomed pan] over medium heat. Add the diced onion and cook for ~[onion softening | 5 minutes] until translucent but not browned.",
+    "Add the @[arborio rice | 320 g] and stir for ~[rice toasting | 2 minutes] until the edges become translucent.",
+    "Pour in the @[dry white wine | 100 ml] and stir until absorbed.",
+    "Add a ladleful of warm stock to the rice, stirring constantly. Once absorbed, add another ladleful. Continue this process for ~[risotto cooking | 18 minutes], adding stock gradually and stirring often.",
+    "> The key to risotto is patience — stir often and add stock slowly.",
+    "= Finish",
+    "Remove from heat. Add the saffron water, @[parmesan cheese | 60 g] (finely grated), and @[cold butter | 20 g]. Stir vigorously to create a creamy texture — this is called the mantecatura.",
+    "Season with @[salt | =1 tsp] and @[black pepper] to taste.",
+    "Cover and let rest for ~[resting | 2 minutes], then serve immediately on warm plates."
+  ],
+  "test-data/cook-seed/recipes/Salads/Caprese.cook": [
+    "Slice the @[ripe tomatoes | 3 large] and @[fresh mozzarella | 200 g] into rounds about 5mm thick.",
+    "Arrange the tomato and mozzarella slices alternately on a #[serving plate], overlapping slightly.",
+    "Tuck @[fresh basil | 8 leaves] between the slices.",
+    "Drizzle with @[./Shared/Vinaigrette | 50 ml].",
+    "Season with @[flaky salt] and @[black pepper] to taste.",
+    "Serve immediately at room temperature."
+  ],
+  "test-data/cook-seed/recipes/Shared/Guacamole.cook": [
+    "Peel, halve and finely chop the @[red onion | 1]. Roughly chop the @[cherry tomatoes | 10]. Finely chop the @[coriander | 1 bunch] stalks and roughly chop the leaves.",
+    "Cut the @[avocados | 2] in half lengthways, use a spoon to scoop out and discard the stone, then scoop the flesh into a bowl to make your guacamole.",
+    "Roughly mash the avocado with the back of a fork, then add the onion, cherry tomatoes, coriander stalks and @[ground cumin | 1 pinch]. Season with @[sea salt] and @[black pepper] and squeeze in the juice from the @[lime | 0.5].",
+    "Mix well then have a taste of your guacamole and tweak with more salt, pepper and lime juice until you've got a good balance of flavours and it's tasting delicious."
+  ],
+  "test-data/cook-seed/recipes/Shared/Pizza Dough.cook": [
+    "Pour all the @[water | 533 ml] into a #[bowl], add the @[salt | 24.6 g], and stir until it dissolves completely. Now add @[tipo zero flour | 80 g] to the saltwater mixture and stir until fully incorporated.",
+    "> The flour acts as a buffer between the yeast and salt.",
+    "Add @[fresh yeast | 1.6 g] and stir until it’s fully dissolved. Add the rest of the @[tipo zero flour | 760 g] and use your hand or a spoon to mix it in.",
+    "Once all the ingredients are mixed, it’s time to knead the dough. Knead with one hand while the dough is still in the bowl. After a few minutes, the dough will start to come together. At this stage, the dough can feel a bit dry or flaky, but don’t worry, it will all come together.",
+    "Lightly dust your work surface with flour and transfer the dough onto it. Knead the dough on the work surface for ~[ | 10–20 minutes]. Form the dough into a ball.",
+    "Lightly @[oil] a bowl and place the dough in it. Brush the dough ball with some olive @[oil] to prevent it from drying out and cover the bowl with cling film or a damp towel. Let the dough rest for ~[ | 2 hours] at room temperature.",
+    "Divide the dough into 6 pieces, each weighing 230 grams. Now shape the dough into dough balls, and place them on a #[baking tray], and cover them with cling film. You can also use a dough crate for this. Let the dough balls rise at room temperature for 4-6 hours."
+  ],
+  "test-data/cook-seed/recipes/Shared/Red Beans.cook": [
+    "Drain the @[cannellini beans | 2 tins] in a sieve. Place a #[saucepan] on a medium heat.",
+    "Add the @[olive oil | 1 tbsp] and @[garlic | 2 cloves | (peeled and finely sliced)] to the hot pan.",
+    "Crumble the @[red chilli | 1 item] into the pan, then stir and fry until the garlic turns golden.",
+    "Add the @[tinned tomatoes | 2 tins] and drained cannellini beans to the pan, reduce to a low heat and simmer gently for around ~[ | 20 minutes], or until reduced and nice and thick.",
+    "Have a taste and season with @[salt] and @[pepper]. Turn the heat off and pop a lid on the pan so they stay nice and warm."
+  ],
+  "test-data/cook-seed/recipes/Shared/Vinaigrette.cook": [
+    "Combine @[extra virgin olive oil | 150 ml], @[red wine vinegar | 40 ml], and @[Dijon mustard | 1 tsp] in a #[jar] with a tight-fitting lid.",
+    "Add @[honey | 1 tsp], @[salt | 0.5 tsp], and @[black pepper | 0.25 tsp].",
+    "Close the lid and shake vigorously for ~[ | 30 seconds] until emulsified.",
+    "Taste and adjust seasoning. Store in the fridge for up to a week."
+  ],
+  "test-data/cook-seed/recipes/Thai Green Curry.cook": [
+    "Heat @[coconut oil | 1 tbsp] in a #[large wok] over high heat.",
+    "Add @[green curry paste | 3 tbsp] and stir-fry for ~[ | 1 minute] until fragrant.",
+    "Pour in the @[coconut milk | 400 ml] and @[vegetable stock | 100 ml], bring to a gentle boil.",
+    "Add the @[firm tofu | 200 g | (cubed)] and @[bamboo shoots | 100 g | (drained)] to the pan.",
+    "Add the @[red bell pepper | 1 | (sliced)] and @[baby corn | 100 g | (halved lengthways)]. Simmer for ~[ | 8 minutes].",
+    "Season with @[fish sauce | 1 tbsp], @[palm sugar | 1 tsp], and @[lime | 1 | (juiced)].",
+    "Stir in @[thai basil | \"handful\"] and @[fresh coriander | \"handful\"] just before serving.",
+    "Serve over @[jasmine rice] with extra lime wedges on the side."
+  ],
+  "test-data/cook-seed/recipes/lamb-chops.cook": [
+    "Light the barbecue and let it get nice and hot. Make sure the bars of the barbecue are clean and free from any burnt on residue.",
+    "Take the @[lamb chops | 8 large] out of the fridge and place on a plate to come up to room temperature. Meanwhile...",
+    "Peel the @[garlic | 2 cloves]. Bash the @[fennel seeds | 1 tsp] in a pestle and mortar until fine.",
+    "Pick and add the leaves from @[fresh oregano | 2 sprigs], the garlic, @[extra virgin olive oil | 1 splash] and @[salt | \"pinch\"] and bash again.",
+    "Stir in the @[ground cinnamon | \"pinch\"], zest the @[lemon] over the top and mix again. Tip into a roasting tray and spread out.",
+    "Lightly splash the fat in several places along the chops.",
+    "Place the chops in one layer on a board, season well with @[salt] and @[black pepper] then bash and flatten slightly with the base of a small saucepan.",
+    "Transfer the chops to the roasting tray, then turn over in the marinade to coat, then leave to marinate for around ~[ | 30 minutes].",
+    "When the bars of the grill are nice and hot, drop the chops onto the hot side and sear on both sides for 2 minutes, or until browned all over (move the chops away from any flames that appear).",
+    "Cut the lemon in half with a clean knife, and squeeze over the chops for the last minute of cooking, then transfer to a plate to rest before serving."
+  ],
+  "test-data/cooklang-org/examples/Easy Pancakes.cook": [
+    "Crack the @[eggs | 3] into a blender, then add the @[flour | 125 g], @[milk | 250 ml] and @[sea salt | 1 pinch], and blitz until smooth.",
+    "Pour into a #[bowl] and leave to stand for ~[ | 15 minutes].",
+    "Melt the @[butter] in a #[large non-stick frying pan] on a medium heat, then tilt the pan so the butter coats the surface.",
+    "Pour in 1 ladle of batter and tilt again, so that the batter spreads all over the base, then cook for 1 to 2 minutes, or until it starts to come away from the sides.",
+    "Once golden underneath, flip the pancake over and cook for 1 further minute, or until cooked through.",
+    "Serve straightaway with your favourite topping. "
+  ],
+  "test-data/cooklang-org/examples/Stuffed Peppers.cook": [
+    "> These freeze well. Double the batch and freeze half for a quick weeknight dinner.",
+    "= Filling",
+    "Cook @[rice | 200 g] according to package directions.",
+    "Sauté @[onion | 1 | (diced)] and @[garlic | 3 cloves | (minced)] in @[olive oil | 2 tbsp] in a #[large skillet] until softened, about ~[ | 5 minutes].",
+    "Add @[canned tomatoes | 400 g], @[black beans | 240 g | (drained)], @[cumin | 1 tsp], and @[smoked paprika | 1 tsp]. Stir in the cooked rice.",
+    "= Assembly",
+    "Cut the tops off @[bell peppers | 4] and remove seeds. Stuff with the filling and place in a #[baking dish].",
+    "Top each pepper with @[cheddar | 100 g | (grated)].",
+    "Bake in a preheated #[oven] at 190°C for ~[ | 30 minutes] until peppers are tender and cheese is bubbling.",
+    "Serve with @[./Sauces/Salsa Verde]."
+  ],
+  "test-data/cooklang-org/spec-examples/comments-1.cook": [
+    "Mash @[potato | 2 kg] until smooth "
+  ],
+  "test-data/cooklang-org/spec-examples/comments-2.cook": [
+    "Slowly add @[milk | 4 cup] , keep mixing"
+  ],
+  "test-data/cooklang-org/spec-examples/cookware-1.cook": [
+    "Place the potatoes into a #[pot]. Mash the potatoes with a #[potato masher]."
+  ],
+  "test-data/cooklang-org/spec-examples/ingredients-1.cook": [
+    "Then add @[salt] and @[ground black pepper] to taste."
+  ],
+  "test-data/cooklang-org/spec-examples/ingredients-2.cook": [
+    "Poke holes in @[potato | 2]."
+  ],
+  "test-data/cooklang-org/spec-examples/ingredients-3.cook": [
+    "Place @[bacon strips | 1 kg] on a baking sheet and glaze with @[syrup | 0.5 tbsp]."
+  ],
+  "test-data/cooklang-org/spec-examples/metadata-1.cook": [],
+  "test-data/cooklang-org/spec-examples/notes-1.cook": [
+    "> Don't burn the roux!",
+    "Mash @[potato | 2 kg] until smooth "
+  ],
+  "test-data/cooklang-org/spec-examples/notes-2.cook": [
+    "> Make ahead: the dough keeps up to 3 days in the fridge. See the shaping guide before you start.",
+    "> This filling also works in Spinach pie."
+  ],
+  "test-data/cooklang-org/spec-examples/optional-ingredients-and-cookware-1.cook": [
+    "Season with @[salt] and @?[chilli flakes | 1 pinch].",
+    "Use a #?[splatter guard] if you have one."
+  ],
+  "test-data/cooklang-org/spec-examples/optional-ingredients-and-cookware-2.cook": [
+    "Stir @[parmesan | 100 g] into the sauce.",
+    "Top with extra @?[parmesan | 50 g] before serving."
+  ],
+  "test-data/cooklang-org/spec-examples/ranges-1.cook": [
+    "Crush @[garlic | 2–3 cloves] and fry in @[olive oil | 1–2 tbsp] for ~[ | 2–3 minutes].",
+    "Add @[chilli flakes | 0.5–1 tsp] and simmer for ~[ | 25–30 minutes]."
+  ],
+  "test-data/cooklang-org/spec-examples/referencing-other-recipes-1.cook": [
+    "Pour over with @[./sauces/Hollandaise | 150 g]."
+  ],
+  "test-data/cooklang-org/spec-examples/sections-1.cook": [
+    "= Dough",
+    "Mix @[flour | 200 g] and @[water | 100 ml] together until smooth.",
+    "= Filling",
+    "Combine @[cheese | 100 g] and @[spinach | 50 g], then season to taste."
+  ],
+  "test-data/cooklang-org/spec-examples/short-hand-preparations-1.cook": [
+    "Mix @[onion | 1 | (peeled and finely chopped)] and @[garlic | 2 cloves | (peeled and minced)] into paste."
+  ],
+  "test-data/cooklang-org/spec-examples/steps-1.cook": [
+    "A step, the same step.",
+    "A different step."
+  ],
+  "test-data/cooklang-org/spec-examples/steps-2.cook": [
+    "Lay out the @[rice paper | 1].\nTop with @[avocado | 0.5 | (sliced)],\n@[cucumber | 0.5 | (julienned)],\nand @[cooked shrimp | 4]."
+  ],
+  "test-data/cooklang-org/spec-examples/timer-1.cook": [
+    "Lay the potatoes on a #[baking sheet] and place into the #[oven]. Bake for ~[ | 25 minutes]."
+  ],
+  "test-data/cooklang-org/spec-examples/timer-2.cook": [
+    "Boil @[eggs | 2] for ~[eggs | 3 minutes]."
+  ]
+}

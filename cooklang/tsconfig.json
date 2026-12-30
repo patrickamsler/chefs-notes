@@ -1,0 +1,6 @@
+{
+  // No Node or DOM types: the parser must not touch files or the environment.
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "types": [] },
+  "include": ["src"]
+}

@@ -8,12 +8,13 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 
 ## Commands
 
-No code yet. The first tickets add the npm scripts; list here only what
-`package.json` doesn't make obvious.
+Run from the root, for all workspaces: `npm test` and `npm run typecheck`. For one test
+file: `npx vitest run test/notes.test.ts` in the workspace. There is no build step: Node
+and Vitest run the TypeScript sources directly.
 
 ## Layout
 
-Planned as three npm workspaces, all TypeScript:
+Three npm workspaces, all TypeScript. Only `cooklang` exists so far:
 
 - `cooklang`: our own parser. Text in, data out: no file access, no runtime dependencies.
 - `server`: Fastify REST API, reads the recipe directory. Owns the API types.
