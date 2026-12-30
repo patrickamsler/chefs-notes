@@ -8,8 +8,9 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 
 ## Commands
 
-Run from the root, for all workspaces: `npm test` and `npm run typecheck`. For one test
-file: `npx vitest run test/notes.test.ts` in the workspace.
+`npm run check` runs everything a pull request must pass: formatting, types, tests and the
+frontend build, which alone catches broken Sass. For one test file:
+`npx vitest run test/notes.test.ts` in the workspace.
 
 `npm run dev` starts the API on port 3000 and the frontend on http://localhost:5173, with
 the recipes of `test-data/design`. `RECIPES_DIR` and `PORT` change that.
@@ -17,7 +18,7 @@ the recipes of `test-data/design`. `RECIPES_DIR` and `PORT` change that.
 Node and Vitest run the TypeScript sources directly. Only the frontend is built, for
 production: `npm run build`, then `RECIPES_DIR=<directory> npm start` serves it with the API.
 
-Run `npm run format` before committing. It leaves Markdown, `docs/` and `test-data/` alone.
+`npm run format` fixes the formatting. It leaves Markdown, `docs/` and `test-data/` alone.
 
 ## Layout
 
@@ -39,7 +40,9 @@ pictures; the other folders are fixed third-party copies, keep them unchanged.
 - Parser work: `docs/adr/0001-own-cooklang-parser.md` and the
   [Cooklang grammar](https://github.com/cooklang/spec/blob/main/EBNF.md)
 - Scaling, rounding, timers, cooking mode: `docs/design/behaviour.md`
-- UI work: `docs/design/README.md`, which maps screens, styles and components
+- UI work: `docs/design/README.md`, which maps screens, styles and components.
+  `npm run screens` compares the app with the design pictures, `npm run screens -- main` with
+  a commit. Add new screens to `scripts/compare-screens.ts`
 
 ## Agent skills
 
