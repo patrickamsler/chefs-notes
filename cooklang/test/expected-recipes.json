@@ -1,24 +1,24 @@
 {
-  "docs/design/recipes/Asian/Cold Sesame Noodles.cook": [
+  "test-data/design/Asian/Cold Sesame Noodles.cook": [
     "Cook the @[wheat noodles | 200 g] as the packet says, then rinse under cold water until chilled and drain well.",
     "Whisk @[tahini | 3 tbsp], @[soy sauce | 2 tbsp], @[black vinegar | 1 tbsp], @[chilli oil | 1 tbsp], @[sugar | 1 tsp] and @[garlic | 1 clove | (grated)] with @[warm water | 2–3 tbsp] until it’s the texture of double cream.",
     "Toss the noodles with the dressing, pile on the @[cucumber | 1 | (julienned)] and @[spring onions | 2 | (sliced)], and finish with @[toasted sesame seeds | 1 tbsp].",
     "> Loosen leftovers with a splash of water. The dressing thickens in the fridge."
   ],
-  "docs/design/recipes/Asian/Miso Butter Mushrooms.cook": [
+  "test-data/design/Asian/Miso Butter Mushrooms.cook": [
     "Tear the @[mixed mushrooms | 500 g] into bite-sized pieces. Leave smaller ones whole.",
     "Whisk @[white miso paste | 2 tbsp], @[soy sauce | 1 tbsp] and @[rice vinegar | 1 tsp] in a #[small bowl] until smooth.",
     "Heat a #[wide pan] over high heat. Add the @[unsalted butter | 3 tbsp]; once it foams, add the mushrooms in a single layer. Don’t stir for ~[ | 3 minutes].",
     "Toss and cook another ~[ | 4 minutes]. Pour in the miso mixture and stir until glossy.",
     "Off the heat, scatter with @[spring onions | 2 | (sliced)] and @[toasted sesame seeds | 1 tsp]."
   ],
-  "docs/design/recipes/Asian/Pad Kra Pao.cook": [
+  "test-data/design/Asian/Pad Kra Pao.cook": [
     "Pound the @[garlic | 4 cloves] and @[bird’s eye chillies | 3] to a rough paste.",
     "Fry the @[eggs | 2] in plenty of hot @[oil] until lacy and crisp at the edges; set aside.",
     "Stir-fry the paste for ~[ | 20 seconds], add the @[pork mince | 300 g] and cook over high heat until browned.",
     "Add the @[oyster sauce | 1 tbsp], @[soy sauce | 1 tbsp], @[fish sauce | 1 tsp] and @[sugar | 1 tsp], toss, then throw in the @[holy basil | 1 large handful]. Serve over @[jasmine rice | 2 portions | (cooked)] with an egg on top."
   ],
-  "docs/design/recipes/Asian/Teriyaki Salmon Bowl.cook": [
+  "test-data/design/Asian/Teriyaki Salmon Bowl.cook": [
     "= Rice",
     "Cook the @[jasmine rice | 350 g].",
     "= Asian Cucumber Salad",
@@ -29,30 +29,30 @@
     "> Optional: add water and cornstarch and let the sauce thicken.",
     "Serve the cucumber salad with the salmon on the rice and top with @[sesame seeds] and @[spring onions | 0.5 bunch]."
   ],
-  "docs/design/recipes/Baking/Almond Olive Oil Cake.cook": [
+  "test-data/design/Baking/Almond Olive Oil Cake.cook": [
     "Heat the oven to 170°C. Line a #[22 cm round tin] with parchment.",
     "Whisk the @[eggs | 3 large] and @[caster sugar | 180 g] until pale, about ~[ | 2 minutes].",
     "Stream in the @[olive oil | 180 ml] while whisking, then add the zest and juice of the @[lemons | 2].",
     "Fold in the @[ground almonds | 200 g], @[fine semolina | 100 g] and @[baking powder | 1 tsp] gently.",
     "Bake ~[ | 40–45 minutes] until a skewer comes out with a few moist crumbs."
   ],
-  "docs/design/recipes/Baking/Brown-Butter Plum Tart.cook": [
+  "test-data/design/Baking/Brown-Butter Plum Tart.cook": [
     "Line a #[24 cm tart tin] with the @[shortcrust pastry | 1 sheet] and chill for ~[ | 20 minutes]. Heat the oven to 190°C.",
     "Whisk the @[butter | 100 g | (browned and cooled)], @[ground almonds | 100 g], @[sugar | 80 g], @[eggs | 2] and @[plain flour | 1 tbsp] until smooth. Spread it in the case.",
     "Fan the @[plums | 600 g | (sliced)] over the top in tight circles.",
     "Bake ~[ | 40 minutes] until golden and set. Brush with warm @[apricot jam | 2 tbsp] while hot."
   ],
-  "docs/design/recipes/Basics/Sauces/Teriyaki Sauce.cook": [
+  "test-data/design/Basics/Sauces/Teriyaki Sauce.cook": [
     "Bring @[soy sauce | 100 ml], @[mirin | 100 ml] and @[cane sugar | 2 tbsp] to the boil in a #[small saucepan].",
     "Simmer for ~[ | 5 minutes] until slightly syrupy. Keeps two weeks in the fridge."
   ],
-  "docs/design/recipes/Italian/Desserts/Tiramisu.cook": [
+  "test-data/design/Italian/Desserts/Tiramisu.cook": [
     "Whisk the yolks of the @[eggs | 4 | (separated)] and the @[caster sugar | 100 g] until pale and thick, about ~[ | 3 minutes]. Beat in the @[mascarpone | 500 g] until smooth.",
     "Whisk the whites to soft peaks and fold them in.",
     "Mix the @[strong espresso | 300 ml | (cooled)] and @[Marsala | 3 tbsp] in a #[shallow dish]. Dip each of the @[savoiardi biscuits | 250 g] for one second per side and lay them in the dish.",
     "Spread half the cream over, repeat the layers, and finish with cream. Chill overnight. Dust with @[cocoa powder | 2 tbsp]."
   ],
-  "docs/design/recipes/Italian/Late-Summer Panzanella.cook": [
+  "test-data/design/Italian/Late-Summer Panzanella.cook": [
     "= Bread",
     "Toast the @[day-old sourdough | 400 g | (torn)] on a #[baking tray] with @[olive oil | 2 tbsp] and @[salt | =1 pinch] at 200°C for ~[ | 8–10 minutes] until golden but still chewy in the middle. Cool on the tray.",
     "= Dressing",
@@ -62,26 +62,26 @@
     "Tear the @?[burrata | 1 ball] over the top, finish with @[flaky salt] and @[black pepper], and serve immediately.",
     "> The bread should drink up the dressing. That’s the whole point."
   ],
-  "docs/design/recipes/Italian/Saffron Risotto.cook": [
+  "test-data/design/Italian/Saffron Risotto.cook": [
     "Steep the @[saffron threads | 1 pinch] in a ladle of hot @[stock | 1.2 l].",
     "Soften the @[leek | 1 small | (finely chopped)] in half the @[butter | 60 g] for ~[ | 8 minutes] without colouring. Add the @[carnaroli rice | 300 g] and toast for ~[ | 2 minutes].",
     "Add the @[dry white wine | 125 ml], then the stock a ladle at a time, stirring, for ~[ | 18 minutes]. Stir in the saffron stock halfway.",
     "Off the heat, beat in the remaining butter and the @[Parmesan | 60 g | (finely grated)]. Rest ~[ | 2 minutes] and serve loose."
   ],
-  "docs/design/recipes/Italian/Slow-Roasted Tomato Bread.cook": [
+  "test-data/design/Italian/Slow-Roasted Tomato Bread.cook": [
     "Heat the oven to 140°C. Halve the @[vine tomatoes | 8] and lay them cut-side up on a #[parchment-lined tray].",
     "Drizzle with @[olive oil | 4 tbsp], scatter @[thyme | 2 sprigs] and @[flaky sea salt | 1 tsp]. Roast for ~[ | 105 minutes] until shrunken and sweet.",
     "Toast the @[sourdough | 4 thick slices] until deeply golden. Rub each slice with the cut side of the @[garlic | 1 clove | (halved)].",
     "Pile the tomatoes onto the toast and spoon over the rich oil from the tray."
   ],
-  "docs/design/recipes/Soups/Leek and Potato Soup.cook": [
+  "test-data/design/Soups/Leek and Potato Soup.cook": [
     "Slice the @[leeks | 4 large] finely and wash thoroughly.",
     "Melt the @[unsalted butter | 60 g] over low heat. Add the leeks and @[salt]; sweat for ~[ | 15 minutes] until soft, never coloured.",
     "Dice the @[floury potatoes | 500 g]. Add with the @[bay leaf | 1] and @[stock | 1.2 l].",
     "Simmer gently for ~[ | 20 minutes] until the potatoes are completely tender. Remove the bay.",
     "Blend until silky. Stir in the @[double cream | 150 ml] and season with @[white pepper]."
   ],
-  "docs/design/recipes/Sunday Zopf.cook": [
+  "test-data/design/Sunday Zopf.cook": [
     "Mix the @[plain flour | 500 g] and @[salt | 1.5 tsp] in a #[large bowl]. Crumble in the @[fresh yeast | 20 g], add the @[butter | 60 g | (soft)] and @[milk | 300 ml | (lukewarm)] and knead for ~[ | 10 minutes] until smooth and elastic.",
     "Cover and leave to rise for ~[ | 90 minutes] until doubled.",
     "Divide in two, roll into long strands and braid. Leave to rise ~[ | 30 minutes] more.",

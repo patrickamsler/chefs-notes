@@ -10,10 +10,10 @@ import { parsed } from "./helpers.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path: string) => readFileSync(root + path, "utf8");
-const faultyRecipe = "docs/design/recipes/Basics/Vegetable Stock.cook";
+const faultyRecipe = "test-data/design/Basics/Vegetable Stock.cook";
 
 test("every sample recipe has an expected result", () => {
-  const paths = globSync(["test-data/**/*.cook", "docs/design/recipes/**/*.cook"], { cwd: root });
+  const paths = globSync("test-data/**/*.cook", { cwd: root });
   expect(paths.sort()).toEqual([...Object.keys(expectedRecipes), faultyRecipe].sort());
 });
 
