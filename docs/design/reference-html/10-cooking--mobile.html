@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cooking mode (mobile)</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,0&amp;display=block"
+    />
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-bar app-bar--cooking">
+        <button type="button" aria-label="Exit cooking mode" class="icon-button app-bar__close">
+          <span aria-hidden="true" class="icon">close</span>
+        </button>
+        <div class="app-bar__recipe">
+          <span class="app-bar__recipe-title">Teriyaki Salmon Bowl</span
+          ><span class="app-bar__recipe-servings">4 servings</span>
+        </div>
+      </header>
+      <div
+        role="progressbar"
+        aria-valuemin="1"
+        aria-valuenow="4"
+        aria-valuemax="5"
+        aria-label="Step 4 of 5 in the whole recipe"
+        class="cooking-progress"
+      >
+        <i class="cooking-progress__segment cooking-progress__segment--done"></i
+        ><i
+          class="cooking-progress__segment cooking-progress__segment--done cooking-progress__segment--section-start"
+        ></i
+        ><i
+          class="cooking-progress__segment cooking-progress__segment--done cooking-progress__segment--section-start"
+        ></i
+        ><i class="cooking-progress__segment cooking-progress__segment--done"></i
+        ><i class="cooking-progress__segment"></i>
+      </div>
+      <main class="cooking">
+        <div class="cooking__step">
+          <div class="cooking__heading">
+            <h2 class="cooking__section">Teriyaki Salmon</h2>
+            <span class="cooking__count">Step 2 of 3</span>
+          </div>
+          <p class="cooking__text">
+            Sear the salmon pieces in <span class="ingredient-mention">vegetable oil</span> in a frying pan
+            for
+            <button type="button" aria-label="Start timer, 4 minutes" class="timer-button">
+              <span aria-hidden="true" class="icon">timer</span>4 minutes</button
+            >. Once they are brown on the outside, deglaze with the
+            <span class="ingredient-mention">Teriyaki Sauce</span>.
+          </p>
+          <div role="note" class="note note--large">
+            <span aria-hidden="true" class="icon">sticky_note_2</span
+            ><span>Optional: add water and cornstarch and let the sauce thicken.</span>
+          </div>
+        </div>
+        <aside class="card cooking__ingredients">
+          <h2 class="cooking__ingredients-title">For this step</h2>
+          <div class="ingredient"><span>vegetable oil</span><span class="ingredient__amount"></span></div>
+          <div class="ingredient">
+            <span>Teriyaki Sauce</span><span class="ingredient__amount">100 ml</span>
+          </div>
+        </aside>
+      </main>
+      <div class="cooking-nav">
+        <button type="button" class="button button--outlined button--xlarge">
+          <span aria-hidden="true" class="icon">arrow_back</span>Previous</button
+        ><button type="button" class="button button--filled button--xlarge cooking-nav__next">
+          Next step<span aria-hidden="true" class="icon">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

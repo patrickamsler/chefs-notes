@@ -1,0 +1,65 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'tokens' as t;
+
+@mixin desktop {
+  @media (min-width: #{t.$breakpoint-desktop}) {
+    @content;
+  }
+}
+
+@mixin type($name) {
+  $style: map.get(t.$type-scale, $name);
+
+  @if not $style {
+    @error 'Unknown type style "#{$name}".';
+  }
+
+  font-size: list.nth($style, 1);
+  font-weight: list.nth($style, 3);
+  line-height: list.nth($style, 2);
+  letter-spacing: list.nth($style, 4);
+
+  @if list.nth($style, 5) {
+    font-family: t.$font-heading;
+    text-wrap: balance;
+  }
+}
+
+// Hover and press feedback for everything clickable.
+@mixin state-layer {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: currentcolor;
+    border-radius: inherit;
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  &:hover::after {
+    opacity: 0.08;
+  }
+
+  &:active::after {
+    opacity: 0.1;
+  }
+}
+
+@mixin single-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin clamp($lines) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+}

@@ -1,0 +1,71 @@
+# How the app behaves
+
+Things the pictures don’t show. This is the agreed behaviour of the prototype.
+
+## Servings and amounts
+
+- The − and + buttons change the servings one at a time, from 1 to 24. All amounts change with them: in the list, below each step and in cooking mode.
+- The list always says how many servings the recipe was written for. After a change, “Reset” goes back to that. Cooking mode then shows both: “6 servings (written for 4)”.
+- Without servings in the file, the buttons multiply the recipe instead: ×1 to ×8.
+- Amounts from 20 g or 20 ml are rounded to the nearest 5. Other measured amounts, such as tbsp, use ¼, ⅓, ½, ⅔ and ¾, or one decimal place if none of these fits.
+- Countable things (eggs, cloves, slices, bunches) are rounded to halves, never finer and never below ½: 1 clove for 4 becomes 1½ for 5.
+- Ranges scale at both ends: 2–3 tbsp becomes 4–6 tbsp.
+- Units are never converted: 1000 g stays 1000 g.
+- Amounts written with = in the file, such as `{=1%pinch}`, never change. The list marks them “fixed”.
+- Amounts in words and ingredients without an amount stay as they are.
+- Cooking times and timers don’t change with the servings.
+- Each recipe keeps its own servings.
+
+## Cooking mode
+
+- “Start cooking” always begins at step 1.
+- If the recipe has sections, the section is the heading and steps are counted within it, as on the recipe page. The bar at the top covers the whole recipe, with a wider gap between sections.
+- A note in the file appears together with the step before it.
+- Closing, or “Finish” on the last step, returns to the recipe page.
+
+## Timers
+
+- Tapping a time in a step starts a timer. This works only in cooking mode.
+- A range starts with the shorter time: 8–10 minutes starts at 8:00.
+- Several timers can run at once. Tapping the same time again adds another one.
+- Timers keep running when you change step, leave cooking mode or open another page.
+- Tapping a timer opens cooking mode at its step.
+- A finished timer turns red, plays a sound once on whatever page is open, and stays until you remove it.
+
+## Folders and search
+
+- Folders come first, then recipes in alphabetical order. A folder’s count includes its subfolders.
+- Search updates as you type and covers all folders. It looks at titles, descriptions, tags and ingredients.
+- If an ingredient matches, the card shows the first match. A matching tag is highlighted and always visible.
+- Cards show up to three tags, then “+2” for the rest.
+
+## Recipe file
+
+- Without a title in the file, the file name is used.
+- A web address in “source” becomes a link with the site’s name. Other text is shown as text.
+- An ingredient that points to another recipe opens it from the step text. In cooking mode it isn’t a link.
+
+## After a reload
+
+- Servings, timers and the choice of light or dark are kept in this browser.
+- A running timer goes on during the reload. If it ended in the meantime, it shows as done. A paused timer stays paused.
+- Until someone chooses light or dark, the app follows the system.
+
+## Navigation
+
+- Mobile: pages other than home and search show a back arrow instead of logo and name. It goes to the parent folder.
+- Mobile: the search field is the first element of home, folder and search pages and scrolls away. Recipe pages have no search field.
+- Desktop: the search field is in the top bar and always visible, except in cooking mode and when the recipe folder can’t be read.
+- Opening another page scrolls to the top and clears the search.
+- The button at the right of the top bar switches between light and dark.
+
+## Step photos
+
+`Teriyaki Salmon Bowl.2.jpg` belongs to step 2 of the whole recipe, counted across sections, even though the page shows that step as step 1 of its section.
+
+## Notes for building
+
+- Measured units are mg, g, kg, ml, cl, dl, l, tsp, tbsp, cup, oz, fl oz, lb, TL and EL. An amount with any other unit, or without a unit, is countable.
+- Halves are rounded to the nearest one, and a tie goes up: 1.25 becomes 1½. At the original servings, amounts stay as written in the file.
+- Store the servings per recipe path, and timers with their end time (or the time left if paused), in `localStorage`. Don’t store a ticking value.
+- Browsers may block sound until the user has tapped something. Starting a timer counts, but after a reload the sound can stay silent until the next tap. The red timer must therefore work without it.

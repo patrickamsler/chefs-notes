@@ -1,0 +1,109 @@
+@use '../tokens' as t;
+@use '../mixins' as m;
+
+.recipe-header {
+  display: grid;
+  align-items: start;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+
+  @include m.desktop {
+    gap: 24px 40px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  &__photo {
+    overflow: hidden;
+    height: 220px;
+    background: var(--kn-sunk);
+    border-radius: t.$radius-card;
+    grid-column: 1 / -1;
+    order: -1;
+
+    @include m.desktop {
+      height: 300px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__title {
+    @include m.type('headline');
+
+    @include m.desktop {
+      @include m.type('display');
+    }
+  }
+
+  &__description {
+    @include m.type('body-large');
+
+    max-width: 720px;
+    color: var(--kn-text-muted);
+    text-wrap: pretty;
+
+    @include m.desktop {
+      @include m.type('title-large');
+
+      font-weight: 400;
+    }
+  }
+
+  &__facts {
+    --icon-size: 20px;
+
+    @include m.type('body');
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    text-wrap: pretty;
+  }
+
+  // Time, or a source that is plain text
+  &__fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+
+    .icon {
+      color: var(--kn-text-muted);
+    }
+  }
+
+  // Source that is a web address: shows only the site name
+  &__source {
+    display: inline-flex;
+    min-height: t.$touch-target;
+    align-items: center;
+    margin: -12px 0;
+    color: var(--kn-primary);
+    font-weight: 600;
+    gap: 6px;
+    text-decoration: none;
+
+    .icon + span {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__action {
+    @include m.desktop {
+      padding-top: 30px;
+    }
+  }
+}

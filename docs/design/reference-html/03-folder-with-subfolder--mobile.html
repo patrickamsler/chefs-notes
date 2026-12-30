@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Folder with a subfolder (mobile)</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,0&amp;display=block"
+    />
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-bar">
+        <button type="button" aria-label="Back" class="icon-button app-bar__back">
+          <span aria-hidden="true" class="icon">arrow_back</span>
+        </button>
+        <div class="app-bar__spacer"></div>
+        <button type="button" aria-label="Use dark colours" class="icon-button">
+          <span aria-hidden="true" class="icon">dark_mode</span>
+        </button>
+      </header>
+      <main class="app__scroll">
+        <div class="page">
+          <div role="search" class="search">
+            <span aria-hidden="true" class="icon">search</span
+            ><input aria-label="Search recipes" placeholder="Search recipes" value="" class="search__input" />
+          </div>
+          <div class="page-heading">
+            <nav aria-label="Folders" class="breadcrumb">
+              <button type="button" class="breadcrumb__link">Recipes</button
+              ><span aria-hidden="true" class="breadcrumb__separator">/</span
+              ><b aria-current="page" class="breadcrumb__current">Italian</b>
+            </nav>
+            <h1 class="page-heading__title">Italian</h1>
+            <p aria-live="polite" class="page-heading__count">1 folder, 4 recipes</p>
+          </div>
+          <div class="card-grid">
+            <button type="button" class="card recipe-card">
+              <span class="recipe-card__media"><span aria-hidden="true" class="icon">folder</span></span
+              ><span class="recipe-card__body"
+                ><span class="recipe-card__title">Desserts</span
+                ><span class="recipe-card__count">1 recipe</span></span
+              ></button
+            ><button type="button" class="card recipe-card">
+              <span class="recipe-card__media"
+                ><img src="../recipes/Italian/Late-Summer%20Panzanella.jpg" alt="" /></span
+              ><span class="recipe-card__body"
+                ><span class="recipe-card__title">Late-Summer Panzanella</span
+                ><span class="recipe-card__description"
+                  >A loose, generous bread salad. Mostly an excuse for stale sourdough and a bottle of good
+                  vinegar.</span
+                ><span class="recipe-card__footer"
+                  ><span class="recipe-card__meta"
+                    ><span class="tag-list"
+                      ><span class="tag">salad</span><span class="tag">summer</span></span
+                    ><span role="img" aria-label="Serves 4" title="Serves 4" class="recipe-card__servings"
+                      ><span aria-hidden="true" class="icon">group</span>4</span
+                    ></span
+                  ></span
+                ></span
+              ></button
+            ><button type="button" class="card recipe-card">
+              <span class="recipe-card__media"
+                ><img src="../recipes/Italian/Saffron%20Risotto.jpg" alt="" /></span
+              ><span class="recipe-card__body"
+                ><span class="recipe-card__title">Saffron Risotto</span
+                ><span class="recipe-card__description"
+                  >Golden, loose and glossy, finished with cold butter and a snowfall of Parmesan.</span
+                ><span class="recipe-card__footer"
+                  ><span class="recipe-card__meta"
+                    ><span class="tag-list"
+                      ><span class="tag">rice</span><span class="tag">vegetarian</span></span
+                    ><span role="img" aria-label="Serves 4" title="Serves 4" class="recipe-card__servings"
+                      ><span aria-hidden="true" class="icon">group</span>4</span
+                    ></span
+                  ></span
+                ></span
+              ></button
+            ><button type="button" class="card recipe-card">
+              <span class="recipe-card__media"
+                ><img src="../recipes/Italian/Slow-Roasted%20Tomato%20Bread.jpg" alt="" /></span
+              ><span class="recipe-card__body"
+                ><span class="recipe-card__title">Slow-Roasted Tomato Bread</span
+                ><span class="recipe-card__description"
+                  >Sweet, jammy tomatoes piled on toasted sourdough with sea salt and good olive oil.</span
+                ><span class="recipe-card__footer"
+                  ><span class="recipe-card__meta"
+                    ><span class="tag-list"
+                      ><span class="tag">bread</span><span class="tag">summer</span></span
+                    ><span role="img" aria-label="Serves 4" title="Serves 4" class="recipe-card__servings"
+                      ><span aria-hidden="true" class="icon">group</span>4</span
+                    ></span
+                  ></span
+                ></span
+              >
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

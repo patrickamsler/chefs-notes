@@ -1,0 +1,150 @@
+@use '../tokens' as t;
+@use '../mixins' as m;
+
+.steps {
+  display: flex;
+  flex-direction: column;
+}
+
+// One per section in the file. Without sections: one, without title.
+.step-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  & + & {
+    margin-top: 48px;
+  }
+
+  &__title {
+    @include m.type('headline-small');
+
+    padding-bottom: 4px;
+  }
+}
+
+.step {
+  display: grid;
+  padding: 12px 14px 16px;
+  background: var(--kn-card);
+  border-radius: t.$radius-card;
+  box-shadow: t.$shadow-card;
+  gap: 8px;
+  grid-template-columns: 24px minmax(0, 1fr);
+
+  @include m.desktop {
+    padding: 14px 20px 18px;
+    gap: 12px;
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  &__number {
+    color: var(--kn-primary);
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 36px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__text {
+    max-width: 68ch;
+    margin-top: 4px;
+    font-size: 17px;
+    line-height: 28px;
+    text-wrap: pretty;
+  }
+
+  // Ingredients of this step with amounts, vertical line on the left
+  &__ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 12px;
+    border-left: 2px solid color-mix(in srgb, var(--kn-text-muted) 35%, transparent);
+    margin-top: 14px;
+    color: var(--kn-text-muted);
+    font-size: 14px;
+    gap: 8px 24px;
+    line-height: 22px;
+
+    b {
+      color: var(--kn-text);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+  }
+
+  &__photo {
+    overflow: hidden;
+    width: 100%;
+    max-width: 360px;
+    height: 200px;
+    background: var(--kn-sunk);
+    border-radius: t.$radius-card;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+// Ingredient inside a step text, without its amount
+.ingredient-mention {
+  color: var(--kn-primary);
+  font-weight: 600;
+
+  // Points to another recipe
+  &--link {
+    display: inline;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// Time inside a step text on the recipe page (not clickable)
+.duration {
+  --icon-size: 1.05em;
+
+  font-weight: 600;
+  white-space: nowrap;
+
+  .icon {
+    margin-right: 0.15em;
+    vertical-align: -0.16em;
+  }
+}
+
+.note {
+  --icon-size: 20px;
+
+  display: flex;
+  padding: 16px 20px;
+  background: var(--kn-sunk);
+  border-radius: t.$radius-block;
+  font-size: 15px;
+  gap: 12px;
+  line-height: 24px;
+
+  .icon {
+    margin-top: 2px;
+  }
+
+  // Cooking mode
+  &--large {
+    font-size: 17px;
+    line-height: 26px;
+
+    .icon {
+      margin-top: 3px;
+    }
+  }
+}

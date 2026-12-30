@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipe with little information, no sections (mobile)</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,0&amp;display=block"
+    />
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-bar">
+        <button type="button" aria-label="Back" class="icon-button app-bar__back">
+          <span aria-hidden="true" class="icon">arrow_back</span>
+        </button>
+        <div class="app-bar__spacer"></div>
+        <button type="button" aria-label="Use dark colours" class="icon-button">
+          <span aria-hidden="true" class="icon">dark_mode</span>
+        </button>
+      </header>
+      <main class="app__scroll">
+        <div class="page">
+          <nav aria-label="Folders" class="breadcrumb breadcrumb--recipe">
+            <button type="button" class="breadcrumb__link">Recipes</button
+            ><span aria-hidden="true" class="breadcrumb__separator">/</span
+            ><button type="button" class="breadcrumb__link">Basics</button
+            ><span aria-hidden="true" class="breadcrumb__separator">/</span
+            ><button type="button" class="breadcrumb__link">Sauces</button
+            ><span aria-hidden="true" class="breadcrumb__separator">/</span>
+          </nav>
+          <div class="recipe-header">
+            <div class="recipe-header__text">
+              <h1 class="recipe-header__title">Teriyaki Sauce</h1>
+              <div class="recipe-header__facts">
+                <span class="recipe-header__fact"
+                  ><span aria-hidden="true" class="icon">schedule</span>10 min</span
+                >
+              </div>
+            </div>
+            <div class="recipe-header__action">
+              <button type="button" class="button button--filled button--large">
+                <span aria-hidden="true" class="icon">skillet</span>Start cooking
+              </button>
+            </div>
+          </div>
+          <div class="recipe-layout">
+            <aside aria-label="Ingredients" class="card ingredients">
+              <div class="ingredients__header">
+                <h2 class="ingredients__title">Ingredients</h2>
+                <div role="group" aria-label="Batch size" class="stepper">
+                  <button type="button" aria-label="Less" class="icon-button stepper__button">
+                    <span aria-hidden="true" class="icon">remove</span></button
+                  ><span aria-live="polite" class="stepper__value">×1</span
+                  ><button type="button" aria-label="More" class="icon-button stepper__button">
+                    <span aria-hidden="true" class="icon">add</span>
+                  </button>
+                </div>
+              </div>
+              <div class="ingredients__written"><span>No servings given in the recipe</span></div>
+              <div class="ingredient">
+                <span>soy sauce</span><span class="ingredient__amount">100 ml</span>
+              </div>
+              <div class="ingredient"><span>mirin</span><span class="ingredient__amount">100 ml</span></div>
+              <div class="ingredient">
+                <span>cane sugar</span><span class="ingredient__amount">2 tbsp</span>
+              </div>
+              <div class="ingredients__cookware">
+                <h3>Cookware</h3>
+                <p>small saucepan</p>
+              </div>
+            </aside>
+            <div class="steps">
+              <section class="step-section">
+                <div class="step">
+                  <span class="step__number">1</span>
+                  <div class="step__content">
+                    <p class="step__text">
+                      Bring <span class="ingredient-mention">soy sauce</span>,
+                      <span class="ingredient-mention">mirin</span> and
+                      <span class="ingredient-mention">cane sugar</span> to the boil in a small saucepan.
+                    </p>
+                    <div class="step__ingredients">
+                      <span>soy sauce <b>100 ml</b></span
+                      ><span>mirin <b>100 ml</b></span
+                      ><span>cane sugar <b>2 tbsp</b></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="step">
+                  <span class="step__number">2</span>
+                  <div class="step__content">
+                    <p class="step__text">
+                      Simmer for
+                      <span class="duration"
+                        ><span aria-hidden="true" class="icon">timer</span>5 minutes</span
+                      >
+                      until slightly syrupy. Keeps two weeks in the fridge.
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

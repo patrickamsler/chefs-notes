@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>File with an error (desktop)</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,0&amp;display=block"
+    />
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-bar">
+        <button type="button" aria-label="Chef’s Notes, all recipes" class="app-bar__home">
+          <span class="app-bar__logo"><span aria-hidden="true" class="icon">menu_book</span></span
+          ><span class="app-bar__name">Chef’s Notes</span>
+        </button>
+        <div class="app-bar__spacer"></div>
+        <div role="search" class="search search--bar">
+          <span aria-hidden="true" class="icon">search</span
+          ><input aria-label="Search recipes" placeholder="Search recipes" value="" class="search__input" />
+        </div>
+        <button type="button" aria-label="Use dark colours" class="icon-button">
+          <span aria-hidden="true" class="icon">dark_mode</span>
+        </button>
+      </header>
+      <main class="app__scroll">
+        <div class="page">
+          <nav aria-label="Folders" class="breadcrumb breadcrumb--recipe">
+            <button type="button" class="breadcrumb__link">Recipes</button
+            ><span aria-hidden="true" class="breadcrumb__separator">/</span
+            ><button type="button" class="breadcrumb__link">Basics</button
+            ><span aria-hidden="true" class="breadcrumb__separator">/</span>
+          </nav>
+          <h1 class="file-error__title">Vegetable Stock</h1>
+          <div class="file-error">
+            <div role="alert" class="file-error__message">
+              <span aria-hidden="true" class="icon">error</span>
+              <div>
+                <b>This recipe can’t be shown</b
+                ><span
+                  >The information block starts on line 1 but is never closed. Add a line with --- after line
+                  3, then save the file.</span
+                >
+              </div>
+            </div>
+            <div class="file-error__file">
+              <span class="file-error__path">/srv/recipes/Basics/Vegetable Stock.cook</span>
+              <div tabindex="0" role="region" aria-label="File content" class="file-error__source">
+                <div class="file-error__line file-error__line--bad"> 1  ---</div>
+                <div class="file-error__line"> 2  title: Vegetable Stock</div>
+                <div class="file-error__line"> 3  servings: 6</div>
+                <div class="file-error__line"> 4  </div>
+                <div class="file-error__line"> 5  Roughly chop the @onions{2}, @carrots{3} and @celery{2%sticks}.</div>
+                <div class="file-error__line"> 6  </div>
+                <div class="file-error__line"> 7  Cover with @water{2%l} and simmer for ~{45%minutes}.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
