@@ -1,0 +1,58 @@
+@use "../tokens" as t;
+@use "../mixins" as m;
+
+.tag {
+  --icon-size: 14px;
+
+  display: inline-flex;
+  height: 24px;
+  align-items: center;
+  padding: 0 8px;
+  background: var(--kn-accent-soft);
+  border-radius: t.$radius-control;
+  color: var(--kn-on-accent-soft);
+  font-size: 12px;
+  font-weight: 500;
+  gap: 4px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+
+  &--error {
+    background: var(--kn-error-soft);
+    color: var(--kn-on-error-soft);
+  }
+}
+
+// On cards: one line, up to three tags, then "+2".
+.tag-list {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+
+  &:not(.tag-list--wrap) .tag {
+    @include m.single-line;
+
+    display: block;
+    min-width: 0;
+    line-height: 24px;
+  }
+
+  // Tag that matches the search. Never shortened.
+  .tag--match {
+    flex: none;
+    background: var(--kn-primary);
+    color: var(--kn-on-primary);
+  }
+
+  &__more {
+    flex: none;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  // On the recipe page: all tags, may wrap.
+  &--wrap {
+    flex-wrap: wrap;
+  }
+}

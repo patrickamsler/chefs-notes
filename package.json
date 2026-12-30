@@ -6,11 +6,16 @@
     "node": ">=24"
   },
   "workspaces": [
-    "cooklang"
+    "cooklang",
+    "server",
+    "web"
   ],
   "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "npm run build -w web",
+    "start": "npm start -w server",
     "test": "npm test --workspaces",
-    "typecheck": "npm run typecheck --workspaces",
+    "typecheck": "tsc -p scripts/tsconfig.json && npm run typecheck --workspaces",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
