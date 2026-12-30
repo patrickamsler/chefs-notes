@@ -15,7 +15,15 @@ function amount(source: string): Amount | null {
 }
 
 function ingredient(name: string, rest: Partial<Ingredient> = {}): Ingredient {
-  return { type: "ingredient", name, amount: null, preparation: null, optional: false, isRecipeReference: false, ...rest };
+  return {
+    type: "ingredient",
+    name,
+    amount: null,
+    preparation: null,
+    optional: false,
+    isRecipeReference: false,
+    ...rest,
+  };
 }
 
 const text = (value: string): StepItem => ({ type: "text", value });
@@ -39,7 +47,19 @@ test("a preparation counts towards the longest fit", () => {
 });
 
 test("text that fits no component stays plain text", () => {
-  for (const source of ["@{}", "@", "#{2}", "~{}", "~ {5}", "@?{}", "@? thyme", "me@", "~{%min}", "@(raw)", "5 # 6 ~ 7"]) {
+  for (const source of [
+    "@{}",
+    "@",
+    "#{2}",
+    "~{}",
+    "~ {5}",
+    "@?{}",
+    "@? thyme",
+    "me@",
+    "~{%min}",
+    "@(raw)",
+    "5 # 6 ~ 7",
+  ]) {
     expect(items(source)).toEqual([text(source)]);
   }
 });
@@ -85,7 +105,11 @@ test("ingredients whose name starts with ./ or ../ are recipe references", () =>
 test("a timer has a name, an amount or both", () => {
   expect(items("~rest")).toEqual([{ type: "timer", name: "rest", amount: null }]);
   expect(items("~{1%hour}")).toEqual([
-    { type: "timer", name: null, amount: { quantity: { type: "number", text: "1", value: 1 }, unit: "hour", fixed: false } },
+    {
+      type: "timer",
+      name: null,
+      amount: { quantity: { type: "number", text: "1", value: 1 }, unit: "hour", fixed: false },
+    },
   ]);
 });
 
@@ -95,7 +119,11 @@ test("amounts keep the quantity as written", () => {
     unit: "cups",
     fixed: false,
   });
-  expect(amount("2 – 3")).toEqual({ quantity: { type: "range", text: "2 – 3", start: 2, end: 3 }, unit: null, fixed: false });
+  expect(amount("2 – 3")).toEqual({
+    quantity: { type: "range", text: "2 – 3", start: 2, end: 3 },
+    unit: null,
+    fixed: false,
+  });
   expect(amount("a pinch")).toEqual({ quantity: { type: "text", text: "a pinch" }, unit: null, fixed: false });
   expect(amount("3%")).toMatchObject({ unit: null });
   expect(amount("3%g%h")).toMatchObject({ unit: "g%h" });
@@ -103,7 +131,11 @@ test("amounts keep the quantity as written", () => {
 });
 
 test("a leading = fixes the amount", () => {
-  expect(amount(" = 1-2%tsp")).toEqual({ quantity: { type: "range", text: "1-2", start: 1, end: 2 }, unit: "tsp", fixed: true });
+  expect(amount(" = 1-2%tsp")).toEqual({
+    quantity: { type: "range", text: "1-2", start: 1, end: 2 },
+    unit: "tsp",
+    fixed: true,
+  });
   expect(amount("\\=1")).toEqual({ quantity: { type: "text", text: "=1" }, unit: null, fixed: false });
 });
 
@@ -125,6 +157,9 @@ test.each([
   expect(amount(written)?.quantity).toEqual({ type: "range", text: written, start, end });
 });
 
-test.each(["007", "00.5", "1.", "1,5", "-1", "2-few", "1/0", "1-1/0", "½", "2 3", "\\1", "1\\-2"])("%s is text", (written) => {
-  expect(amount(written)?.quantity).toEqual({ type: "text", text: written.replace("\\", "") });
-});
+test.each(["007", "00.5", "1.", "1,5", "-1", "2-few", "1/0", "1-1/0", "½", "2 3", "\\1", "1\\-2"])(
+  "%s is text",
+  (written) => {
+    expect(amount(written)?.quantity).toEqual({ type: "text", text: written.replace("\\", "") });
+  },
+);

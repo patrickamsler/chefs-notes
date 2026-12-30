@@ -23,7 +23,9 @@ describe("the official Cooklang test suite", () => {
     const steps = blocks.filter((block) => block.type === "step");
     const notes = blocks.filter((block) => block.type === "note");
 
-    expect(steps.map((step) => step.items.map(toCanonicalItem))).toEqual(result.steps.map((step) => step.map(withoutCookwareUnits)));
+    expect(steps.map((step) => step.items.map(toCanonicalItem))).toEqual(
+      result.steps.map((step) => step.map(withoutCookwareUnits)),
+    );
     expect(notes.map((note) => note.runs.map(toCanonicalRun))).toEqual(result.notes ?? []);
     expect(readMetadata(informationBlock?.text ?? "")).toEqual(result.metadata);
   });

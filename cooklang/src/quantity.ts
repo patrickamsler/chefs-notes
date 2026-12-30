@@ -7,7 +7,10 @@ const NUMBER = `(?:${INTEGER})?\\.[0-9]+|(?:${INTEGER}${WHITE_SPACE}+)?${FRACTIO
 
 const ONE_NUMBER = new RegExp(`^(?:${NUMBER})$`, "u");
 const RANGE = new RegExp(`^(${NUMBER})${WHITE_SPACE}*[-–—]${WHITE_SPACE}*(${NUMBER})$`, "u");
-const MIXED_NUMBER = new RegExp(`^(?:(${INTEGER})${WHITE_SPACE}+)?(${INTEGER})${WHITE_SPACE}*/${WHITE_SPACE}*(${INTEGER})$`, "u");
+const MIXED_NUMBER = new RegExp(
+  `^(?:(${INTEGER})${WHITE_SPACE}+)?(${INTEGER})${WHITE_SPACE}*/${WHITE_SPACE}*(${INTEGER})$`,
+  "u",
+);
 
 /** Reads a trimmed quantity. What is neither a range nor a number is text. */
 export function parseQuantity(characters: Character[]): Quantity {

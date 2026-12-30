@@ -219,21 +219,13 @@
     "Bake in a preheated #[oven] at 190°C for ~[ | 30 minutes] until peppers are tender and cheese is bubbling.",
     "Serve with @[./Sauces/Salsa Verde]."
   ],
-  "test-data/cooklang-org/spec-examples/comments-1.cook": [
-    "Mash @[potato | 2 kg] until smooth "
-  ],
-  "test-data/cooklang-org/spec-examples/comments-2.cook": [
-    "Slowly add @[milk | 4 cup] , keep mixing"
-  ],
+  "test-data/cooklang-org/spec-examples/comments-1.cook": ["Mash @[potato | 2 kg] until smooth "],
+  "test-data/cooklang-org/spec-examples/comments-2.cook": ["Slowly add @[milk | 4 cup] , keep mixing"],
   "test-data/cooklang-org/spec-examples/cookware-1.cook": [
     "Place the potatoes into a #[pot]. Mash the potatoes with a #[potato masher]."
   ],
-  "test-data/cooklang-org/spec-examples/ingredients-1.cook": [
-    "Then add @[salt] and @[ground black pepper] to taste."
-  ],
-  "test-data/cooklang-org/spec-examples/ingredients-2.cook": [
-    "Poke holes in @[potato | 2]."
-  ],
+  "test-data/cooklang-org/spec-examples/ingredients-1.cook": ["Then add @[salt] and @[ground black pepper] to taste."],
+  "test-data/cooklang-org/spec-examples/ingredients-2.cook": ["Poke holes in @[potato | 2]."],
   "test-data/cooklang-org/spec-examples/ingredients-3.cook": [
     "Place @[bacon strips | 1 kg] on a baking sheet and glaze with @[syrup | 0.5 tbsp]."
   ],
@@ -270,17 +262,12 @@
   "test-data/cooklang-org/spec-examples/short-hand-preparations-1.cook": [
     "Mix @[onion | 1 | (peeled and finely chopped)] and @[garlic | 2 cloves | (peeled and minced)] into paste."
   ],
-  "test-data/cooklang-org/spec-examples/steps-1.cook": [
-    "A step, the same step.",
-    "A different step."
-  ],
+  "test-data/cooklang-org/spec-examples/steps-1.cook": ["A step, the same step.", "A different step."],
   "test-data/cooklang-org/spec-examples/steps-2.cook": [
     "Lay out the @[rice paper | 1].\nTop with @[avocado | 0.5 | (sliced)],\n@[cucumber | 0.5 | (julienned)],\nand @[cooked shrimp | 4]."
   ],
   "test-data/cooklang-org/spec-examples/timer-1.cook": [
     "Lay the potatoes on a #[baking sheet] and place into the #[oven]. Bake for ~[ | 25 minutes]."
   ],
-  "test-data/cooklang-org/spec-examples/timer-2.cook": [
-    "Boil @[eggs | 2] for ~[eggs | 3 minutes]."
-  ]
+  "test-data/cooklang-org/spec-examples/timer-2.cook": ["Boil @[eggs | 2] for ~[eggs | 3 minutes]."]
 }

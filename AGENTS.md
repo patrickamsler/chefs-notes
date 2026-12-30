@@ -12,6 +12,8 @@ Run from the root, for all workspaces: `npm test` and `npm run typecheck`. For o
 file: `npx vitest run test/notes.test.ts` in the workspace. There is no build step: Node
 and Vitest run the TypeScript sources directly.
 
+Run `npm run format` before committing. It leaves Markdown, `docs/` and `test-data/` alone.
+
 ## Layout
 
 Three npm workspaces, all TypeScript. Only `cooklang` exists so far:

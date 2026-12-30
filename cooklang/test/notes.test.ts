@@ -27,9 +27,7 @@ test("later lines of a note may leave out the marker", () => {
 });
 
 test("a > inside a step is text", () => {
-  expect(blocks("Mix\n> not a note")).toEqual([
-    { type: "step", items: [{ type: "text", value: "Mix > not a note" }] },
-  ]);
+  expect(blocks("Mix\n> not a note")).toEqual([{ type: "step", items: [{ type: "text", value: "Mix > not a note" }] }]);
 });
 
 test("a > after a hard break is text", () => {
@@ -42,18 +40,27 @@ test("a note without text is left out", () => {
 
 // Expected results from the examples of CommonMark 0.31.2
 test.each<[string, (string | Partial<NoteRun>)[]]>([
-  ["a*\"foo\"*", ["a*\"foo\"*"]],
+  ['a*"foo"*', ['a*"foo"*']],
   ["foo*bar*", ["foo", { value: "bar", emphasis: true }]],
   ["foo_bar_", ["foo_bar_"]],
   ["foo-_(bar)_", ["foo-", { value: "(bar)", emphasis: true }]],
   ["*foo bar *", ["*foo bar *"]],
-  ["*foo**bar**baz*", [
-    { value: "foo", emphasis: true },
-    { value: "bar", strong: true, emphasis: true },
-    { value: "baz", emphasis: true },
-  ]],
+  [
+    "*foo**bar**baz*",
+    [
+      { value: "foo", emphasis: true },
+      { value: "bar", strong: true, emphasis: true },
+      { value: "baz", emphasis: true },
+    ],
+  ],
   ["*foo**bar*", [{ value: "foo**bar", emphasis: true }]],
-  ["***foo** bar*", [{ value: "foo", strong: true, emphasis: true }, { value: " bar", emphasis: true }]],
+  [
+    "***foo** bar*",
+    [
+      { value: "foo", strong: true, emphasis: true },
+      { value: " bar", emphasis: true },
+    ],
+  ],
   ["**foo*", ["*", { value: "foo", emphasis: true }]],
   ["*foo**", [{ value: "foo", emphasis: true }, "*"]],
   ["****foo****", [{ value: "foo", strong: true }]],

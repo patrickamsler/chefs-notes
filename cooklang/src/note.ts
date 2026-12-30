@@ -1,4 +1,12 @@
-import { type Character, isAnyWhiteSpace, isHardBreak, isMarker, isWhiteSpace, joinLines, toText } from "./characters.ts";
+import {
+  type Character,
+  isAnyWhiteSpace,
+  isHardBreak,
+  isMarker,
+  isWhiteSpace,
+  joinLines,
+  toText,
+} from "./characters.ts";
 import type { Note, NoteRun } from "./types.ts";
 
 /** The formatting of one character, or null if it is markup and not part of the text. */
@@ -162,7 +170,8 @@ function matchLinkTarget(characters: Character[], start: number): { destination:
   if (!destination) return null;
 
   let end = skipWhiteSpace(characters, destination.end);
-  if (end > destination.end || destination.endsInWhiteSpace) end = skipWhiteSpace(characters, skipTitle(characters, end));
+  if (end > destination.end || destination.endsInWhiteSpace)
+    end = skipWhiteSpace(characters, skipTitle(characters, end));
   return isMarker(characters[end], ")") ? { destination: destination.text, end: end + 1 } : null;
 }
 
