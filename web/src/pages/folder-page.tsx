@@ -1,5 +1,5 @@
 import type { FolderResponse } from "server";
-import { encodePath, folderAddress, parentPath, pathName } from "../addresses.ts";
+import { folderAddress, folderApiAddress, parentPath, pathName } from "../addresses.ts";
 import { Breadcrumb } from "../components/breadcrumb.tsx";
 import { FolderCard, RecipeCard } from "../components/cards.tsx";
 import { EmptyState } from "../components/empty-state.tsx";
@@ -11,7 +11,7 @@ export function FolderPage({ path }: { path: string }) {
   const isHome = path === "";
   return (
     <ApiPage<FolderResponse>
-      address={isHome ? "/api/folders" : `/api/folders/${encodePath(path)}`}
+      address={folderApiAddress(path)}
       back={isHome ? undefined : folderAddress(parentPath(path))}
       getTitle={() => (isHome ? undefined : pathName(path))}
     >

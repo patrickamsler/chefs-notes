@@ -7,11 +7,19 @@ export function recipeAddress(path: string): string {
   return `/recipes/${encodePath(path)}`;
 }
 
+export function folderApiAddress(path: string): string {
+  return path === "" ? "/api/folders" : `/api/folders/${encodePath(path)}`;
+}
+
+export function recipeApiAddress(path: string): string {
+  return `/api/recipes/${encodePath(path)}`;
+}
+
 export function photoAddress(path: string): string {
   return `/api/photos/${encodePath(path)}`;
 }
 
-export function encodePath(path: string): string {
+function encodePath(path: string): string {
   return path.split("/").map(encodeURIComponent).join("/");
 }
 

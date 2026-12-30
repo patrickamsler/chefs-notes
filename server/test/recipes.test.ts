@@ -260,3 +260,15 @@ test("names with special characters and long paths work", async () => {
   expect((await server.recipe(path)).title).toBe("100% Käse? #1 & \u0065\u0301clair");
   expect((await server.recipe(path.normalize("NFC"))).path).toBe(path);
 });
+
+test("references to different recipes of the same name are not added up", async () => {
+  const recipe = await readRecipe("@./A/Stock{1%l} @./B/Stock{2%l} @Stock{3%l} @./A/Stock{4%l}");
+  expect(recipe.ingredients[0]!.ingredients.map(line)).toEqual(["Stock: 5 l", "Stock: 2 l", "Stock: 3 l"]);
+});
+
+test("numbers in the information block stay as written", async () => {
+  const recipe = await readInformation("title: 007\nsource: 0123\ntags: [1.0, 2e3]\ndescription:\nprep time: 1.50");
+  expect(recipe).toMatchObject({ title: "007", source: { text: "0123" }, tags: ["1.0", "2e3"], description: null });
+  expect(recipe.time.prep).toBe("1.50");
+  expect((await readInformation("title: ~\ntags: null")).title).toBe("Test");
+});

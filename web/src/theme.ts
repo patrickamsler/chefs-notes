@@ -27,10 +27,12 @@ export function useTheme(): { theme: Theme; choose: (theme: Theme) => void } {
 }
 
 function readChoice(): Theme | null {
+  // Without storage, the page itself still knows the choice.
+  let choice = document.documentElement.dataset.theme;
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored === "light" || stored === "dark" ? stored : null;
+    choice = localStorage.getItem(STORAGE_KEY) ?? choice;
   } catch {
-    return null;
+    // Storage is blocked.
   }
+  return choice === "light" || choice === "dark" ? choice : null;
 }

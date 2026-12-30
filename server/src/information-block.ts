@@ -16,7 +16,8 @@ export type InformationResult =
 
 export function readInformation(block: InformationBlock | null): InformationResult {
   const lineCounter = new LineCounter();
-  const document = parseDocument(block?.text ?? "", { lineCounter, prettyErrors: false });
+  // This schema reads every value as text, so that a title such as 007 stays as written.
+  const document = parseDocument(block?.text ?? "", { lineCounter, prettyErrors: false, schema: "failsafe" });
   const firstLine = block?.line ?? 1;
   const lastLine = firstLine + (block?.text.trimEnd().split("\n").length ?? 1) - 1;
 
@@ -44,9 +45,9 @@ export function readInformation(block: InformationBlock | null): InformationResu
 
 function interpret(content: Record<string, unknown>, problems: string[]): Information {
   const readText = (key: string): string | null => {
-    const value = content[key] ?? null;
-    if (value === null) return null;
-    if (isScalar(value)) return String(value).trim() || null;
+    const value = content[key];
+    if (isNothing(value)) return null;
+    if (typeof value === "string") return value.trim() || null;
     problems.push(`"${key}" is not a text`);
     return null;
   };
@@ -75,10 +76,11 @@ function interpret(content: Record<string, unknown>, problems: string[]): Inform
 }
 
 function readTags(value: unknown, problems: string[]): string[] {
-  if (value === undefined || value === null) return [];
-  const values = Array.isArray(value) ? value : isScalar(value) ? String(value).split(",") : [value];
-  if (!values.every(isScalar)) problems.push(`"tags" holds more than texts`);
-  const tags = values.filter(isScalar).map((tag) => String(tag).trim());
+  if (isNothing(value)) return [];
+  const values: unknown[] = Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : [value];
+  const texts = values.filter((tag) => typeof tag === "string");
+  if (texts.length < values.length) problems.push(`"tags" holds more than texts`);
+  const tags = texts.map((tag) => tag.trim());
   return [...new Set(tags)].filter((tag) => tag !== "");
 }
 
@@ -101,6 +103,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function isScalar(value: unknown): value is string | number | boolean | bigint {
-  return ["string", "number", "boolean", "bigint"].includes(typeof value);
+/** Whether a key is missing or has one of the values that YAML reads as null. */
+function isNothing(value: unknown): boolean {
+  return value === undefined || value === null || value === "~" || value === "null";
 }

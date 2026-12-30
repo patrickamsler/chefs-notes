@@ -1,5 +1,5 @@
 import type { RecipeResponse } from "server";
-import { encodePath, folderAddress, parentPath } from "../addresses.ts";
+import { folderAddress, parentPath, recipeApiAddress } from "../addresses.ts";
 import { Breadcrumb } from "../components/breadcrumb.tsx";
 import { FileError } from "../components/file-error.tsx";
 import { IngredientList } from "../components/ingredient-list.tsx";
@@ -11,7 +11,7 @@ export function RecipePage({ path }: { path: string }) {
   const folder = parentPath(path);
   return (
     <ApiPage<RecipeResponse>
-      address={`/api/recipes/${encodePath(path)}`}
+      address={recipeApiAddress(path)}
       back={folderAddress(folder)}
       getTitle={(recipe) => recipe.title}
     >

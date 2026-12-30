@@ -1,5 +1,4 @@
-import type { Quantity } from "cooklang";
-import type { Ingredient } from "./api-types.ts";
+import type { Ingredient, Quantity } from "cooklang";
 
 /** Adds up entries that differ only in their quantity. Each stands where it is first mentioned. */
 export function addUpIngredients(ingredients: Ingredient[]): Ingredient[] {

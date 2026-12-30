@@ -1,16 +1,15 @@
 import { join, posix } from "node:path";
-import type { Block, Cookware, StepItem as ParsedStepItem } from "cooklang";
+import type { Block, Cookware, Ingredient as ParsedIngredient, StepItem as ParsedStepItem } from "cooklang";
 import type {
   FolderResponse,
-  Ingredient,
-  IngredientMention,
+  IngredientGroup,
   RecipeCard,
   RecipeResponse,
   RecipeSection,
   StepItem,
 } from "./api-types.ts";
 import { addUpIngredients } from "./ingredient-list.ts";
-import { type File, findPhotoNamed, type Folder, type RecipeDirectory } from "./recipe-directory.ts";
+import { findPhotoNamed, type Folder, type RecipeDirectory, type RecipeEntry } from "./recipe-directory.ts";
 import type { RecipeContent } from "./recipe-reader.ts";
 
 const { compare } = new Intl.Collator("en", { sensitivity: "base", numeric: true });
@@ -20,7 +19,7 @@ function sortBy<T extends { path: string }>(items: T[], getName: (item: T) => st
   return items.toSorted((a, b) => compare(getName(a), getName(b)) || (a.path < b.path ? -1 : 1));
 }
 
-export function toFolderResponse(folder: Folder, recipeDirectory: string, recipes: RecipeCard[]): FolderResponse {
+export function toFolderResponse(folder: Folder, recipeDirectoryPath: string, recipes: RecipeCard[]): FolderResponse {
   const folders = folder.folders.map((child) => ({
     path: child.path,
     name: child.name,
@@ -29,14 +28,14 @@ export function toFolderResponse(folder: Folder, recipeDirectory: string, recipe
   }));
   return {
     path: folder.path,
-    directory: join(recipeDirectory, folder.path),
+    directory: join(recipeDirectoryPath, folder.path),
     folders: sortBy(folders, (child) => child.name),
     recipes: sortBy(recipes, (recipe) => recipe.title),
     recipeCount: folder.recipeCount,
   };
 }
 
-export function toRecipeCard(file: File, folder: Folder, content: RecipeContent): RecipeCard {
+export function toRecipeCard({ file, folder }: RecipeEntry, content: RecipeContent): RecipeCard {
   const information = content.ok ? content.information : null;
   return {
     path: file.path,
@@ -50,15 +49,15 @@ export function toRecipeCard(file: File, folder: Folder, content: RecipeContent)
 }
 
 export function toRecipeResponse(
-  { file, folder }: { file: File; folder: Folder },
+  { file, folder }: RecipeEntry,
   directory: RecipeDirectory,
-  recipeDirectory: string,
+  recipeDirectoryPath: string,
   content: RecipeContent,
 ): RecipeResponse {
   const { path, name } = file;
   if (!content.ok) {
     const { error, text } = content;
-    return { path, faulty: true, title: name, file: join(recipeDirectory, path), text, error };
+    return { path, faulty: true, title: name, file: join(recipeDirectoryPath, path), text, error };
   }
 
   const { title, description, tags, servings, time, source } = content.information;
@@ -76,9 +75,7 @@ export function toRecipeResponse(
     time,
     source,
     photo: findPhotoNamed(folder, name)?.path ?? null,
-    ingredients: sections
-      .map((section) => ({ section: section.name, ingredients: addUpIngredients(listIngredients(section)) }))
-      .filter((group) => group.ingredients.length > 0),
+    ingredients: listIngredients(content.blocks),
     cookware: listCookware(sections),
     sections,
   };
@@ -121,18 +118,41 @@ function toStepItem(item: ParsedStepItem, findReferenced: Lookup["findReferenced
   if (item.type !== "ingredient") return item;
   const { isRecipeReference, ...ingredient } = item;
   if (!isRecipeReference) return { ...ingredient, recipe: null };
-  const name = posix.basename(item.name).replace(/\.cook$/i, "");
-  return { ...ingredient, name, recipe: findReferenced(item.name) };
+  return { ...ingredient, name: toRecipeName(item.name), recipe: findReferenced(item.name) };
 }
 
 function listItems(section: RecipeSection): StepItem[] {
   return section.blocks.flatMap((block) => (block.type === "step" ? block.items : []));
 }
 
-function listIngredients(section: RecipeSection): Ingredient[] {
-  return listItems(section)
-    .filter((item): item is IngredientMention => item.type === "ingredient")
-    .map(({ name, amount, preparation, optional }) => ({ name, amount, preparation, optional }));
+/** The last part of a recipe reference. */
+function toRecipeName(reference: string): string {
+  return posix.basename(reference).replace(/\.cook$/i, "");
+}
+
+function listIngredients(blocks: Block[]): IngredientGroup[] {
+  let group: { section: string | null; written: ParsedIngredient[] } = { section: null, written: [] };
+  const groups = [group];
+  for (const block of blocks) {
+    if (block.type === "section") {
+      group = { section: block.name, written: [] };
+      groups.push(group);
+    } else if (block.type === "step") {
+      group.written.push(...block.items.filter((item) => item.type === "ingredient"));
+    }
+  }
+  return groups
+    .filter(({ written }) => written.length > 0)
+    .map(({ section, written }) => ({
+      section,
+      // Added up by the names as written, because different references can end in the same name.
+      ingredients: addUpIngredients(written).map(({ name, amount, preparation, optional, isRecipeReference }) => ({
+        name: isRecipeReference ? toRecipeName(name) : name,
+        amount,
+        preparation,
+        optional,
+      })),
+    }));
 }
 
 /** Without repetitions. */

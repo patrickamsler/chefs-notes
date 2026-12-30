@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import type { FolderCard as Folder, RecipeCard as Recipe } from "server";
+import type { FolderCard as FolderCardData, RecipeCard as RecipeCardData } from "server";
 import { folderAddress, photoAddress, recipeAddress } from "../addresses.ts";
 import { formatCount } from "../format.ts";
 import { Icon } from "./icon.tsx";
 
 const TAGS_ON_CARD = 3;
 
-export function FolderCard({ folder }: { folder: Folder }) {
+export function FolderCard({ folder }: { folder: FolderCardData }) {
   return (
     <Card address={folderAddress(folder.path)} photo={folder.photo} icon="folder" title={folder.name}>
       <span className="recipe-card__count">{formatCount(folder.recipeCount, "recipe")}</span>
@@ -15,7 +15,7 @@ export function FolderCard({ folder }: { folder: Folder }) {
   );
 }
 
-export function RecipeCard({ recipe }: { recipe: Recipe }) {
+export function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
   const address = recipeAddress(recipe.path);
   if (recipe.faulty) {
     return (

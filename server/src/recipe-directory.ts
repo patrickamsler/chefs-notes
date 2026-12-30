@@ -26,6 +26,12 @@ export interface Folder {
   recipeCount: number;
 }
 
+/** A recipe and the folder that holds it. */
+export interface RecipeEntry {
+  file: File;
+  folder: Folder;
+}
+
 export class UnreadableRecipeDirectoryError extends Error {}
 
 /**
@@ -35,7 +41,7 @@ export class UnreadableRecipeDirectoryError extends Error {}
 export class RecipeDirectory {
   readonly top: Folder;
   private readonly folders = new Map<string, Folder>();
-  private readonly recipes = new Map<string, { file: File; folder: Folder }>();
+  private readonly recipes = new Map<string, RecipeEntry>();
   private readonly recipesByReference = new Map<string, File>();
   private readonly photos = new Map<string, File>();
 
@@ -58,7 +64,7 @@ export class RecipeDirectory {
     return this.folders.get(toKey(path));
   }
 
-  findRecipe(path: string): { file: File; folder: Folder } | undefined {
+  findRecipe(path: string): RecipeEntry | undefined {
     return this.recipes.get(toKey(path));
   }
 

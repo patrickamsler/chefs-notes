@@ -49,7 +49,9 @@ export function createServer({ recipeDirectory, webDirectory, logger = false }: 
   const getFolder = async (path: string): Promise<FolderResponse> => {
     const folder = (await readDirectory()).findFolder(path);
     if (!folder) throw new NotFoundError();
-    const cards = folder.recipes.map(async (file) => toRecipeCard(file, folder, await reader.read(file, server.log)));
+    const cards = folder.recipes.map(async (file) =>
+      toRecipeCard({ file, folder }, await reader.read(file, server.log)),
+    );
     return toFolderResponse(folder, recipeDirectory, await Promise.all(cards));
   };
 
