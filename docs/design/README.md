@@ -13,7 +13,7 @@ The name is written “Chef’s Notes” in the app and `chefs-notes` in code.
 | `reference-html/` | The same screens as HTML, with the class names from `styles/`. Take structure, texts and labels from here. `main.css` is the compiled Sass. |
 | `behaviour.md` | Rules the pictures don’t show: scaling, timers, search, and what is kept after a reload. |
 | `icons/` | App icon: `favicon.svg` for the browser tab, PNGs for phones and tablets. |
-| `recipes/` | Sample recipe folder with all cases shown in the pictures. The photos are placeholders. |
+| `../../test-data/design/` | Sample recipe folder with all cases shown in the pictures. The photos are placeholders. |
 
 If they disagree: `behaviour.md` first, then `screens/`, then `reference-html/`.
 

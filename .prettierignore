@@ -1,0 +1,6 @@
+# Fixed copies and design sources
+test-data/
+docs/
+
+# Prose is wrapped by hand
+*.md

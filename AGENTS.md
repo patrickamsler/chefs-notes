@@ -8,18 +8,22 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 
 ## Commands
 
-No code yet. The first tickets add the npm scripts; list here only what
-`package.json` doesn't make obvious.
+Run from the root, for all workspaces: `npm test` and `npm run typecheck`. For one test
+file: `npx vitest run test/notes.test.ts` in the workspace. There is no build step: Node
+and Vitest run the TypeScript sources directly.
+
+Run `npm run format` before committing. It leaves Markdown, `docs/` and `test-data/` alone.
 
 ## Layout
 
-Planned as three npm workspaces, all TypeScript:
+Three npm workspaces, all TypeScript. Only `cooklang` exists so far:
 
 - `cooklang`: our own parser. Text in, data out: no file access, no runtime dependencies.
 - `server`: Fastify REST API, reads the recipe directory. Owns the API types.
 - `web`: React and Sass. Imports only types from `server`.
 
-`test-data/` holds fixed copies of third-party Cooklang files; keep them unchanged.
+`test-data/` holds all sample recipes. `test-data/design` is our own and matches the design
+pictures; the other folders are fixed third-party copies, keep them unchanged.
 
 ## Docs — read the one matching your task
 
