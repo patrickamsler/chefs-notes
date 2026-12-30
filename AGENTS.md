@@ -1,18 +1,34 @@
 # AGENTS.md
 
-TODO 
+Chef's Notes is a read-only web app for browsing and cooking from a directory of
+Cooklang recipes (`.cook` files). It never writes to that directory.
+
+When sources disagree: the user's prompts and the code first, then the spec, then
+`docs/design`.
 
 ## Commands
 
-TODO
+No code yet. The first tickets add the npm scripts; list here only what
+`package.json` doesn't make obvious.
 
 ## Layout
 
-TODO
+Planned as three npm workspaces, all TypeScript:
+
+- `cooklang`: our own parser. Text in, data out: no file access, no runtime dependencies.
+- `server`: Fastify REST API, reads the recipe directory. Owns the API types.
+- `web`: React and Sass. Imports only types from `server`.
+
+`test-data/` holds fixed copies of third-party Cooklang files; keep them unchanged.
 
 ## Docs — read the one matching your task
 
-TODO
+- Scope, API and behaviour rules, approved packages: spec, `gh issue view 1`
+- Naming a domain concept: `GLOSSARY.md`
+- Parser work: `docs/adr/0001-own-cooklang-parser.md` and the
+  [Cooklang grammar](https://github.com/cooklang/spec/blob/main/EBNF.md)
+- Scaling, rounding, timers, cooking mode: `docs/design/behaviour.md`
+- UI work: `docs/design/README.md`, which maps screens, styles and components
 
 ## Agent skills
 
