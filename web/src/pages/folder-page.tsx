@@ -1,0 +1,52 @@
+import type { FolderResponse } from "server";
+import { folderAddress, folderApiAddress, parentPath, pathName } from "../addresses.ts";
+import { Breadcrumb } from "../components/breadcrumb.tsx";
+import { FolderCard, RecipeCard } from "../components/cards.tsx";
+import { EmptyState } from "../components/empty-state.tsx";
+import { formatCount } from "../format.ts";
+import { ApiPage } from "./api-page.tsx";
+
+/** The page of a folder, or home for the recipe directory itself. */
+export function FolderPage({ path }: { path: string }) {
+  const isHome = path === "";
+  return (
+    <ApiPage<FolderResponse>
+      address={folderApiAddress(path)}
+      back={isHome ? undefined : folderAddress(parentPath(path))}
+      getTitle={() => (isHome ? undefined : pathName(path))}
+    >
+      {(folder) => <FolderContent folder={folder} />}
+    </ApiPage>
+  );
+}
+
+function FolderContent({ folder: { path, directory, folders, recipes, recipeCount } }: { folder: FolderResponse }) {
+  const counts = [folders.length > 0 && formatCount(folders.length, "folder"), formatCount(recipeCount, "recipe")];
+  return (
+    <>
+      <div className="page-heading">
+        {path !== "" && <Breadcrumb folder={path} page="folder" />}
+        <h1 className="page-heading__title">{pathName(path) || "Recipes"}</h1>
+        <p aria-live="polite" className="page-heading__count">
+          {counts.filter(Boolean).join(", ")}
+        </p>
+      </div>
+      {recipeCount === 0 ? (
+        <EmptyState
+          icon="folder_open"
+          title="This folder is empty"
+          text={`Put a .cook file in ${directory} and it shows up here.`}
+        />
+      ) : (
+        <div className="card-grid">
+          {folders.map((folder) => (
+            <FolderCard key={folder.path} folder={folder} />
+          ))}
+          {recipes.map((recipe) => (
+            <RecipeCard key={recipe.path} recipe={recipe} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}

@@ -9,18 +9,25 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 ## Commands
 
 Run from the root, for all workspaces: `npm test` and `npm run typecheck`. For one test
-file: `npx vitest run test/notes.test.ts` in the workspace. There is no build step: Node
-and Vitest run the TypeScript sources directly.
+file: `npx vitest run test/notes.test.ts` in the workspace.
+
+`npm run dev` starts the API on port 3000 and the frontend on http://localhost:5173, with
+the recipes of `test-data/design`. `RECIPES_DIR` and `PORT` change that.
+
+Node and Vitest run the TypeScript sources directly. Only the frontend is built, for
+production: `npm run build`, then `RECIPES_DIR=<directory> npm start` serves it with the API.
 
 Run `npm run format` before committing. It leaves Markdown, `docs/` and `test-data/` alone.
 
 ## Layout
 
-Three npm workspaces, all TypeScript. Only `cooklang` exists so far:
+Three npm workspaces, all TypeScript:
 
 - `cooklang`: our own parser. Text in, data out: no file access, no runtime dependencies.
-- `server`: Fastify REST API, reads the recipe directory. Owns the API types.
-- `web`: React and Sass. Imports only types from `server`.
+- `server`: Fastify REST API, reads the recipe directory. Owns the API types, in
+  `src/api-types.ts`. Tests call the API on temporary recipe directories.
+- `web`: React and Sass. Imports only types from `server`. `src/styles` started as a copy of
+  `docs/design/styles` and is the one to change. Tests open pages with a fake `fetch`.
 
 `test-data/` holds all sample recipes. `test-data/design` is our own and matches the design
 pictures; the other folders are fixed third-party copies, keep them unchanged.
