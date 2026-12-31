@@ -13,5 +13,10 @@
     "cooklang": "^0.0.0",
     "fastify": "^5.12.10",
     "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "ts-json-schema-generator": "^3.0.0"
   }
 }

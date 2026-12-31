@@ -21,7 +21,8 @@ RECIPES_DIR=~/recipes npm run dev
 ```
 
 Changes to recipes show on the next page load. The API runs on port 3000; set `PORT` to
-use another one.
+use another one. For developers, `npm run dev` also serves an interactive description of the API at
+http://localhost:5173/api/docs.
 
 ## Production build
 

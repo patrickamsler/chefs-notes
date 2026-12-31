@@ -12,7 +12,8 @@ Run from the root, for all workspaces: `npm test` and `npm run typecheck`. For o
 file: `npx vitest run test/notes.test.ts` in the workspace.
 
 `npm run dev` starts the API on port 3000 and the frontend on http://localhost:5173, with
-the recipes of `test-data/design`. `RECIPES_DIR` and `PORT` change that.
+the recipes of `test-data/design`. `RECIPES_DIR` and `PORT` change that. It also serves an
+interactive API doc page at `/api/docs`, which production doesn't have.
 
 Node and Vitest run the TypeScript sources directly. Only the frontend is built, for
 production: `npm run build`, then `RECIPES_DIR=<directory> npm start` serves it with the API.
@@ -25,7 +26,8 @@ Three npm workspaces, all TypeScript:
 
 - `cooklang`: our own parser. Text in, data out: no file access, no runtime dependencies.
 - `server`: Fastify REST API, reads the recipe directory. Owns the API types, in
-  `src/api-types.ts`. Tests call the API on temporary recipe directories.
+  `src/api-types.ts`. Tests call the API on temporary recipe directories. A new endpoint needs a
+  description in `src/api-docs.ts`; don't add schemas to the routes.
 - `web`: React and Sass. Imports only types from `server`. Each component's styles are a
   CSS Module next to it (`app-bar.tsx`, `app-bar.module.scss`); `src/styles` holds the global
   styles that are shared, and those of components yet to be built. They started as a copy of
