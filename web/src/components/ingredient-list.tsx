@@ -1,19 +1,39 @@
 import { Fragment } from "react";
 import type { Cookware, Ingredient, Recipe } from "server";
 import { formatAmount, formatCount } from "../format.ts";
+import type { Servings } from "../servings.ts";
+import { Icon } from "./icon.tsx";
 import styles from "./ingredient-list.module.scss";
 
-export function IngredientList({ recipe }: { recipe: Recipe }) {
-  const { servings, ingredients, cookware } = recipe;
+interface IngredientListProps {
+  /** With its amounts already scaled to `servings`. */
+  recipe: Recipe;
+  servings: Servings;
+}
+
+export function IngredientList({ recipe, servings }: IngredientListProps) {
+  const { ingredients, cookware } = recipe;
+  const { isMultiplier, value, written, change } = servings;
   return (
     <aside aria-label="Ingredients" className={`card ${styles.ingredients}`}>
       <div className={styles.header}>
         <h2 className={styles.title}>Ingredients</h2>
+        <ServingsStepper servings={servings} />
       </div>
       <div className={styles.written}>
         <span>
-          {servings === null ? "No servings given in the recipe" : `Written for ${formatCount(servings, "serving")}`}
+          {isMultiplier ? "No servings given in the recipe" : `Written for ${formatCount(written, "serving")}`}
         </span>
+        {value !== written && (
+          <button
+            type="button"
+            aria-label={`Reset to ${formatServings(written, isMultiplier)}`}
+            className={styles.reset}
+            onClick={() => change(written)}
+          >
+            Reset
+          </button>
+        )}
       </div>
       {ingredients.map((group, index) => (
         <Fragment key={index}>
@@ -31,6 +51,46 @@ export function IngredientList({ recipe }: { recipe: Recipe }) {
       )}
     </aside>
   );
+}
+
+function ServingsStepper({ servings }: { servings: Servings }) {
+  const { isMultiplier, value, less, more, change } = servings;
+  return (
+    <div role="group" aria-label={isMultiplier ? "Batch size" : "Servings"} className={styles.stepper}>
+      <StepperButton label="Less" icon="remove" target={less} change={change} />
+      <span aria-live="polite" className={styles.value}>
+        {formatServings(value, isMultiplier)}
+      </span>
+      <StepperButton label="More" icon="add" target={more} change={change} />
+    </div>
+  );
+}
+
+interface StepperButtonProps {
+  label: string;
+  icon: string;
+  /** The servings the button leads to. Null disables it. */
+  target: number | null;
+  change: (value: number) => void;
+}
+
+function StepperButton({ label, icon, target, change }: StepperButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className={`icon-button ${styles.button}`}
+      disabled={target === null}
+      onClick={() => target !== null && change(target)}
+    >
+      <Icon name={icon} />
+    </button>
+  );
+}
+
+/** "4 servings", or "×2" for a recipe that gives no servings */
+function formatServings(value: number, isMultiplier: boolean): string {
+  return isMultiplier ? `×${value}` : formatCount(value, "serving");
 }
 
 function IngredientRow({ ingredient }: { ingredient: Ingredient }) {
