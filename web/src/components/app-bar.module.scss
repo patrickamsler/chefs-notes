@@ -1,0 +1,91 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+.appBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 10px 8px 10px 16px;
+  background: var(--kn-bar);
+  border-bottom: 1px solid var(--kn-border);
+  gap: 10px;
+
+  @include m.desktop {
+    padding: 12px 40px;
+    gap: 16px;
+  }
+}
+
+.home {
+  @include m.state-layer;
+
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  padding-right: 12px;
+  border-radius: t.$radius-logo;
+  gap: 12px;
+}
+
+.logo {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--kn-primary-soft);
+  border-radius: t.$radius-logo;
+  color: var(--kn-on-primary-soft);
+}
+
+.name {
+  @include m.type("title");
+
+  white-space: nowrap;
+}
+
+// Mobile only, replaces logo and name on every page except home and search.
+.back {
+  margin-left: -8px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+// Cooking mode: close button, recipe name, servings.
+.cooking {
+  padding-right: 20px;
+  padding-left: 20px;
+
+  @include m.desktop {
+    padding-right: 56px;
+    padding-left: 56px;
+  }
+}
+
+.close {
+  width: 48px;
+  height: 48px;
+  margin-left: -12px;
+}
+
+.recipe {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.recipeTitle {
+  @include m.type("title");
+  @include m.single-line;
+}
+
+.recipeServings {
+  @include m.type("body");
+
+  color: var(--kn-text-muted);
+  text-wrap: pretty;
+}

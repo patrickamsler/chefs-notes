@@ -1,0 +1,113 @@
+@use "../styles/mixins" as m;
+
+// Used for recipes and folders. The whole card is one button or link.
+.recipeCard {
+  @include m.state-layer;
+
+  display: flex;
+  min-height: 340px;
+  flex-direction: column;
+  text-align: left;
+}
+
+.media {
+  --icon-size: 48px;
+
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 180px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--kn-sunk);
+  color: var(--kn-text-muted);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+  gap: 8px;
+}
+
+.title {
+  @include m.type("title-large");
+  @include m.clamp(2);
+
+  overflow-wrap: anywhere;
+}
+
+.description,
+.count {
+  @include m.type("body");
+
+  color: var(--kn-text-muted);
+  text-wrap: pretty;
+}
+
+.description {
+  @include m.clamp(2);
+}
+
+// Search only: "Ingredient: sesame oil"
+.match {
+  @include m.type("body");
+
+  text-wrap: pretty;
+
+  strong {
+    color: var(--kn-primary);
+    font-weight: 600;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+  margin-top: auto;
+  gap: 8px;
+}
+
+// Search only: folder the recipe is in
+.folder {
+  --icon-size: 18px;
+
+  @include m.type("body");
+
+  display: inline-flex;
+  align-items: center;
+  color: var(--kn-text-muted);
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  color: var(--kn-text-muted);
+  font-size: 14px;
+  gap: 12px;
+}
+
+.servings {
+  --icon-size: 20px;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  font-weight: 500;
+  gap: 4px;
+  white-space: nowrap;
+}

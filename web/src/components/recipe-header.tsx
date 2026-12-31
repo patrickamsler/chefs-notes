@@ -2,14 +2,14 @@ import type { Recipe, RecipeTime, Source } from "server";
 import { photoAddress } from "../addresses.ts";
 import { formatDuration } from "../format.ts";
 import { Icon } from "./icon.tsx";
-import "./recipe-header.scss";
+import styles from "./recipe-header.module.scss";
 
 export function RecipeHeader({ recipe }: { recipe: Recipe }) {
   const { title, description, tags, source, photo } = recipe;
   const time = describeTime(recipe.time);
   return (
-    <div className="recipe-header">
-      <div className="recipe-header__text">
+    <div className={styles.recipeHeader}>
+      <div className={styles.text}>
         {tags.length > 0 && (
           <div className="tag-list tag-list--wrap">
             {tags.map((tag) => (
@@ -19,12 +19,12 @@ export function RecipeHeader({ recipe }: { recipe: Recipe }) {
             ))}
           </div>
         )}
-        <h1 className="recipe-header__title">{title}</h1>
-        {description !== null && <p className="recipe-header__description">{description}</p>}
+        <h1 className={styles.title}>{title}</h1>
+        {description !== null && <p className={styles.description}>{description}</p>}
         {(time !== "" || source) && (
-          <div className="recipe-header__facts">
+          <div className={styles.facts}>
             {time !== "" && (
-              <span className="recipe-header__fact">
+              <span className={styles.fact}>
                 <Icon name="schedule" />
                 {time}
               </span>
@@ -34,7 +34,7 @@ export function RecipeHeader({ recipe }: { recipe: Recipe }) {
         )}
       </div>
       {photo !== null && (
-        <div className="recipe-header__photo">
+        <div className={styles.photo}>
           <img src={photoAddress(photo)} alt={title} loading="lazy" />
         </div>
       )}
@@ -45,14 +45,14 @@ export function RecipeHeader({ recipe }: { recipe: Recipe }) {
 function SourceFact({ source: { text, url } }: { source: Source }) {
   if (url === null) {
     return (
-      <span className="recipe-header__fact">
+      <span className={styles.fact}>
         <Icon name="menu_book" />
         <span>{text}</span>
       </span>
     );
   }
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="recipe-header__source">
+    <a href={url} target="_blank" rel="noopener noreferrer" className={styles.source}>
       <Icon name="link" />
       <span>{new URL(url).hostname.replace(/^www\./, "")}</span>
     </a>

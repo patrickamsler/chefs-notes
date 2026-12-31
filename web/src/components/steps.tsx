@@ -4,14 +4,14 @@ import type { IngredientMention, Note as NoteBlock, NoteRun, RecipeSection, Step
 import { photoAddress, recipeAddress } from "../addresses.ts";
 import { formatAmount } from "../format.ts";
 import { Icon } from "./icon.tsx";
-import "./steps.scss";
+import styles from "./steps.module.scss";
 
 export function Steps({ sections }: { sections: RecipeSection[] }) {
   return (
-    <div className="steps">
+    <div className={styles.steps}>
       {sections.map(({ name, blocks }, index) => (
-        <section key={index} className="step-section">
-          {name !== null && <h2 className="step-section__title">{name}</h2>}
+        <section key={index} className={styles.stepSection}>
+          {name !== null && <h2 className={styles.title}>{name}</h2>}
           {blocks.map((block, index) =>
             block.type === "step" ? <Step key={index} step={block} /> : <Note key={index} note={block} />,
           )}
@@ -24,16 +24,16 @@ export function Steps({ sections }: { sections: RecipeSection[] }) {
 function Step({ step: { number, items, photo } }: { step: StepBlock }) {
   const ingredients = items.filter((item): item is IngredientMention => item.type === "ingredient");
   return (
-    <div className="step">
-      <span className="step__number">{number}</span>
-      <div className="step__content">
-        <p className="step__text">
+    <div className={styles.step}>
+      <span className={styles.number}>{number}</span>
+      <div className={styles.content}>
+        <p className={styles.text}>
           {items.map((item, index) => (
             <Item key={index} item={item} />
           ))}
         </p>
         {ingredients.length > 0 && (
-          <div className="step__ingredients">
+          <div className={styles.ingredients}>
             {ingredients.map(({ name, amount }, index) => (
               <span key={index}>
                 {name} <b>{amount && formatAmount(amount)}</b>
@@ -42,7 +42,7 @@ function Step({ step: { number, items, photo } }: { step: StepBlock }) {
           </div>
         )}
         {photo !== null && (
-          <div className="step__photo">
+          <div className={styles.photo}>
             <img src={photoAddress(photo)} alt="Photo for this step" loading="lazy" />
           </div>
         )}
@@ -59,15 +59,15 @@ function Item({ item }: { item: StepItem }) {
       return item.name;
     case "timer":
       return (
-        <span className="duration">
+        <span className={styles.duration}>
           <Icon name="timer" />
           {item.amount ? formatAmount(item.amount) : item.name}
         </span>
       );
     case "ingredient":
-      if (item.recipe === null) return <span className="ingredient-mention">{item.name}</span>;
+      if (item.recipe === null) return <span className={styles.ingredientMention}>{item.name}</span>;
       return (
-        <Link to={recipeAddress(item.recipe)} className="ingredient-mention ingredient-mention--link">
+        <Link to={recipeAddress(item.recipe)} className={`${styles.ingredientMention} ${styles.link}`}>
           {item.name}
         </Link>
       );
@@ -76,7 +76,7 @@ function Item({ item }: { item: StepItem }) {
 
 function Note({ note }: { note: NoteBlock }) {
   return (
-    <div role="note" className="note">
+    <div role="note" className={styles.note}>
       <Icon name="sticky_note_2" />
       <span>
         {note.runs.map((run, index) => (

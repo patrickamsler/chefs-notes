@@ -1,27 +1,27 @@
 @use "../styles/mixins" as m;
 
-.page-heading {
+.pageHeading {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
 
-  &__title {
-    @include m.type("headline");
+.title {
+  @include m.type("headline");
 
-    @include m.desktop {
-      @include m.type("headline-large");
-    }
-  }
-
-  &__count {
-    @include m.type("body");
-
-    color: var(--kn-text-muted);
-    text-wrap: pretty;
+  @include m.desktop {
+    @include m.type("headline-large");
   }
 }
 
-.card-grid {
+.count {
+  @include m.type("body");
+
+  color: var(--kn-text-muted);
+  text-wrap: pretty;
+}
+
+.cardGrid {
   display: grid;
   gap: 24px;
   grid-auto-rows: 1fr; // all cards have the same height

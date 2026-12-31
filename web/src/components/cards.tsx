@@ -4,14 +4,14 @@ import type { FolderCard as FolderCardData, RecipeCard as RecipeCardData } from 
 import { folderAddress, photoAddress, recipeAddress } from "../addresses.ts";
 import { formatCount } from "../format.ts";
 import { Icon } from "./icon.tsx";
-import "./cards.scss";
+import styles from "./cards.module.scss";
 
 const TAGS_ON_CARD = 3;
 
 export function FolderCard({ folder }: { folder: FolderCardData }) {
   return (
     <Card address={folderAddress(folder.path)} photo={folder.photo} icon="folder" title={folder.name}>
-      <span className="recipe-card__count">{formatCount(folder.recipeCount, "recipe")}</span>
+      <span className={styles.count}>{formatCount(folder.recipeCount, "recipe")}</span>
     </Card>
   );
 }
@@ -21,8 +21,8 @@ export function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
   if (recipe.faulty) {
     return (
       <Card address={address} photo={null} icon="draft" title={recipe.title}>
-        <span className="recipe-card__footer">
-          <span className="recipe-card__meta">
+        <span className={styles.footer}>
+          <span className={styles.meta}>
             <span className="tag tag--error">
               <Icon name="error" />
               Can’t be shown
@@ -36,9 +36,9 @@ export function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
   const { title, description, tags, servings, photo } = recipe;
   return (
     <Card address={address} photo={photo} icon="restaurant" title={title}>
-      {description !== null && <span className="recipe-card__description">{description}</span>}
-      <span className="recipe-card__footer">
-        <span className="recipe-card__meta">
+      {description !== null && <span className={styles.description}>{description}</span>}
+      <span className={styles.footer}>
+        <span className={styles.meta}>
           {tags.length > 0 && (
             <span className="tag-list">
               {tags.slice(0, TAGS_ON_CARD).map((tag) => (
@@ -50,12 +50,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
             </span>
           )}
           {servings !== null && (
-            <span
-              role="img"
-              aria-label={`Serves ${servings}`}
-              title={`Serves ${servings}`}
-              className="recipe-card__servings"
-            >
+            <span role="img" aria-label={`Serves ${servings}`} title={`Serves ${servings}`} className={styles.servings}>
               <Icon name="group" />
               {servings}
             </span>
@@ -77,12 +72,12 @@ interface CardProps {
 
 function Card({ address, photo, icon, title, children }: CardProps) {
   return (
-    <Link to={address} className="card recipe-card">
-      <span className="recipe-card__media">
+    <Link to={address} className={`card ${styles.recipeCard}`}>
+      <span className={styles.media}>
         {photo === null ? <Icon name={icon} /> : <img src={photoAddress(photo)} alt="" loading="lazy" />}
       </span>
-      <span className="recipe-card__body">
-        <span className="recipe-card__title">{title}</span>
+      <span className={styles.body}>
+        <span className={styles.title}>{title}</span>
         {children}
       </span>
     </Link>

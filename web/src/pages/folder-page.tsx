@@ -5,7 +5,7 @@ import { FolderCard, RecipeCard } from "../components/cards.tsx";
 import { EmptyState } from "../components/empty-state.tsx";
 import { formatCount } from "../format.ts";
 import { ApiPage } from "./api-page.tsx";
-import "./folder-page.scss";
+import styles from "./folder-page.module.scss";
 
 /** The page of a folder, or home for the recipe directory itself. */
 export function FolderPage({ path }: { path: string }) {
@@ -25,10 +25,10 @@ function FolderContent({ folder: { path, directory, folders, recipes, recipeCoun
   const counts = [folders.length > 0 && formatCount(folders.length, "folder"), formatCount(recipeCount, "recipe")];
   return (
     <>
-      <div className="page-heading">
+      <div className={styles.pageHeading}>
         {path !== "" && <Breadcrumb folder={path} page="folder" />}
-        <h1 className="page-heading__title">{pathName(path) || "Recipes"}</h1>
-        <p aria-live="polite" className="page-heading__count">
+        <h1 className={styles.title}>{pathName(path) || "Recipes"}</h1>
+        <p aria-live="polite" className={styles.count}>
           {counts.filter(Boolean).join(", ")}
         </p>
       </div>
@@ -39,7 +39,7 @@ function FolderContent({ folder: { path, directory, folders, recipes, recipeCoun
           text={`Put a .cook file in ${directory} and it shows up here.`}
         />
       ) : (
-        <div className="card-grid">
+        <div className={styles.cardGrid}>
           {folders.map((folder) => (
             <FolderCard key={folder.path} folder={folder} />
           ))}

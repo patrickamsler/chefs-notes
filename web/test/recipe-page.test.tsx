@@ -83,7 +83,8 @@ test("the ingredient list shows amounts, preparations and markings by section", 
   const list = screen.getByRole("complementary", { name: "Ingredients" });
   expect(within(list).getByText("Written for 4 servings")).toBeTruthy();
   expect(within(list).getByRole("heading", { level: 3, name: "Bread" })).toBeTruthy();
-  expect([...list.querySelectorAll(".ingredient")].map((row) => row.textContent)).toEqual([
+  const rows = ["sourdough", "salt", "water"].map((name) => within(list).getByText(name).parentElement!);
+  expect(rows.map((row) => row.textContent)).toEqual([
     "sourdough, torn, optional400 g",
     "salt1½ pinchfixed",
     "water½–3",
@@ -101,7 +102,7 @@ test("a recipe without servings, sections and cookware leaves them out", async (
 });
 
 test("steps show times, their ingredients and photo, and link to other recipes", async () => {
-  const main = await openRecipe({
+  await openRecipe({
     sections: [
       {
         name: "Sauce",
@@ -130,16 +131,12 @@ test("steps show times, their ingredients and photo, and link to other recipes",
     ],
   });
   expect(screen.getByRole("heading", { level: 2, name: "Sauce" })).toBeTruthy();
-  const text = main.querySelector(".step__text")!;
+  const text = screen.getByText(/^Fry/);
   expect(text.textContent).toBe("Fry salmon in a pan for timer8–10 minutes.Add Teriyaki Sauce or Missing Sauce");
   expect(text.querySelectorAll("br")).toHaveLength(1);
-  expect(
-    within(text as HTMLElement)
-      .getByRole("link")
-      .getAttribute("href"),
-  ).toBe("/recipes/Basics/Teriyaki%20Sauce.cook");
-  expect(within(text as HTMLElement).getAllByRole("link")).toHaveLength(1);
-  expect(main.querySelector(".step__ingredients")!.textContent).toContain("salmon 400 g");
+  expect(within(text).getByRole("link").getAttribute("href")).toBe("/recipes/Basics/Teriyaki%20Sauce.cook");
+  expect(within(text).getAllByRole("link")).toHaveLength(1);
+  expect(screen.getByText("400 g").parentElement!.textContent).toBe("salmon 400 g");
   expect(screen.getByAltText("Photo for this step").getAttribute("src")).toBe("/api/photos/Soups/Soup.1.jpg");
 });
 
@@ -199,7 +196,9 @@ test("a faulty recipe shows the error and the file", async () => {
   expect(screen.getByText("/srv/recipes/Basics/Vegetable Stock.cook")).toBeTruthy();
   const lines = [...screen.getByRole("region", { name: "File content" }).children];
   expect(lines.map((line) => line.textContent)).toEqual([" 1  ---", " 2  title: Vegetable Stock", " 3  servings: 6"]);
-  expect(lines.map((line) => line.className.includes("--bad"))).toEqual([true, false, false]);
+  const [bad, ...others] = lines.map((line) => line.className);
+  expect(new Set(others).size).toBe(1);
+  expect(others).not.toContain(bad);
   expect(screen.getByRole("link", { name: "Back" }).getAttribute("href")).toBe("/folders/Basics");
 });
 

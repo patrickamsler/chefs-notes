@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon } from "./icon.tsx";
-import "./empty-state.scss";
+import styles from "./empty-state.module.scss";
 
 interface EmptyStateProps {
   icon: string;
@@ -14,12 +14,12 @@ interface EmptyStateProps {
 export function EmptyState({ icon, title, text, wholePage = false, children }: EmptyStateProps) {
   const Heading = wholePage ? "h1" : "h2";
   return (
-    <div className={wholePage ? "empty-state empty-state--page" : "empty-state"}>
-      <div className="empty-state__icon">
+    <div className={wholePage ? `${styles.emptyState} ${styles.page}` : styles.emptyState}>
+      <div className={styles.icon}>
         <Icon name={icon} />
       </div>
-      <Heading className="empty-state__title">{title}</Heading>
-      <p className="empty-state__text">{text}</p>
+      <Heading className={styles.title}>{title}</Heading>
+      <p className={styles.text}>{text}</p>
       {children}
     </div>
   );

@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect } from "react";
 import { AppBar } from "./app-bar.tsx";
-import "./layout.scss";
+import styles from "./layout.module.scss";
 
 interface LayoutProps {
   /** Shown in the browser tab. */
@@ -16,9 +16,9 @@ export function Layout({ title, back, children }: LayoutProps) {
   }, [title]);
 
   return (
-    <div className="app">
+    <div className={styles.app}>
       <AppBar back={back} />
-      <main className="app__scroll">{children}</main>
+      <main className={styles.scroll}>{children}</main>
     </div>
   );
 }
