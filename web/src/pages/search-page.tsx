@@ -11,9 +11,9 @@ import { ApiPage } from "./api-page.tsx";
 const SCOPE = "Search looks at titles, descriptions, tags and ingredients in all folders.";
 
 export function SearchPage() {
-  const { query, leave } = useSearchNavigation();
+  const { query: typed, leave } = useSearchNavigation();
   return (
-    <ApiPage<SearchResponse> address={searchApiAddress(query.trim())} mobileSearch>
+    <ApiPage<SearchResponse> address={searchApiAddress(typed.trim())} mobileSearch>
       {/* Until the response to a changed text arrives, the page shows the results of the text before. */}
       {({ query, recipes }) => (
         <PageLayout title="Search" mobileSearch>

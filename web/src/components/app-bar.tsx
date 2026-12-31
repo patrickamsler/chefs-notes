@@ -8,10 +8,10 @@ import styles from "./app-bar.module.scss";
 interface AppBarProps {
   back?: string | undefined;
   /** Whether it has a search field on desktop. */
-  search: boolean;
+  hasSearch: boolean;
 }
 
-export function AppBar({ back, search }: AppBarProps) {
+export function AppBar({ back, hasSearch }: AppBarProps) {
   const isDesktop = useIsDesktop();
   const { theme, choose } = useTheme();
   const otherTheme = theme === "dark" ? "light" : "dark";
@@ -31,7 +31,7 @@ export function AppBar({ back, search }: AppBarProps) {
         </Link>
       )}
       <div className={styles.spacer} />
-      {search && isDesktop && <SearchField bar />}
+      {hasSearch && isDesktop && <SearchField bar />}
       <button
         type="button"
         aria-label={`Use ${otherTheme} colours`}

@@ -32,7 +32,7 @@ export function ApiPage<T>({ address, back, mobileSearch = false, children }: Ap
       return <NotFoundPage />;
     case "unreadable":
       return (
-        <Layout search={false}>
+        <Layout hasSearch={false}>
           <EmptyState
             wholePage
             icon="folder_off"

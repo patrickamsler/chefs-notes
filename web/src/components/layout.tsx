@@ -27,22 +27,22 @@ interface LayoutProps {
   /** Address that the back arrow on mobile leads to. Without it, the logo is shown. */
   back?: string | undefined;
   /** Whether the top bar has a search field on desktop. */
-  search?: boolean;
+  hasSearch?: boolean;
   children?: ReactNode;
 }
 
 /** The frame of every page except cooking mode. */
-export function Layout({ title, back, search = true, children }: LayoutProps) {
+export function Layout({ title, back, hasSearch = true, children }: LayoutProps) {
   return (
     <AppFrame title={title}>
-      <AppBar back={back} search={search} />
+      <AppBar back={back} hasSearch={hasSearch} />
       <main className={styles.scroll}>{children}</main>
       <TimerTray />
     </AppFrame>
   );
 }
 
-interface PageLayoutProps extends Omit<LayoutProps, "search"> {
+interface PageLayoutProps extends Omit<LayoutProps, "hasSearch"> {
   /** Whether the page starts with a search field on mobile. */
   mobileSearch?: boolean;
 }

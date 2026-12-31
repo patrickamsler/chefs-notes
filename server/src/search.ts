@@ -42,7 +42,14 @@ function toSearchable(names: string[]): { written: string; text: string }[] {
   return names.map((written) => ({ written, text: toComparable(written) }));
 }
 
+/** Letters that Unicode doesn't take apart into a plain letter and an accent. */
+const PLAIN_LETTERS: Record<string, string> = { ß: "ss", æ: "ae", œ: "oe", ø: "o", đ: "d", ł: "l", ı: "i" };
+
 /** Without case and accents. */
 function toComparable(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  return text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[ßæœøđłı]/g, (letter) => PLAIN_LETTERS[letter]!);
 }

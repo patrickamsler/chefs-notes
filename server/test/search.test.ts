@@ -72,6 +72,14 @@ test("case and accents are ignored, however they are written", async () => {
   expect(await titles(server, "Jalapeño")).toEqual(["b"]);
 });
 
+test("letters that only look accented match the plain ones", async () => {
+  const server = await serve({ "Smørrebrød.cook": "", "Weißwurst.cook": "", "Bœuf.cook": "" });
+  expect(await titles(server, "smorrebrod")).toEqual(["Smørrebrød"]);
+  expect(await titles(server, "weisswurst")).toEqual(["Weißwurst"]);
+  expect(await titles(server, "WEISSWURST weiß")).toEqual(["Weißwurst"]);
+  expect(await titles(server, "boeuf")).toEqual(["Bœuf"]);
+});
+
 test("every word must match somewhere in the recipe", async () => {
   const server = await serve({
     "Soup.cook": "---\ntags: [winter, quick]\n---\nCook @fish sauce{}, @leek{} and @soy sauce{}.",
