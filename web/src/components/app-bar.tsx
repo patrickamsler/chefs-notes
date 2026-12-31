@@ -1,12 +1,18 @@
 import { Link } from "react-router";
 import { useTheme } from "../theme.ts";
-import { useMediaQuery } from "../use-media-query.ts";
+import { useIsDesktop } from "../use-media-query.ts";
 import { Icon } from "./icon.tsx";
+import { SearchField } from "./search-field.tsx";
 import styles from "./app-bar.module.scss";
 
-export function AppBar({ back }: { back?: string | undefined }) {
-  // The breakpoint of styles/_tokens.scss.
-  const isDesktop = useMediaQuery("(min-width: 760px)");
+interface AppBarProps {
+  back?: string | undefined;
+  /** Whether it has a search field on desktop. */
+  search: boolean;
+}
+
+export function AppBar({ back, search }: AppBarProps) {
+  const isDesktop = useIsDesktop();
   const { theme, choose } = useTheme();
   const otherTheme = theme === "dark" ? "light" : "dark";
 
@@ -25,6 +31,7 @@ export function AppBar({ back }: { back?: string | undefined }) {
         </Link>
       )}
       <div className={styles.spacer} />
+      {search && isDesktop && <SearchField bar />}
       <button
         type="button"
         aria-label={`Use ${otherTheme} colours`}

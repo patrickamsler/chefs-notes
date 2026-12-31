@@ -68,6 +68,10 @@ export class RecipeDirectory {
     return this.recipes.get(toKey(path));
   }
 
+  listRecipes(): RecipeEntry[] {
+    return [...this.recipes.values()];
+  }
+
   findPhoto(path: string): File | undefined {
     return this.photos.get(toKey(path));
   }

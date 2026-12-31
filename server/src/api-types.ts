@@ -33,6 +33,25 @@ export interface RecipeCard {
   photo: string | null;
 }
 
+export interface SearchResponse {
+  /** The text that was searched for, without spaces around it. */
+  query: string;
+  /** Matches in the title first, then the rest. Empty if `query` is. */
+  recipes: SearchResult[];
+}
+
+export interface SearchResult extends RecipeCard {
+  match: SearchMatch;
+}
+
+/** What to show on the card. A match in the title or description only is not mentioned. */
+export interface SearchMatch {
+  /** The first ingredient with all words of the search, or else with one of them. */
+  ingredient: string | null;
+  /** All tags that contain a word of the search. */
+  tags: string[];
+}
+
 export type RecipeResponse = Recipe | FaultyRecipe;
 
 export interface Recipe {

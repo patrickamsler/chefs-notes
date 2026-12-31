@@ -1,32 +1,11 @@
-import { useLocation, useMatch, useNavigate } from "react-router";
+import { useMatch, useNavigate } from "react-router";
 import { recipeAddress } from "./addresses.ts";
+import { type HistoryState, useHistoryState } from "./history-state.ts";
 
 /**
  * Cooking mode has the address of its recipe. The browser's history knows the step, so that a reload stays there and
  * the browser's back button leaves cooking mode.
  */
-interface HistoryState {
-  /** Entries with the same key are one page, which keeps its data. */
-  pageKey?: string;
-  cooking?: {
-    /** Counted in the whole recipe, from 1. */
-    step: number;
-    /** Whether the recipe page is the entry before this one. */
-    fromRecipePage: boolean;
-  };
-}
-
-function useHistoryState() {
-  const location = useLocation();
-  const { pageKey = location.key, cooking } = (location.state ?? {}) as HistoryState;
-  return { pageKey, cooking };
-}
-
-/** Changes with every navigation, except between a recipe page and its cooking mode. */
-export function usePageKey(): string {
-  return useHistoryState().pageKey;
-}
-
 export interface CookingNavigation {
   /** The step that is open in cooking mode, or null outside of it. */
   step: number | null;

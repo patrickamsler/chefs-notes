@@ -91,6 +91,30 @@ const PATHS = {
       },
     },
   },
+  "/api/search": {
+    get: {
+      tags: ["Search"],
+      summary: "Recipes that match a text",
+      description:
+        "Searches title, description, tags and ingredient names, and ignores case and accents. Every word must match somewhere in the recipe. A faulty recipe is found by its file name only.",
+      parameters: [
+        {
+          name: "q",
+          in: "query",
+          description: "The words to search for. Without any, nothing is found.",
+          schema: { type: "string" },
+          example: "sesame",
+        },
+      ],
+      responses: {
+        200: jsonResponse(
+          "The recipe cards with what matched. Matches in the title come first, then the rest, each sorted.",
+          "SearchResponse",
+        ),
+        503: UNREADABLE_DIRECTORY,
+      },
+    },
+  },
   "/api/photos/{path}": {
     get: {
       tags: ["Photos"],

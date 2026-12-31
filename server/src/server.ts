@@ -7,10 +7,11 @@ import fastify, {
   type FastifyRequest,
   type FastifyServerOptions,
 } from "fastify";
-import type { ErrorResponse, FolderResponse, RecipeResponse } from "./api-types.ts";
+import type { ErrorResponse, FolderResponse, RecipeResponse, SearchResponse } from "./api-types.ts";
 import { RecipeDirectory, UnreadableRecipeDirectoryError } from "./recipe-directory.ts";
 import { RecipeReader } from "./recipe-reader.ts";
 import { toFolderResponse, toRecipeCard, toRecipeResponse } from "./responses.ts";
+import { searchRecipes } from "./search.ts";
 
 export interface ServerOptions {
   recipeDirectory: string;
@@ -25,6 +26,11 @@ class NotFoundError extends Error {}
 
 interface PathRoute {
   Params: { "*": string };
+}
+
+interface SearchRoute {
+  /** A list if the address repeats it. */
+  Querystring: { q?: string | string[] };
 }
 
 export function createServer({
@@ -71,6 +77,12 @@ export function createServer({
     const recipe = directory.findRecipe(request.params["*"]);
     if (!recipe) throw new NotFoundError();
     return toRecipeResponse(recipe, directory, recipeDirectory, await reader.read(recipe.file, server.log));
+  });
+
+  server.get<SearchRoute>("/api/search", async (request): Promise<SearchResponse> => {
+    const entries = (await readDirectory()).listRecipes();
+    const recipes = entries.map(async (entry) => ({ entry, content: await reader.read(entry.file, server.log) }));
+    return searchRecipes([request.query.q ?? ""].flat().join(" "), await Promise.all(recipes));
   });
 
   server.get<PathRoute>("/api/photos/*", async (request, reply) => {

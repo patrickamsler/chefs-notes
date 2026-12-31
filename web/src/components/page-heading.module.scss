@@ -20,15 +20,3 @@
   color: var(--kn-text-muted);
   text-wrap: pretty;
 }
-
-.cardGrid {
-  display: grid;
-  gap: 24px;
-  grid-auto-rows: 1fr; // all cards have the same height
-  grid-template-columns: minmax(0, 1fr);
-
-  @include m.desktop {
-    gap: 32px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
