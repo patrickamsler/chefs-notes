@@ -87,6 +87,14 @@
   line-height: 20px;
 }
 
+// Ingredient in cooking mode
+.large {
+  min-height: 44px;
+  padding: 4px 20px;
+  font-size: 17px;
+  line-height: 24px;
+}
+
 .prep {
   color: var(--kn-text-muted);
 }

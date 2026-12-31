@@ -36,3 +36,24 @@ export function AppBar({ back }: { back?: string | undefined }) {
     </header>
   );
 }
+
+interface CookingBarProps {
+  title: string;
+  servings: string;
+  close: () => void;
+}
+
+/** Replaces the normal bar in cooking mode. */
+export function CookingBar({ title, servings, close }: CookingBarProps) {
+  return (
+    <header className={`${styles.appBar} ${styles.cooking}`}>
+      <button type="button" aria-label="Exit cooking mode" className={`icon-button ${styles.close}`} onClick={close}>
+        <Icon name="close" />
+      </button>
+      <div className={styles.recipe}>
+        <span className={styles.recipeTitle}>{title}</span>
+        <span className={styles.recipeServings}>{servings}</span>
+      </div>
+    </header>
+  );
+}

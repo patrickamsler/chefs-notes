@@ -7,9 +7,6 @@
 @use "card";
 @use "tag";
 
-// For components that don't exist yet. Turn each into a module next to its component once that
-// is built. Its rules for .ingredient and .ingredient-mention, which are now in modules, then
-// become variants of those components.
+// For a component that doesn't exist yet. Turn it into a module next to its component once that
+// is built.
 @use "search";
-@use "cooking";
-@use "timer";

@@ -39,4 +39,6 @@ other devices on your network can open it, so use it only on a network you trust
 ```sh
 npm test
 npm run typecheck
+npx playwright install --only-shell chromium   # once
+npm run test:e2e
 ```

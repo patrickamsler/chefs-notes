@@ -1,0 +1,78 @@
+@use "../styles/tokens" as t;
+@use "../styles/mixins" as m;
+
+// Below the page while at least one timer exists, on every page
+.timerTray {
+  display: flex;
+  flex: none;
+  padding: 10px 16px;
+  background: var(--kn-bar);
+  border-top: 1px solid var(--kn-border);
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  @include m.desktop {
+    padding: 12px 40px;
+    gap: 12px;
+    scrollbar-color: var(--kn-border) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+// Lines up with the cooking step
+.cooking {
+  @include m.desktop {
+    padding: 12px 56px;
+  }
+}
+
+.timer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 4px 4px 4px 14px;
+  background: var(--kn-accent-soft);
+  border-radius: t.$radius-card;
+  color: var(--kn-on-accent-soft);
+  gap: 4px;
+
+  @include m.desktop {
+    padding-left: 20px;
+  }
+
+  :global(.icon-button) {
+    color: inherit;
+  }
+}
+
+.done {
+  background: var(--kn-error);
+  color: var(--kn-on-error);
+}
+
+// Label and clock: goes to the step in cooking mode
+.open {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: 8px;
+  text-align: left;
+}
+
+.label {
+  @include m.type("caption");
+}
+
+.clock {
+  min-width: 52px;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+
+  @include m.desktop {
+    min-width: 76px;
+    font-size: 24px;
+  }
+}

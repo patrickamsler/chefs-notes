@@ -1,0 +1,117 @@
+@use "../styles/mixins" as m;
+
+$side-padding: 56px;
+
+// One segment per step of the whole recipe
+.cookingProgress {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 16px 20px 0;
+  gap: 6px;
+
+  @include m.desktop {
+    padding: 16px $side-padding 0;
+  }
+}
+
+.segment {
+  display: block;
+  height: 6px;
+  flex: 1;
+  background: var(--kn-accent-soft);
+  border-radius: 3px;
+}
+
+// Done, or the current step
+.done {
+  background: var(--kn-primary);
+}
+
+// Wider gap where a new section starts
+.sectionStart {
+  margin-left: 12px;
+}
+
+.cooking {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  align-content: start;
+  align-items: start;
+  padding: 16px 20px;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  @include m.desktop {
+    align-content: normal;
+    padding: 32px $side-padding;
+    gap: $side-padding;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    scrollbar-color: var(--kn-border) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// Only if the recipe has sections
+.section {
+  @include m.type("headline-small");
+}
+
+.count {
+  @include m.type("title");
+
+  color: var(--kn-text-muted);
+}
+
+.text {
+  font-size: 26px;
+  line-height: 38px;
+  text-wrap: pretty;
+
+  @include m.desktop {
+    font-size: 36px;
+    line-height: 52px;
+  }
+}
+
+// "For this step"
+.ingredients {
+  padding: 8px 0 12px;
+}
+
+.ingredientsTitle {
+  @include m.type("title");
+
+  padding: 12px 20px 6px;
+}
+
+.cookingNav {
+  display: flex;
+  flex: none;
+  padding: 14px 16px 20px;
+  border-top: 1px solid var(--kn-border);
+  gap: 12px;
+
+  @include m.desktop {
+    padding: 20px $side-padding 28px;
+  }
+}
+
+.next {
+  flex: 1;
+}

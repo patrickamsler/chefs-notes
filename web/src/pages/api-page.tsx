@@ -3,18 +3,17 @@ import { EmptyState } from "../components/empty-state.tsx";
 import { Layout } from "../components/layout.tsx";
 import { useApi } from "../use-api.ts";
 import { NotFoundPage } from "./not-found-page.tsx";
-import styles from "./api-page.module.scss";
 
 interface ApiPageProps<T> {
   /** The API address of the page's data. */
   address: string;
   back?: string | undefined;
-  getTitle: (data: T) => string | undefined;
+  /** Shows the data in a layout of its own. */
   children: (data: T) => ReactNode;
 }
 
 /** A page that shows data from the API, or why there is none. */
-export function ApiPage<T>({ address, back, getTitle, children }: ApiPageProps<T>) {
+export function ApiPage<T>({ address, back, children }: ApiPageProps<T>) {
   const { result, reload } = useApi<T>(address);
   const tryAgain = (
     <button type="button" className="button button--filled button--medium" onClick={reload}>
@@ -26,11 +25,7 @@ export function ApiPage<T>({ address, back, getTitle, children }: ApiPageProps<T
     case "loading":
       return <Layout back={back} />;
     case "ok":
-      return (
-        <Layout back={back} title={getTitle(result.data)}>
-          <div className={styles.page}>{children(result.data)}</div>
-        </Layout>
-      );
+      return children(result.data);
     case "not-found":
       return <NotFoundPage />;
     case "unreadable":

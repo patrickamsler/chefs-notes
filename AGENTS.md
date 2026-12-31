@@ -8,8 +8,9 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 
 ## Commands
 
-`npm run check` runs everything a pull request must pass: formatting, types, tests and the
-frontend build, which alone catches broken Sass. For one test file:
+`npm run check` runs everything a pull request must pass: formatting, types, tests and
+the Playwright run in `e2e/`. That run builds the frontend, which alone catches broken Sass, and
+needs a browser: `npx playwright install --only-shell chromium`. For one test file:
 `npx vitest run test/notes.test.ts` in the workspace.
 
 `npm run dev` starts the API on port 3000 and the frontend on http://localhost:5173, with
@@ -31,7 +32,7 @@ Three npm workspaces, all TypeScript:
   description in `src/api-docs.ts`; don't add schemas to the routes.
 - `web`: React and Sass. Imports only types from `server`. Each component's styles are a
   CSS Module next to it (`app-bar.tsx`, `app-bar.module.scss`); `src/styles` holds the global
-  styles that are shared, and those of components yet to be built. They started as a copy of
+  styles that are shared, and those of search, which is yet to be built. They started as a copy of
   `docs/design/styles` and are the ones to change. Tests open pages with a fake `fetch`, and
   don't look for class names of a module.
 
