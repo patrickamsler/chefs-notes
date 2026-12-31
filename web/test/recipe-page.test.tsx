@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import type { Amount, FaultyRecipe, FileError, IngredientMention } from "server";
 import { expect, test } from "vitest";
 import { answer, browser, openPage, recipe, step } from "./helpers.tsx";
@@ -30,7 +30,8 @@ test("the header shows what is known about the recipe", async () => {
     photo: "Soups/Soup.jpg",
   });
   expect(screen.getByRole("heading", { level: 1, name: "Leek Soup" })).toBeTruthy();
-  expect(document.title).toBe("Leek Soup – Chef’s Notes");
+  // The title is set just after the page appears.
+  await waitFor(() => expect(document.title).toBe("Leek Soup – Chef’s Notes"));
   expect(screen.getByText("The classic.")).toBeTruthy();
   expect(screen.getByText("cheap")).toBeTruthy();
   expect(main.textContent).toContain("1 h 35 min (prep 20 min, cook 1 h 15 min)");
