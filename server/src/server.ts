@@ -17,7 +17,7 @@ export interface ServerOptions {
   /** The built frontend. Without it, only the API is served. */
   webDirectory?: string | undefined;
   logger?: FastifyServerOptions["logger"];
-  /** Called before the routes are added. */
+  /** Called before the routes are added, so that it can see them. Adds the API doc page in development. */
   extend?: ((server: FastifyInstance) => void) | undefined;
 }
 

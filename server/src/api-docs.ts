@@ -48,7 +48,7 @@ function generateSchemas(): Record<string, unknown> {
   return JSON.parse(JSON.stringify(definitions).replaceAll('"#/definitions/', '"#/components/schemas/'));
 }
 
-const UNREADABLE_DIRECTORY = json("The recipe directory can't be read.", "ErrorResponse");
+const UNREADABLE_DIRECTORY = jsonResponse("The recipe directory can't be read.", "ErrorResponse");
 
 const PATHS = {
   "/api/folders": {
@@ -56,7 +56,7 @@ const PATHS = {
       tags: ["Folders"],
       summary: "The top level of the recipe directory",
       responses: {
-        200: json("Its folders and recipe cards, sorted, and the number of all recipes.", "FolderResponse"),
+        200: jsonResponse("Its folders and recipe cards, sorted, and the number of all recipes.", "FolderResponse"),
         503: UNREADABLE_DIRECTORY,
       },
     },
@@ -67,11 +67,11 @@ const PATHS = {
       summary: "A folder",
       parameters: [pathParameter("The path of the folder.", "Italian/Desserts")],
       responses: {
-        200: json(
+        200: jsonResponse(
           "Its subfolders and recipe cards, sorted, and the number of recipes in and below it.",
           "FolderResponse",
         ),
-        404: json("There is no such folder, or it has no recipe in it or anywhere below it.", "ErrorResponse"),
+        404: jsonResponse("There is no such folder, or it has no recipe in it or anywhere below it.", "ErrorResponse"),
         503: UNREADABLE_DIRECTORY,
       },
     },
@@ -82,11 +82,11 @@ const PATHS = {
       summary: "A recipe",
       parameters: [pathParameter("The path of the recipe, with its file extension.", "Italian/Saffron Risotto.cook")],
       responses: {
-        200: json(
+        200: jsonResponse(
           "The full recipe. For a faulty recipe, marked with `faulty`, the error and the text of the file.",
           "RecipeResponse",
         ),
-        404: json("There is no such recipe.", "ErrorResponse"),
+        404: jsonResponse("There is no such recipe.", "ErrorResponse"),
         503: UNREADABLE_DIRECTORY,
       },
     },
@@ -104,7 +104,7 @@ const PATHS = {
         },
         206: { description: "The part of the photo that a `Range` header asks for." },
         304: { description: "The photo hasn't changed since the browser cached it." },
-        404: json("There is no such photo, or the file is of another type.", "ErrorResponse"),
+        404: jsonResponse("There is no such photo, or the file is of another type.", "ErrorResponse"),
         416: { description: "The photo has no such part." },
         503: UNREADABLE_DIRECTORY,
       },
@@ -113,7 +113,7 @@ const PATHS = {
 };
 
 /** A JSON response with one of the API types. */
-function json(description: string, type: string) {
+function jsonResponse(description: string, type: string) {
   return { description, content: { "application/json": { schema: { $ref: `#/components/schemas/${type}` } } } };
 }
 
