@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 const env = { ...process.env, RECIPES_DIR: resolve(process.env.RECIPES_DIR || "test-data/design") };
 
 const children = [
-  spawn(process.execPath, ["--watch", "--watch-preserve-output", "src/main.ts"], {
+  spawn(process.execPath, ["--watch", "--watch-preserve-output", "src/main.ts", "--api-docs"], {
     cwd: "server",
     env,
     stdio: "inherit",
