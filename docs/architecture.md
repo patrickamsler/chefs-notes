@@ -86,6 +86,29 @@ so it survives a reload. If `localStorage` is blocked, the app works without kee
 
 ## Docker image
 
-The `Dockerfile` builds the frontend in one stage. The final image has only the
-sources of `server` and `cooklang`, their production packages and `web/dist`. It runs as the user `node` and writes no files, so the recipes
-can be mounted read-only.
+One image name covers 32-bit ARM (`linux/arm/v7`), 64-bit ARM and Intel/AMD.
+
+The `Dockerfile` builds the frontend and installs the production packages in stages based on
+`node:24-alpine`. They run on the build machine's own architecture, and their results are copied
+into the final image of every platform. This works only as long as no production package has
+native binaries.
+
+The final image is based on plain `alpine:3.23` with Alpine's `nodejs` package. **Don't switch it
+to `node:24-alpine`**: that has no variant for 32-bit ARM, and nodejs.org has no such build of
+Node 24 either. Each Alpine version stays on one major version of Node, so check it when changing
+the Alpine version.
+
+The final image has only the sources of `server` and `cooklang`, their production packages and
+`web/dist`. It runs as the user `node` with ID 1000 and writes no files, so the recipes can be
+mounted read-only.
+
+`scripts/test-image.ts` starts an image with the sample recipes and checks that it answers. The
+`Check` workflow does this for each platform on every pull request. Platforms foreign to the CI
+machine run under emulation.
+
+## Publishing
+
+A published GitHub Release starts the `Release` workflow. It runs all of `Check`, and only then
+builds the image from the same commit and build cache and pushes it to `patrickamsler/chefs-notes`
+on Docker Hub. The Git tag is the only place that holds the version. Merging to `main` publishes
+nothing. The steps for a release are in [`releasing.md`](releasing.md).

@@ -35,6 +35,8 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 - Scaling, rounding, timers, cooking mode: `docs/design/behaviour.md`
 - UI work: `docs/design/README.md`, which maps screens, styles and components
 - Writing Sass or class names, adding an icon: `docs/styling.md`
+- Publishing a version: `docs/releasing.md`; changing the `Dockerfile`: the Docker section of
+  `docs/architecture.md`
 
 ## Agent skills
 
