@@ -18,7 +18,7 @@ export interface ServerOptions {
   webDirectory?: string | undefined;
   logger?: FastifyServerOptions["logger"];
   /** Called before the routes are added, so that it can see them. Adds the API doc page in development. */
-  extend?: ((server: FastifyInstance) => void) | undefined;
+  beforeRoutes?: ((server: FastifyInstance) => void) | undefined;
 }
 
 class NotFoundError extends Error {}
@@ -31,7 +31,7 @@ export function createServer({
   recipeDirectory,
   webDirectory,
   logger = false,
-  extend,
+  beforeRoutes,
 }: ServerOptions): FastifyInstance {
   // Every address that isn't a file belongs to the frontend, which has its own page for unknown ones.
   const answerUnknown = (request: FastifyRequest, reply: FastifyReply) => {
@@ -45,7 +45,7 @@ export function createServer({
 
   // The only framework error of these routes is an address with an invalid encoding.
   const server = fastify({ logger, frameworkErrors: (_error, request, reply) => void answerUnknown(request, reply) });
-  extend?.(server);
+  beforeRoutes?.(server);
   const reader = new RecipeReader();
 
   const readDirectory = async () => {

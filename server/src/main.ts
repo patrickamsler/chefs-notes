@@ -10,14 +10,14 @@ const port = Number(PORT);
 if (!Number.isInteger(port) || port < 1 || port > 65535) stop(`PORT must be a port number, not "${PORT}".`);
 
 // Only the development server asks for the API doc page. Its packages are missing in production.
-const extend = process.argv.includes("--api-docs") ? (await import("./api-docs.ts")).addApiDocs : undefined;
+const beforeRoutes = process.argv.includes("--api-docs") ? (await import("./api-docs.ts")).addApiDocs : undefined;
 
 const webDirectory = fileURLToPath(new URL("../../web/dist", import.meta.url));
 const server = createServer({
   recipeDirectory: resolve(RECIPES_DIR),
   webDirectory: existsSync(webDirectory) ? webDirectory : undefined,
   logger: { level: "info" },
-  extend,
+  beforeRoutes,
 });
 
 for (const signal of ["SIGINT", "SIGTERM"] as const) process.once(signal, () => void server.close());

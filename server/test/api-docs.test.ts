@@ -18,7 +18,7 @@ async function serveWithDocs() {
   const routes = new Set<string>();
   const server = createServer({
     recipeDirectory: await createDirectory({ "Italian/Saffron Risotto.cook": "Stir." }),
-    extend(server) {
+    beforeRoutes(server) {
       server.addHook("onRoute", ({ method, url }) => {
         if (!/^\/api\//.test(url) || /^\/api\/docs(\/|$)/.test(url)) return;
         // Fastify adds a HEAD route to each GET route.
