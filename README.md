@@ -16,9 +16,6 @@ docker run -d --name chefs-notes --restart unless-stopped \
 
 Open http://localhost:3000. Changes to recipes show on the next page load.
 
-There is no login, and other devices on your network can open the app, so use it only on a
-network you trust.
-
 The app runs as user 1000, which must be allowed to read the recipes. If it isn't, add
 `--user "$(id -u):$(id -g)"` to run it as yourself.
 
