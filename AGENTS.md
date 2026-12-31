@@ -60,9 +60,7 @@ pictures; the other folders are fixed third-party copies, keep them unchanged.
 - Parser work: `docs/adr/0001-own-cooklang-parser.md` and the
   [Cooklang grammar](https://github.com/cooklang/spec/blob/main/EBNF.md)
 - Scaling, rounding, timers, cooking mode: `docs/design/behaviour.md`
-- UI work: `docs/design/README.md`, which maps screens, styles and components.
-  `npm run screens` compares the app with the design pictures, `npm run screens -- main` with
-  a commit. Add new screens to `scripts/compare-screens.ts`
+- UI work: `docs/design/README.md`, which maps screens, styles and components
 
 ## Agent skills
 
