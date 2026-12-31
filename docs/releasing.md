@@ -69,8 +69,8 @@ code or the tag is wrong, fix it and create a release with a new version.
    npm run test:image -- patrickamsler/chefs-notes:1.0.0
    ```
 
-3. On the Pi, update as the [README](../README.md#update) describes and open the app. CI tests
-   32-bit ARM only under emulation, so this is the one check on real hardware.
+3. On the Pi, update as [`installation.md`](installation.md#update) describes and open the app. CI
+   tests 32-bit ARM only under emulation, so this is the one check on real hardware.
 
 ## Roll back
 
