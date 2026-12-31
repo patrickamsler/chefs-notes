@@ -5,6 +5,9 @@ const BEEP_LENGTH = 0.25;
 /** A sound that the browser holds back for longer than this many milliseconds is dropped. */
 const MAX_WAIT = 1000;
 
+/** Holds the end of the timer that rang last, for the other tabs. */
+const STORAGE_KEY = "timer-rung";
+
 export class TimerSound {
   private context: AudioContext | null = null;
 
@@ -13,12 +16,18 @@ export class TimerSound {
     void this.resume();
   }
 
-  /** Stays silent if the browser blocks sound. */
-  play(): void {
+  /** Rings for a timer in one of the open tabs. Stays silent if the browser blocks sound. */
+  ring(endsAt: number): void {
     const requested = Date.now();
     void this.resume().then((audio) => {
       // If sound is blocked, the wait ends at the next tap. That may be the one that removes the timer.
-      if (audio && Date.now() - requested < MAX_WAIT) beep(audio);
+      if (!audio || Date.now() - requested >= MAX_WAIT) return;
+      // All tabs get here at once, and each needs a moment to see what another one has stored. So they wait for
+      // different times, the visible one less than the hidden ones.
+      const delay = (document.hidden ? 400 : 0) + Math.random() * 400;
+      setTimeout(() => {
+        if (claim(endsAt)) beep(audio);
+      }, delay);
     });
   }
 
@@ -32,6 +41,17 @@ export class TimerSound {
       return null;
     }
   }
+}
+
+/** Whether no other tab has rung for the timer. Only a tab that can play the sound may ask. */
+function claim(endsAt: number): boolean {
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === String(endsAt)) return false;
+    localStorage.setItem(STORAGE_KEY, String(endsAt));
+  } catch {
+    // Without storage the tabs have no timers in common.
+  }
+  return true;
 }
 
 function beep(audio: AudioContext): void {

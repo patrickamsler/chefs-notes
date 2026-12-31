@@ -227,6 +227,29 @@ test("timers changed in another tab are taken over", async () => {
   expect(tray()).toBeNull();
 });
 
+/** Lets another tab finish the only timer, just before this one would. */
+function finishInOtherTab(hasRung: boolean): void {
+  const [{ endsAt, ...timer }] = JSON.parse(localStorage.getItem("timers")!);
+  localStorage.setItem("timers", JSON.stringify([{ ...timer, state: "done" }]));
+  if (hasRung) localStorage.setItem("timer-rung", String(endsAt));
+  fireEvent(window, new StorageEvent("storage", { key: "timers" }));
+}
+
+test("a timer that another tab finished rings here only if it hasn't rung there", async () => {
+  await openCooking();
+  click("Start timer, 8–10 minutes");
+  finishInOtherTab(true);
+  await pass(2 * SECOND);
+  expect(timers()).toEqual(["Bread, step 1 is done0:00"]);
+  expect(audio.tones).toBe(0);
+  click("Remove timer");
+
+  click("Start timer, 8–10 minutes");
+  finishInOtherTab(false);
+  await pass(2 * SECOND);
+  expect(audio.tones).toBeGreaterThan(0);
+});
+
 test("timers work without storage, and kept data that isn't valid is ignored", async () => {
   localStorage.setItem("timers", '[{"id":1},null]');
   await reload();

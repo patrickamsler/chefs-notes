@@ -60,7 +60,12 @@ export class TimerStore {
   run(): () => void {
     // Another tab has changed the timers.
     const onStorage = ({ key }: StorageEvent) => {
-      if (key === STORAGE_KEY || key === null) this.show(readSaved());
+      if (key !== STORAGE_KEY && key !== null) return;
+      const timers = readSaved();
+      // That tab may be one in which the browser blocks sound.
+      const finished = new Set(timers.flatMap(({ id, state }) => (state === "done" ? [id] : [])));
+      this.ring(this.timers.filter(({ id }) => finished.has(id)));
+      this.show(timers);
     };
     // A browser that blocks sound allows it from the first tap on.
     const onClick = () => {
@@ -132,9 +137,16 @@ export class TimerStore {
 
   private finishDue(): void {
     const isDue = (timer: Timer) => timer.state === "running" && timer.endsAt <= Date.now();
-    if (!this.timers.some(isDue)) return;
+    const due = this.timers.filter(isDue);
+    if (due.length === 0) return;
     this.change(this.timers.map((timer) => (isDue(timer) ? withState(timer, { state: "done" }) : timer)));
-    this.sound.play();
+    this.ring(due);
+  }
+
+  /** Rings once for all of these timers that were still running. */
+  private ring(timers: Timer[]): void {
+    const ends = timers.flatMap((timer) => (timer.state === "running" ? [timer.endsAt] : []));
+    if (ends.length > 0) this.sound.ring(Math.max(...ends));
   }
 }
 
