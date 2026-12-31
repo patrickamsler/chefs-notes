@@ -13,22 +13,21 @@ interface IngredientListProps {
 
 export function IngredientList({ recipe, servings }: IngredientListProps) {
   const { ingredients, cookware } = recipe;
-  const { value, written, change } = servings;
-  const hasServings = recipe.servings !== null;
+  const { isMultiplier, value, written, change } = servings;
   return (
     <aside aria-label="Ingredients" className={`card ${styles.ingredients}`}>
       <div className={styles.header}>
         <h2 className={styles.title}>Ingredients</h2>
-        <ServingsStepper servings={servings} hasServings={hasServings} />
+        <ServingsStepper servings={servings} />
       </div>
       <div className={styles.written}>
         <span>
-          {hasServings ? `Written for ${formatCount(written, "serving")}` : "No servings given in the recipe"}
+          {isMultiplier ? "No servings given in the recipe" : `Written for ${formatCount(written, "serving")}`}
         </span>
         {value !== written && (
           <button
             type="button"
-            aria-label={`Reset to ${formatServings(written, hasServings)}`}
+            aria-label={`Reset to ${formatServings(written, isMultiplier)}`}
             className={styles.reset}
             onClick={() => change(written)}
           >
@@ -54,13 +53,13 @@ export function IngredientList({ recipe, servings }: IngredientListProps) {
   );
 }
 
-function ServingsStepper({ servings, hasServings }: { servings: Servings; hasServings: boolean }) {
-  const { value, less, more, change } = servings;
+function ServingsStepper({ servings }: { servings: Servings }) {
+  const { isMultiplier, value, less, more, change } = servings;
   return (
-    <div role="group" aria-label={hasServings ? "Servings" : "Batch size"} className={styles.stepper}>
+    <div role="group" aria-label={isMultiplier ? "Batch size" : "Servings"} className={styles.stepper}>
       <StepperButton label="Less" icon="remove" target={less} change={change} />
       <span aria-live="polite" className={styles.value}>
-        {formatServings(value, hasServings)}
+        {formatServings(value, isMultiplier)}
       </span>
       <StepperButton label="More" icon="add" target={more} change={change} />
     </div>
@@ -90,8 +89,8 @@ function StepperButton({ label, icon, target, change }: StepperButtonProps) {
 }
 
 /** "4 servings", or "×2" for a recipe that gives no servings */
-function formatServings(value: number, hasServings: boolean): string {
-  return hasServings ? formatCount(value, "serving") : `×${value}`;
+function formatServings(value: number, isMultiplier: boolean): string {
+  return isMultiplier ? `×${value}` : formatCount(value, "serving");
 }
 
 function IngredientRow({ ingredient }: { ingredient: Ingredient }) {

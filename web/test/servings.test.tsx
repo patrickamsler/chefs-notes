@@ -9,12 +9,13 @@ const amount = (value: number, unit: string): Amount => ({
   fixed: false,
 });
 const rice: Ingredient = { name: "rice", amount: amount(350, "g"), preparation: null, optional: false };
+const oil: Ingredient = { name: "oil", amount: null, preparation: null, optional: false };
 
 async function openRecipe(servings: number | null, path = "Rice.cook"): Promise<void> {
   const changes: Partial<Recipe> = {
     path,
     servings,
-    ingredients: [{ section: null, ingredients: [rice] }],
+    ingredients: [{ section: null, ingredients: [rice, oil] }],
     sections: [
       {
         name: null,
@@ -22,6 +23,8 @@ async function openRecipe(servings: number | null, path = "Rice.cook"): Promise<
           step([
             { type: "text", value: "Cook the " },
             { type: "ingredient", recipe: null, ...rice },
+            { type: "text", value: " in " },
+            { type: "ingredient", recipe: null, ...oil },
             { type: "text", value: " for " },
             { type: "timer", name: null, amount: amount(20, "minutes") },
           ]),
@@ -53,6 +56,7 @@ test("changing the servings scales the list and the steps, but no times", async 
   expect(stepper()).toContain("6 servings");
   expect(list().getByText("525 g")).toBeTruthy();
   expect(screen.getAllByText("525 g")).toHaveLength(2);
+  expect(list().getByText("oil").parentElement!.textContent).toBe("oil");
   expect(screen.getByText(/20 minutes/)).toBeTruthy();
   expect(list().getByText("Written for 4 servings")).toBeTruthy();
   expect(request).not.toHaveBeenCalled();
