@@ -1,21 +1,22 @@
 import type { FaultyRecipe, FileError as RecipeFileError } from "server";
 import { Icon } from "./icon.tsx";
+import styles from "./file-error.module.scss";
 
 export function FileError({ recipe: { title, file, text, error } }: { recipe: FaultyRecipe }) {
   const badLine = "line" in error ? error.line : null;
   return (
     <>
-      <h1 className="file-error__title">{title}</h1>
-      <div className="file-error">
-        <div role="alert" className="file-error__message">
+      <h1 className={styles.title}>{title}</h1>
+      <div className={styles.fileError}>
+        <div role="alert" className={styles.message}>
           <Icon name="error" />
           <div>
             <b>This recipe can’t be shown</b>
             <span>{describeError(error)}</span>
           </div>
         </div>
-        <div className="file-error__file">
-          <span className="file-error__path">{file}</span>
+        <div className={styles.file}>
+          <span className={styles.path}>{file}</span>
           {text !== null && <FileContent text={text} badLine={badLine} />}
         </div>
       </div>
@@ -27,12 +28,9 @@ function FileContent({ text, badLine }: { text: string; badLine: number | null }
   const lines = text.replace(/(?:\r\n|\n|\r)$/, "").split(/\r\n|\n|\r/);
   const numberWidth = Math.max(2, String(lines.length).length);
   return (
-    <div tabIndex={0} role="region" aria-label="File content" className="file-error__source">
+    <div tabIndex={0} role="region" aria-label="File content" className={styles.source}>
       {lines.map((line, index) => (
-        <div
-          key={index}
-          className={index + 1 === badLine ? "file-error__line file-error__line--bad" : "file-error__line"}
-        >
+        <div key={index} className={index + 1 === badLine ? `${styles.line} ${styles.bad}` : styles.line}>
           {`${String(index + 1).padStart(numberWidth)}  ${line}`}
         </div>
       ))}

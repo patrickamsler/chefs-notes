@@ -6,6 +6,7 @@ import { IngredientList } from "../components/ingredient-list.tsx";
 import { RecipeHeader } from "../components/recipe-header.tsx";
 import { Steps } from "../components/steps.tsx";
 import { ApiPage } from "./api-page.tsx";
+import styles from "./recipe-page.module.scss";
 
 export function RecipePage({ path }: { path: string }) {
   const folder = parentPath(path);
@@ -23,7 +24,7 @@ export function RecipePage({ path }: { path: string }) {
           ) : (
             <>
               <RecipeHeader recipe={recipe} />
-              <div className="recipe-layout">
+              <div className={styles.recipeLayout}>
                 <IngredientList recipe={recipe} />
                 <Steps sections={recipe.sections} />
               </div>

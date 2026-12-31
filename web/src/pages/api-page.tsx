@@ -3,6 +3,7 @@ import { EmptyState } from "../components/empty-state.tsx";
 import { Layout } from "../components/layout.tsx";
 import { useApi } from "../use-api.ts";
 import { NotFoundPage } from "./not-found-page.tsx";
+import styles from "./api-page.module.scss";
 
 interface ApiPageProps<T> {
   /** The API address of the page's data. */
@@ -27,7 +28,7 @@ export function ApiPage<T>({ address, back, getTitle, children }: ApiPageProps<T
     case "ok":
       return (
         <Layout back={back} title={getTitle(result.data)}>
-          <div className="page">{children(result.data)}</div>
+          <div className={styles.page}>{children(result.data)}</div>
         </Layout>
       );
     case "not-found":

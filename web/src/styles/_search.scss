@@ -1,5 +1,4 @@
-@use "../tokens" as t;
-@use "../mixins" as m;
+@use "tokens" as t;
 
 // Mobile: first element in the page, scrolls away. Desktop: in the top bar.
 .search {

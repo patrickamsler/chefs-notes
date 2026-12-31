@@ -26,11 +26,29 @@ Three npm workspaces, all TypeScript:
 - `cooklang`: our own parser. Text in, data out: no file access, no runtime dependencies.
 - `server`: Fastify REST API, reads the recipe directory. Owns the API types, in
   `src/api-types.ts`. Tests call the API on temporary recipe directories.
-- `web`: React and Sass. Imports only types from `server`. `src/styles` started as a copy of
-  `docs/design/styles` and is the one to change. Tests open pages with a fake `fetch`.
+- `web`: React and Sass. Imports only types from `server`. Each component's styles are a
+  CSS Module next to it (`app-bar.tsx`, `app-bar.module.scss`); `src/styles` holds the global
+  styles that are shared, and those of components yet to be built. They started as a copy of
+  `docs/design/styles` and are the ones to change. Tests open pages with a fake `fetch`, and
+  don't look for class names of a module.
 
 `test-data/` holds all sample recipes. `test-data/design` is our own and matches the design
 pictures; the other folders are fixed third-party copies, keep them unchanged.
+
+### Class names
+
+`docs/design/reference-html` uses global names such as `app-bar__logo`. In a module:
+
+- A block keeps its name, in camel case: `app-bar` is `styles.appBar`.
+- Elements and modifiers drop the block, also in camel case: `app-bar__logo` is `styles.logo`,
+  `app-bar__recipe-title` is `styles.recipeTitle`, `file-error__line--bad` is `styles.bad`,
+  added to `styles.line`.
+- If two blocks in one module need the same name, the smaller block keeps its name as a prefix,
+  such as `styles.stepperButton`.
+- `button`, `icon-button`, `icon`, `card`, `tag` and `tag-list` are global and stay as they are:
+  `` className={`card ${styles.recipeCard}`} ``. A module reaches them with `:global(.icon)`.
+- A module never uses the class names of another module. To look different inside another
+  component, a component takes a prop and has a variant in its own module.
 
 ## Docs — read the one matching your task
 

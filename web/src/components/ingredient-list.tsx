@@ -1,29 +1,30 @@
 import { Fragment } from "react";
 import type { Cookware, Ingredient, Recipe } from "server";
 import { formatAmount, formatCount } from "../format.ts";
+import styles from "./ingredient-list.module.scss";
 
 export function IngredientList({ recipe }: { recipe: Recipe }) {
   const { servings, ingredients, cookware } = recipe;
   return (
-    <aside aria-label="Ingredients" className="card ingredients">
-      <div className="ingredients__header">
-        <h2 className="ingredients__title">Ingredients</h2>
+    <aside aria-label="Ingredients" className={`card ${styles.ingredients}`}>
+      <div className={styles.header}>
+        <h2 className={styles.title}>Ingredients</h2>
       </div>
-      <div className="ingredients__written">
+      <div className={styles.written}>
         <span>
           {servings === null ? "No servings given in the recipe" : `Written for ${formatCount(servings, "serving")}`}
         </span>
       </div>
       {ingredients.map((group, index) => (
         <Fragment key={index}>
-          {group.section !== null && <h3 className="ingredients__section">{group.section}</h3>}
+          {group.section !== null && <h3 className={styles.section}>{group.section}</h3>}
           {group.ingredients.map((ingredient, index) => (
             <IngredientRow key={index} ingredient={ingredient} />
           ))}
         </Fragment>
       ))}
       {cookware.length > 0 && (
-        <div className="ingredients__cookware">
+        <div className={styles.cookware}>
           <h3>Cookware</h3>
           <p>{cookware.map(describeCookware).join(", ")}</p>
         </div>
@@ -36,14 +37,14 @@ function IngredientRow({ ingredient }: { ingredient: Ingredient }) {
   const { name, amount, preparation, optional } = ingredient;
   const details = [preparation, optional && "optional"].filter(Boolean);
   return (
-    <div className="ingredient">
+    <div className={styles.ingredient}>
       <span>
         {name}
-        {details.length > 0 && <span className="ingredient__prep">, {details.join(", ")}</span>}
+        {details.length > 0 && <span className={styles.prep}>, {details.join(", ")}</span>}
       </span>
-      <span className="ingredient__amount">
+      <span className={styles.amount}>
         {amount && formatAmount(amount)}
-        {amount?.fixed && <span className="ingredient__fixed">fixed</span>}
+        {amount?.fixed && <span className={styles.fixed}>fixed</span>}
       </span>
     </div>
   );

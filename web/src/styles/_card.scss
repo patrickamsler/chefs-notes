@@ -1,0 +1,9 @@
+@use "tokens" as t;
+
+.card {
+  overflow: hidden;
+  background: var(--kn-card);
+  border-radius: t.$radius-card;
+  box-shadow: t.$shadow-card;
+  color: var(--kn-text);
+}

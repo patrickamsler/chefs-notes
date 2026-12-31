@@ -1,0 +1,26 @@
+@use "../styles/mixins" as m;
+
+// The app fills the window. Top bar, timers and cooking navigation stay in
+// place; only .scroll (or .cooking) scrolls.
+.app {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 100dvh;
+  min-height: 440px;
+  flex-direction: column;
+}
+
+.scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--kn-border) transparent;
+  scrollbar-width: none;
+
+  @include m.desktop {
+    scrollbar-width: thin;
+  }
+}

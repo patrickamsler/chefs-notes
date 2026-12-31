@@ -1,5 +1,6 @@
 import "@fontsource-variable/inter";
 import "material-symbols/rounded.css";
+// Before the app, whose components override some of these styles.
 import "./styles/main.scss";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
