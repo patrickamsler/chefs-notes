@@ -8,7 +8,7 @@ Things the pictures don’t show. This is the agreed behaviour of the prototype.
 - The list always says how many servings the recipe was written for. After a change, “Reset” goes back to that. Cooking mode then shows both: “6 servings (written for 4)”.
 - Without servings in the file, the buttons multiply the recipe instead: ×1 to ×8.
 - Amounts from 20 g or 20 ml are rounded to the nearest 5. Other measured amounts, such as tbsp, use ¼, ⅓, ½, ⅔ and ¾, or one decimal place if none of these fits.
-- Countable things (eggs, cloves, slices, bunches) are rounded to halves, never finer and never below ½: 1 clove for 4 becomes 1½ for 5.
+- Countable things (eggs, cloves, slices, bunches) are rounded to quarters, never finer and never below ¼: 1 clove for 4 becomes 1¼ for 5.
 - Ranges scale at both ends: 2–3 tbsp becomes 4–6 tbsp.
 - Units are never converted: 1000 g stays 1000 g.
 - Amounts written with = in the file, such as `{=1%pinch}`, never change. The list marks them “fixed”.
@@ -66,6 +66,6 @@ Things the pictures don’t show. This is the agreed behaviour of the prototype.
 ## Notes for building
 
 - Measured units are mg, g, kg, ml, cl, dl, l, tsp, tbsp, cup, oz, fl oz, lb, TL and EL. An amount with any other unit, or without a unit, is countable.
-- Halves are rounded to the nearest one, and a tie goes up: 1.25 becomes 1½. At the original servings, amounts stay as written in the file.
+- Quarters are rounded to the nearest one, and a tie goes up: 1.125 becomes 1¼. At the original servings, amounts stay as written in the file.
 - Store the servings per recipe path, and timers with their end time (or the time left if paused), in `localStorage`. Don’t store a ticking value.
 - Browsers may block sound until the user has tapped something. Starting a timer counts, but after a reload the sound can stay silent until the next tap. The red timer must therefore work without it.

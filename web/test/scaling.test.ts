@@ -43,23 +43,24 @@ test.each([
 });
 
 test.each([
-  ["1 clove for 4 becomes 1½ for 5", number(1), "clove", 4, 5, "1½ clove"],
+  ["1 clove for 4 becomes 1¼ for 5", number(1), "clove", 4, 5, "1¼ clove"],
   ["without a unit", number(1), null, 4, 6, "1½"],
-  ["to the nearest half", number(2), null, 5, 6, "2½"],
-  ["a tie goes up", number(3), "slices", 4, 3, "2½ slices"],
-  ["never below ½", number(1), "bunch", 8, 1, "½ bunch"],
+  ["to the nearest quarter", number(2), null, 5, 6, "2½"],
+  ["a third becomes a quarter", number(1), null, 3, 4, "1¼"],
+  ["a tie goes up", number(1), "slices", 8, 9, "1¼ slices"],
+  ["never below ¼", number(1), "bunch", 10, 1, "¼ bunch"],
   ["nothing stays nothing", number(0), null, 4, 6, "0"],
-])("countable amounts are rounded to halves: %s", (_, quantity, unit, from, to, expected) => {
+])("countable amounts are rounded to quarters: %s", (_, quantity, unit, from, to, expected) => {
   expect(scaled(quantity, unit, from, to)).toBe(expected);
 });
 
 test("ranges scale at both ends", () => {
   expect(scaled(range(2, 3), "tbsp", 4, 8)).toBe("4–6 tbsp");
-  expect(scaled(range(1, 2), null, 4, 5)).toBe("1½–2½");
+  expect(scaled(range(1, 2), null, 4, 5)).toBe("1¼–2½");
 });
 
 test("a range whose ends round to the same amount becomes one amount", () => {
-  expect(scaled(range(1, 2), "cloves", 8, 1)).toBe("½ cloves");
+  expect(scaled(range(1, 2), "cloves", 8, 1)).toBe("¼ cloves");
 });
 
 test("fixed amounts and amounts in words never change", () => {

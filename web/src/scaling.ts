@@ -57,7 +57,7 @@ function round(scaled: number, unit: string | null): number {
   if (value === 0) return 0;
 
   const measure = unit?.toLowerCase() ?? "";
-  if (!MEASURED_UNITS.has(measure)) return Math.max(0.5, Math.round(value * 2) / 2);
+  if (!MEASURED_UNITS.has(measure)) return Math.max(0.25, Math.round(value * 4) / 4);
   if ((measure === "g" || measure === "ml") && value >= 20) return Math.round(value / 5) * 5;
 
   const whole = Math.floor(value);
