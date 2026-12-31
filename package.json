@@ -17,6 +17,7 @@
     "check": "npm run format:check && npm run typecheck && npm test && npm run test:e2e",
     "test": "npm test --workspaces",
     "test:e2e": "playwright test",
+    "test:image": "node scripts/test-image.ts",
     "typecheck": "tsc -p scripts/tsconfig.json && tsc -p e2e/tsconfig.json && npm run typecheck --workspaces",
     "icons": "node scripts/icons.ts",
     "format": "prettier --write .",

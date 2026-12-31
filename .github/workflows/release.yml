@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::The tag must look like v1.2.3 or v1.2.3-rc.1."
+            exit 1
+          fi
+          # The image tags follow the Git tag alone, so this one would become latest.
+          if [[ "$PRERELEASE" == true && "$TAG" != *-* ]]; then
+            echo "::error::The tag of a prerelease needs a suffix, such as v1.2.3-rc.1."
+            exit 1
+          fi
+
+  check:
+    needs: tag
+    uses: ./.github/workflows/check.yml
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/metadata-action@v6
+        id: meta
+        with:
+          images: patrickamsler/chefs-notes
+          # Prereleases get neither the minor version tag nor latest.
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+      - uses: docker/login-action@v4
+        with:
+          username: patrickamsler
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      # The cache holds what the image test of each platform has built. Keep the platforms the same as
+      # in check.yml, or one is published untested.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/arm/v7,linux/arm64,linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: |
+            type=gha,scope=linux/arm/v7
+            type=gha,scope=linux/arm64
+            type=gha,scope=linux/amd64
