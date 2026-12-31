@@ -51,7 +51,8 @@ jobs:
         with:
           username: patrickamsler
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      # The cache holds what the image test of each platform has built.
+      # The cache holds what the image test of each platform has built. Keep the platforms the same as
+      # in check.yml, or one is published untested.
       - uses: docker/build-push-action@v7
         with:
           context: .

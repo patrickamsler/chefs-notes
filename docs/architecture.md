@@ -103,8 +103,8 @@ The final image has only the sources of `server` and `cooklang`, their productio
 mounted read-only.
 
 `scripts/test-image.ts` starts an image with the sample recipes and checks that it answers. The
-`Check` workflow does this for each platform on every pull request. Platforms foreign to the CI
-machine run under emulation.
+`Check` workflow does this for each platform on every pull request and on `main`. Platforms foreign
+to the CI machine run under emulation.
 
 ## Publishing
 

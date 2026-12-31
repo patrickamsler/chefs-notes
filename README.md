@@ -50,6 +50,9 @@ image name in the `docker run` command:
 docker build -t chefs-notes .
 ```
 
+This needs a 64-bit machine. For a Raspberry Pi with a 32-bit system, build on such a machine with
+`--platform linux/arm/v7`.
+
 ## Run without Docker
 
 You need Node.js 24 or newer.
