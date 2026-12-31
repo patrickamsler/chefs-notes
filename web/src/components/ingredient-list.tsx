@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { Cookware, Ingredient, Recipe } from "server";
-import { formatAmount, formatCount } from "../format.ts";
+import { formatAmount, formatCount, formatServings } from "../format.ts";
 import type { Servings } from "../servings.ts";
 import { Icon } from "./icon.tsx";
 import styles from "./ingredient-list.module.scss";
@@ -88,16 +88,17 @@ function StepperButton({ label, icon, target, change }: StepperButtonProps) {
   );
 }
 
-/** "4 servings", or "×2" for a recipe that gives no servings */
-function formatServings(value: number, isMultiplier: boolean): string {
-  return isMultiplier ? `×${value}` : formatCount(value, "serving");
+interface IngredientRowProps {
+  ingredient: Ingredient;
+  /** For cooking mode. */
+  large?: boolean;
 }
 
-function IngredientRow({ ingredient }: { ingredient: Ingredient }) {
+export function IngredientRow({ ingredient, large = false }: IngredientRowProps) {
   const { name, amount, preparation, optional } = ingredient;
   const details = [preparation, optional && "optional"].filter(Boolean);
   return (
-    <div className={styles.ingredient}>
+    <div className={large ? `${styles.ingredient} ${styles.large}` : styles.ingredient}>
       <span>
         {name}
         {details.length > 0 && <span className={styles.prep}>, {details.join(", ")}</span>}

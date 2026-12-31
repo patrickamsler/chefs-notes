@@ -1,10 +1,17 @@
+import type { ReactNode } from "react";
 import type { Recipe, RecipeTime, Source } from "server";
 import { photoAddress } from "../addresses.ts";
 import { formatDuration } from "../format.ts";
 import { Icon } from "./icon.tsx";
 import styles from "./recipe-header.module.scss";
 
-export function RecipeHeader({ recipe }: { recipe: Recipe }) {
+interface RecipeHeaderProps {
+  recipe: Recipe;
+  /** The button beside the title. */
+  action?: ReactNode;
+}
+
+export function RecipeHeader({ recipe, action }: RecipeHeaderProps) {
   const { title, description, tags, source, photo } = recipe;
   const time = describeTime(recipe.time);
   return (
@@ -33,6 +40,7 @@ export function RecipeHeader({ recipe }: { recipe: Recipe }) {
           </div>
         )}
       </div>
+      {action && <div className={styles.action}>{action}</div>}
       {photo !== null && (
         <div className={styles.photo}>
           <img src={photoAddress(photo)} alt={title} loading="lazy" />

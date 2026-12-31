@@ -1,9 +1,11 @@
 import { Fragment } from "react";
 import { Link } from "react-router";
-import type { IngredientMention, Note as NoteBlock, NoteRun, RecipeSection, Step as StepBlock, StepItem } from "server";
+import type { Note as NoteBlock, NoteRun, RecipeSection, Step as StepBlock, StepItem } from "server";
 import { photoAddress, recipeAddress } from "../addresses.ts";
 import { formatAmount } from "../format.ts";
+import { getTimerDuration } from "../timers.ts";
 import { Icon } from "./icon.tsx";
+import { TimerButton } from "./timer-button.tsx";
 import styles from "./steps.module.scss";
 
 export function Steps({ sections }: { sections: RecipeSection[] }) {
@@ -22,15 +24,13 @@ export function Steps({ sections }: { sections: RecipeSection[] }) {
 }
 
 function Step({ step: { number, items, photo } }: { step: StepBlock }) {
-  const ingredients = items.filter((item): item is IngredientMention => item.type === "ingredient");
+  const ingredients = items.filter((item) => item.type === "ingredient");
   return (
     <div className={styles.step}>
       <span className={styles.number}>{number}</span>
       <div className={styles.content}>
         <p className={styles.text}>
-          {items.map((item, index) => (
-            <Item key={index} item={item} />
-          ))}
+          <StepText items={items} />
         </p>
         {ingredients.length > 0 && (
           <div className={styles.ingredients}>
@@ -41,30 +41,51 @@ function Step({ step: { number, items, photo } }: { step: StepBlock }) {
             ))}
           </div>
         )}
-        {photo !== null && (
-          <div className={styles.photo}>
-            <img src={photoAddress(photo)} alt="Photo for this step" loading="lazy" />
-          </div>
-        )}
+        {photo !== null && <StepPhoto photo={photo} />}
       </div>
     </div>
   );
 }
 
-function Item({ item }: { item: StepItem }) {
+export function StepPhoto({ photo }: { photo: string }) {
+  return (
+    <div className={styles.photo}>
+      <img src={photoAddress(photo)} alt="Photo for this step" loading="lazy" />
+    </div>
+  );
+}
+
+interface StepTextProps {
+  items: StepItem[];
+  /** Only for cooking mode, where times start a timer and other recipes aren't linked. Takes milliseconds. */
+  startTimer?: (duration: number) => void;
+}
+
+export function StepText({ items, startTimer }: StepTextProps) {
+  return items.map((item, index) => <Item key={index} item={item} startTimer={startTimer} />);
+}
+
+function Item({ item, startTimer }: { item: StepItem; startTimer: StepTextProps["startTimer"] }) {
   switch (item.type) {
     case "text":
       return <TextWithBreaks text={item.value} />;
     case "cookware":
       return item.name;
-    case "timer":
+    case "timer": {
+      const time = item.amount ? formatAmount(item.amount) : item.name;
+      const duration = getTimerDuration(item.amount);
+      if (startTimer && time !== null && duration !== null) {
+        return <TimerButton time={time} start={() => startTimer(duration)} />;
+      }
       return (
         <span className={styles.duration}>
           <Icon name="timer" />
-          {item.amount ? formatAmount(item.amount) : item.name}
+          {time}
         </span>
       );
+    }
     case "ingredient":
+      if (startTimer) return <span className={`${styles.ingredientMention} ${styles.light}`}>{item.name}</span>;
       if (item.recipe === null) return <span className={styles.ingredientMention}>{item.name}</span>;
       return (
         <Link to={recipeAddress(item.recipe)} className={`${styles.ingredientMention} ${styles.link}`}>
@@ -74,9 +95,15 @@ function Item({ item }: { item: StepItem }) {
   }
 }
 
-function Note({ note }: { note: NoteBlock }) {
+interface NoteProps {
+  note: NoteBlock;
+  /** For cooking mode. */
+  large?: boolean;
+}
+
+export function Note({ note, large = false }: NoteProps) {
   return (
-    <div role="note" className={styles.note}>
+    <div role="note" className={large ? `${styles.note} ${styles.large}` : styles.note}>
       <Icon name="sticky_note_2" />
       <span>
         {note.runs.map((run, index) => (

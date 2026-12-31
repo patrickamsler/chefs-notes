@@ -3,6 +3,7 @@ import { folderAddress, folderApiAddress, parentPath, pathName } from "../addres
 import { Breadcrumb } from "../components/breadcrumb.tsx";
 import { FolderCard, RecipeCard } from "../components/cards.tsx";
 import { EmptyState } from "../components/empty-state.tsx";
+import { PageLayout } from "../components/layout.tsx";
 import { formatCount } from "../format.ts";
 import { ApiPage } from "./api-page.tsx";
 import styles from "./folder-page.module.scss";
@@ -10,13 +11,14 @@ import styles from "./folder-page.module.scss";
 /** The page of a folder, or home for the recipe directory itself. */
 export function FolderPage({ path }: { path: string }) {
   const isHome = path === "";
+  const back = isHome ? undefined : folderAddress(parentPath(path));
   return (
-    <ApiPage<FolderResponse>
-      address={folderApiAddress(path)}
-      back={isHome ? undefined : folderAddress(parentPath(path))}
-      getTitle={() => (isHome ? undefined : pathName(path))}
-    >
-      {(folder) => <FolderContent folder={folder} />}
+    <ApiPage<FolderResponse> address={folderApiAddress(path)} back={back}>
+      {(folder) => (
+        <PageLayout back={back} title={isHome ? undefined : pathName(path)}>
+          <FolderContent folder={folder} />
+        </PageLayout>
+      )}
     </ApiPage>
   );
 }
