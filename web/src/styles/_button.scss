@@ -83,4 +83,8 @@
   justify-content: center;
   border-radius: t.$radius-icon;
   color: var(--kn-text-muted);
+
+  &:disabled {
+    color: color-mix(in srgb, var(--kn-text) 38%, transparent);
+  }
 }
