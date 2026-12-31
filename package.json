@@ -18,6 +18,7 @@
     "test": "npm test --workspaces",
     "test:e2e": "playwright test",
     "typecheck": "tsc -p scripts/tsconfig.json && tsc -p e2e/tsconfig.json && npm run typecheck --workspaces",
+    "icons": "node scripts/icons.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

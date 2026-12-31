@@ -20,6 +20,9 @@ interactive API doc page at `/api/docs`, which production doesn't have.
 Node and Vitest run the TypeScript sources directly. Only the frontend is built, for
 production: `npm run build`, then `RECIPES_DIR=<directory> npm start` serves it with the API.
 
+`npm run icons` makes the icon font again after a change in `web/src/icon-names.ts`, the list of
+all icons. It needs HarfBuzz (`brew install harfbuzz`).
+
 `npm run format` fixes the formatting. It leaves Markdown, `docs/` and `test-data/` alone.
 
 ## Layout
@@ -57,6 +60,7 @@ pictures; the other folders are fixed third-party copies, keep them unchanged.
 ## Docs — read the one matching your task
 
 - Scope, API and behaviour rules, approved packages: spec, `gh issue view 1`
+- How the parts work together, from file to page: `docs/architecture.md`
 - Naming a domain concept: `GLOSSARY.md`
 - Parser work: `docs/adr/0001-own-cooklang-parser.md` and the
   [Cooklang grammar](https://github.com/cooklang/spec/blob/main/EBNF.md)

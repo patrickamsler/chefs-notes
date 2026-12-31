@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { Cookware, Ingredient, Recipe } from "server";
 import { formatAmount, formatCount, formatServings } from "../format.ts";
+import type { IconName } from "../icon-names.ts";
 import type { Servings } from "../servings.ts";
 import { Icon } from "./icon.tsx";
 import styles from "./ingredient-list.module.scss";
@@ -68,7 +69,7 @@ function ServingsStepper({ servings }: { servings: Servings }) {
 
 interface StepperButtonProps {
   label: string;
-  icon: string;
+  icon: IconName;
   /** The servings the button leads to. Null disables it. */
   target: number | null;
   change: (value: number) => void;

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
+import type { IconName } from "../icon-names.ts";
 import { Icon } from "./icon.tsx";
 import styles from "./empty-state.module.scss";
 
 interface EmptyStateProps {
-  icon: string;
+  icon: IconName;
   title: string;
   text: string;
   /** Stands for the whole page, which then has no other heading. */

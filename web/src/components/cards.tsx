@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { FolderCard as FolderCardData, RecipeCard as RecipeCardData, SearchMatch, SearchResult } from "server";
 import { folderAddress, parentPath, pathName, photoAddress, recipeAddress } from "../addresses.ts";
 import { formatCount } from "../format.ts";
+import type { IconName } from "../icon-names.ts";
 import { Icon } from "./icon.tsx";
 import styles from "./cards.module.scss";
 
@@ -107,7 +108,7 @@ interface CardProps {
   address: string;
   photo: string | null;
   /** Shown without a photo. */
-  icon: string;
+  icon: IconName;
   title: string;
   children: ReactNode;
 }
