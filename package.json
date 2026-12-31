@@ -14,12 +14,15 @@
     "dev": "node scripts/dev.ts",
     "build": "npm run build -w web",
     "start": "node server/src/main.ts",
+    "check": "npm run format:check && npm run typecheck && npm test && npm run build",
+    "screens": "node scripts/compare-screens.ts",
     "test": "npm test --workspaces",
     "typecheck": "tsc -p scripts/tsconfig.json && npm run typecheck --workspaces",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2",
