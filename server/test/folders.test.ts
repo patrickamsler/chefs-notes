@@ -89,7 +89,7 @@ test("a recipe directory without recipes is a folder without entries", async () 
 test("a recipe directory that can't be read gives 503 and names the directory", async () => {
   const directory = join(await createDirectory({}), "missing");
   const server = await serve(directory);
-  for (const url of ["/api/folders", "/api/folders/a", "/api/recipes/a.cook", "/api/photos/a.jpg"]) {
+  for (const url of ["/api/folders", "/api/folders/a", "/api/recipes/a.cook", "/api/photos/a.jpg", "/api/search?q=a"]) {
     const response = await server.get(url);
     expect(response.statusCode, url).toBe(503);
     expect(response.json()).toEqual({ error: "unreadable-recipe-directory", directory });

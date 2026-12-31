@@ -11,3 +11,8 @@ export function useMediaQuery(query: string): boolean {
   );
   return useSyncExternalStore(subscribe, () => matchMedia(query).matches);
 }
+
+export function useIsDesktop(): boolean {
+  // The breakpoint of styles/_tokens.scss.
+  return useMediaQuery("(min-width: 760px)");
+}

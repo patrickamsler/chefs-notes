@@ -15,7 +15,7 @@ import type { RecipeContent } from "./recipe-reader.ts";
 const { compare } = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 
 /** Falls back to the path, so that equal names have the same order on every request. */
-function sortBy<T extends { path: string }>(items: T[], getName: (item: T) => string): T[] {
+export function sortBy<T extends { path: string }>(items: T[], getName: (item: T) => string): T[] {
   return items.toSorted((a, b) => compare(getName(a), getName(b)) || (a.path < b.path ? -1 : 1));
 }
 
@@ -125,6 +125,18 @@ function listItems(section: RecipeSection): StepItem[] {
   return section.blocks.flatMap((block) => (block.type === "step" ? block.items : []));
 }
 
+/** In the order they are mentioned. */
+export function listIngredientNames(blocks: Block[]): string[] {
+  return blocks
+    .flatMap((block) => (block.type === "step" ? block.items : []))
+    .filter((item) => item.type === "ingredient")
+    .map(toIngredientName);
+}
+
+function toIngredientName({ name, isRecipeReference }: ParsedIngredient): string {
+  return isRecipeReference ? toRecipeName(name) : name;
+}
+
 /** The last part of a recipe reference. */
 function toRecipeName(reference: string): string {
   return posix.basename(reference).replace(/\.cook$/i, "");
@@ -146,11 +158,11 @@ function listIngredients(blocks: Block[]): IngredientGroup[] {
     .map(({ section, written }) => ({
       section,
       // Added up by the names as written, because different references can end in the same name.
-      ingredients: addUpIngredients(written).map(({ name, amount, preparation, optional, isRecipeReference }) => ({
-        name: isRecipeReference ? toRecipeName(name) : name,
-        amount,
-        preparation,
-        optional,
+      ingredients: addUpIngredients(written).map((ingredient) => ({
+        name: toIngredientName(ingredient),
+        amount: ingredient.amount,
+        preparation: ingredient.preparation,
+        optional: ingredient.optional,
       })),
     }));
 }

@@ -9,7 +9,8 @@ import { App } from "./app.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* Without transitions a navigation is done before the next keystroke, which the search field needs. */}
+    <BrowserRouter useTransitions={false}>
       <App />
     </BrowserRouter>
   </StrictMode>,

@@ -32,7 +32,7 @@ Three npm workspaces, all TypeScript:
   description in `src/api-docs.ts`; don't add schemas to the routes.
 - `web`: React and Sass. Imports only types from `server`. Each component's styles are a
   CSS Module next to it (`app-bar.tsx`, `app-bar.module.scss`); `src/styles` holds the global
-  styles that are shared, and those of search, which is yet to be built. They started as a copy of
+  styles that are shared. They started as a copy of
   `docs/design/styles` and are the ones to change. Tests open pages with a fake `fetch`, and
   don't look for class names of a module.
 
