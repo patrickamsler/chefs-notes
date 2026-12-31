@@ -28,8 +28,9 @@ Three npm workspaces, all TypeScript:
   `src/api-types.ts`. Tests call the API on temporary recipe directories.
 - `web`: React and Sass. Imports only types from `server`. Each component's styles are a
   CSS Module next to it (`app-bar.tsx`, `app-bar.module.scss`); `src/styles` holds the global
-  styles that are shared, and those of components yet to be built. They started as a copy of `docs/design/styles` and are the ones to
-  change. Tests open pages with a fake `fetch`, and don't look for class names of a module.
+  styles that are shared, and those of components yet to be built. They started as a copy of
+  `docs/design/styles` and are the ones to change. Tests open pages with a fake `fetch`, and
+  don't look for class names of a module.
 
 `test-data/` holds all sample recipes. `test-data/design` is our own and matches the design
 pictures; the other folders are fixed third-party copies, keep them unchanged.
