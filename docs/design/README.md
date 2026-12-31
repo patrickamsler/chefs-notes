@@ -68,7 +68,7 @@ import './styles/main.scss';
   ```
 
   `icon-192.png` and `icon-512.png` are for a web app manifest.
-- The full icon font is about 5 MB. Before release, reduce it to the icons above.
+- The full icon font is about 5 MB. The app has a font with only the icons above, made by `npm run icons`, in place of `material-symbols/rounded.css`.
 - **Fonts:** on Windows the app uses Segoe UI, elsewhere Inter. The pictures show Inter.
 
 ## Suggested components

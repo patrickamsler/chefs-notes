@@ -37,8 +37,8 @@ Node runs the sources of `cooklang` and `server` directly. Only `web` is built, 
 6. The browser scales and rounds the amounts for the chosen servings (`web/src/scaling.ts`) and
    shows the page.
 
-A faulty recipe takes the same way. Its response has the error and the text of the file in
-place of the content, and other recipes are not affected.
+A faulty recipe takes the same way. Its response has the error and, if it can be read, the
+text of the file in place of the content, and other recipes are not affected.
 
 ## API
 
@@ -63,11 +63,11 @@ In `localStorage`, per browser and never sent to the server:
 |---|---|
 | `theme` | `light` or `dark`, once chosen. Until then the app follows the system. |
 | `servings:<recipe path>` | The chosen servings, if they differ from the written ones |
-| `timers` | All timers, with their end time, or the time left if paused |
+| `timers` | All timers: running with their end time, paused with the time left, or done |
 | `timer-rung` | The end time of the last timer that rang, so that several open tabs ring only once |
 
 The step in cooking mode is kept in the history entry of the browser (`web/src/history-state.ts`),
-so it survives a reload. If storage is blocked, the app works without keeping anything.
+so it survives a reload. If `localStorage` is blocked, the app works without keeping the values above.
 
 ## Main decisions
 
@@ -86,6 +86,6 @@ so it survives a reload. If storage is blocked, the app works without keeping an
 
 ## Docker image
 
-The `Dockerfile` builds the frontend in one stage. The final image has only the server, its
-production packages and `web/dist`. It runs as the user `node` and writes no files, so the recipes
+The `Dockerfile` builds the frontend in one stage. The final image has only the
+sources of `server` and `cooklang`, their production packages and `web/dist`. It runs as the user `node` and writes no files, so the recipes
 can be mounted read-only.
