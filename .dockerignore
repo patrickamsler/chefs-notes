@@ -1,0 +1,11 @@
+# Only what the Dockerfile copies.
+*
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!cooklang
+!server
+!web
+**/node_modules
+**/dist
+**/test

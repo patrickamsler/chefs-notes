@@ -1,0 +1,30 @@
+/** The icons in `src/fonts/icons.ttf`. After a change here, run `npm run icons` to make that file again. */
+export const ICON_NAMES = [
+  "add",
+  "arrow_back",
+  "arrow_forward",
+  "check",
+  "close",
+  "dark_mode",
+  "draft",
+  "error",
+  "folder",
+  "folder_off",
+  "folder_open",
+  "group",
+  "light_mode",
+  "link",
+  "menu_book",
+  "pause",
+  "play_arrow",
+  "remove",
+  "restaurant",
+  "schedule",
+  "search",
+  "search_off",
+  "skillet",
+  "sticky_note_2",
+  "timer",
+] as const;
+
+export type IconName = (typeof ICON_NAMES)[number];
