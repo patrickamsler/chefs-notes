@@ -16,6 +16,9 @@ It supports these parts of Cooklang:
 You can browse your folders, search by title, description, tag or ingredient, and follow a recipe
 step by step in cooking mode. Menus, shopping lists and pantry files are not supported.
 
+My personal Cooklang recipes are at
+[patrickamsler/recipes](https://github.com/patrickamsler/recipes).
+
 ## Quick start
 
 You need Node.js 24 or newer.
