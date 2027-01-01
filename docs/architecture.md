@@ -66,7 +66,7 @@ In `localStorage`, per browser and never sent to the server:
 | `timers` | All timers: running with their end time, paused with the time left, or done |
 | `timer-rung` | The end time of the last timer that rang, so that several open tabs ring only once |
 
-The step in cooking mode is kept in the history entry of the browser (`web/src/history-state.ts`),
+The step in cooking mode is kept in the history entry of the browser (`web/src/page-history.ts`),
 so it survives a reload. If `localStorage` is blocked, the app works without keeping the values above.
 
 ## Main decisions

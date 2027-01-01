@@ -5,7 +5,7 @@ import { EmptyState } from "../components/empty-state.tsx";
 import { PageLayout } from "../components/layout.tsx";
 import { PageHeading } from "../components/page-heading.tsx";
 import { formatCount } from "../format.ts";
-import { useSearchNavigation } from "../search-navigation.ts";
+import { useSearchNavigation } from "../page-history.ts";
 import { ApiPage } from "./api-page.tsx";
 
 const SCOPE = "Search looks at titles, descriptions, tags and ingredients in all folders.";

@@ -9,7 +9,7 @@ import { IngredientList } from "../components/ingredient-list.tsx";
 import { PageLayout } from "../components/layout.tsx";
 import { RecipeHeader } from "../components/recipe-header.tsx";
 import { Steps } from "../components/steps.tsx";
-import { useCookingNavigation } from "../cooking-navigation.ts";
+import { useCookingNavigation } from "../page-history.ts";
 import { listCookingSteps } from "../cooking-steps.ts";
 import { scaleRecipe } from "../scaling.ts";
 import { useServings } from "../servings.ts";

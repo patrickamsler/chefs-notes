@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from "react";
-import { useCookingNavigation } from "../cooking-navigation.ts";
+import { useCookingNavigation } from "../page-history.ts";
 import { formatClock } from "../format.ts";
 import { getTimeLeft, type Timer, useTimers, useTimerStore } from "../timers.ts";
 import { Icon } from "./icon.tsx";

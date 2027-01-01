@@ -1,5 +1,5 @@
 import type { Recipe } from "server";
-import { useCookingNavigation } from "../cooking-navigation.ts";
+import { useCookingNavigation } from "../page-history.ts";
 import type { CookingStep } from "../cooking-steps.ts";
 import { formatServings } from "../format.ts";
 import type { Servings } from "../servings.ts";
