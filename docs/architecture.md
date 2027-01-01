@@ -21,7 +21,8 @@ Node runs the sources of `cooklang` and `server` directly. Only `web` is built, 
 
 1. A page such as `/recipes/Italian/Risotto.cook` gets the same `index.html` as every other. The
    frontend picks the page from the address and asks the API for its data (`web/src/app.tsx`,
-   `web/src/use-api.ts`).
+   `web/src/use-api.ts`). Each navigation makes a new page, inside a frame that stays: the top bar,
+   the search field and the timers (`web/src/components/layout.tsx`).
 2. On each API request, `RecipeDirectory` lists the whole recipe directory
    (`server/src/recipe-directory.ts`). It leaves out names that start with a dot, empty folders and
    symbolic links that lead outside. The path of the request is only looked up in this list and
