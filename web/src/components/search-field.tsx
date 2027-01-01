@@ -1,5 +1,5 @@
 import { type ChangeEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useSearchNavigation } from "../search-navigation.ts";
+import { useSearchNavigation } from "../page-history.ts";
 import { Icon } from "./icon.tsx";
 import styles from "./search-field.module.scss";
 

@@ -1,5 +1,5 @@
-import { cleanup, render } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { act, cleanup, render } from "@testing-library/react";
+import { MemoryRouter, type NavigateFunction, useNavigate } from "react-router";
 import type { FolderResponse, Recipe, RecipeCard, Step } from "server";
 import { afterEach, beforeEach, vi } from "vitest";
 import { App } from "../src/app.tsx";
@@ -42,12 +42,26 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-export function openPage(address: string) {
+let navigate: NavigateFunction;
+
+function BrowserButtons() {
+  navigate = useNavigate();
+  return null;
+}
+
+/** Opens the last address. Those before it are already in the browser's history. */
+export function openPage(...addresses: string[]) {
   return render(
-    <MemoryRouter initialEntries={[address]}>
+    <MemoryRouter initialEntries={addresses}>
+      <BrowserButtons />
       <App />
     </MemoryRouter>,
   );
+}
+
+/** Presses the browser's back button. */
+export function goBack(): void {
+  act(() => void navigate(-1));
 }
 
 export function folder(changes: Partial<FolderResponse> = {}): FolderResponse {
