@@ -11,7 +11,7 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 - `npm run check` runs everything a pull request must pass. Its Playwright run builds the
   frontend, which alone catches broken Sass, and needs a browser:
   `npx playwright install --only-shell chromium`.
-- `npx vitest run src/notes.test.ts`, in the workspace, runs one test file.
+- `npx vitest run src/note.test.ts`, in the workspace, runs one test file.
 - `npm run dev` serves the app on http://localhost:5173 with the recipes of `test-data/design`.
 - `npm run format` fixes the formatting, except in Markdown, `docs/` and `test-data/`.
 
