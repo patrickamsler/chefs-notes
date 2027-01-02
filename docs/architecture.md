@@ -35,8 +35,8 @@ Node runs the sources of `cooklang` and `server` directly. Only `web` is built, 
    (`server/src/information-block.ts`).
 5. The server builds the response (`server/src/responses.ts`). It adds photos, looks up recipe
    references and adds up the ingredient list. Amounts stay as written.
-6. The browser scales the recipe to the chosen servings (`web/src/scaled-recipe.ts`), rounds its
-   amounts (`web/src/scaling.ts`) and shows the page.
+6. The browser scales the recipe to the chosen servings (`web/src/scaled-recipe.ts`) and shows the
+   page. Each amount is scaled and rounded by `web/src/scaling.ts`.
 
 A faulty recipe takes the same way. Its response has the error and, if it can be read, the
 text of the file in place of the content, and other recipes are not affected.

@@ -16,8 +16,9 @@ export interface ScaledRecipe extends Omit<Recipe, "servings"> {
 export interface Servings {
   /** Whether the recipe gives no servings, so that `value` multiplies it. */
   isMultiplier: boolean;
+  /** The chosen servings. */
   value: number;
-  /** What the recipe is written for. */
+  /** The written servings, or 1 if the recipe gives none. */
   written: number;
   /** What one step less or more leads to. Null at the limit. */
   less: number | null;
