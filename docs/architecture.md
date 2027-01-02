@@ -17,27 +17,57 @@ Everything is TypeScript, in three npm workspaces:
 Node runs the sources of `cooklang` and `server` directly. Only `web` is built, by Vite into
 `web/dist`.
 
+## Folders
+
+`server` and `web` are grouped by layer. Imports go only downwards in these tables, and never in
+a circle. Tests are next to the code they test, with shared helpers in `src/test-helpers.ts(x)`.
+Tests of the whole app in a real browser are in `e2e`.
+
+| `server/src` | Has |
+|---|---|
+| `main.ts` | The start of the process and its settings |
+| `http/` | The routes, and the API doc page for development |
+| `responses/` | What the API answers: folders, recipes, search |
+| `recipe-directory/` | Listing and reading the files. Other folders use only `recipe-directory.ts`. |
+| `api-types.ts` | The API types, used by all folders |
+
+| `web/src` | Has |
+|---|---|
+| `main.tsx`, `app.tsx` | The start of the app and its routes |
+| `pages/` | One file per page, and loading its data |
+| `components/recipe/` | The parts of the recipe page, and cooking mode |
+| `components/frame/` | What surrounds the pages: top bar, search field, timers |
+| `components/shared/` | Components for any page |
+| `model/` | Scaled recipe, timers and how values are written |
+| `browser/` | Addresses, history, API requests, screen size and theme |
+
+`model/` and `browser/` don't import each other. The source files of `cooklang/src` are in no
+folders, because all of them are behind the one function `parseRecipe`. Its folder `sample-tests/` has
+only the tests that run the whole parser on the files in `test-data`.
+
 ## From file to page
 
 1. A page such as `/recipes/Italian/Risotto.cook` gets the same `index.html` as every other. The
    frontend picks the page from the address and asks the API for its data (`web/src/app.tsx`,
-   `web/src/use-api.ts`). Each navigation makes a new page, inside a frame that stays: the top bar,
-   the search field and the timers (`web/src/components/layout.tsx`).
-2. On each API request, the route asks `RecipeDirectory` (`server/src/recipe-directory.ts`) once.
-   That first lists the whole recipe directory (`server/src/directory-listing.ts`), without names
-   that start with a dot, empty folders and symbolic links that lead outside. The path of the
-   request is only looked up in this list and never reaches the file system. The rules for the
-   names of photos are here too.
-3. It then reads the recipes that the answer needs (`server/src/recipe-reader.ts`): one for a
-   recipe page, those of the folder for a folder page, all for a search. The reader keeps the
-   parsed recipes in memory and reads a file again only when its size, times or inode have changed.
+   `web/src/browser/use-api.ts`). Each navigation makes a new page, inside a frame that stays: the
+   top bar, the search field and the timers (`web/src/components/frame/layout.tsx`).
+2. On each API request, the route asks `RecipeDirectory`
+   (`server/src/recipe-directory/recipe-directory.ts`) once. That first lists the whole recipe
+   directory (`server/src/recipe-directory/directory-listing.ts`), without names that start with a
+   dot, empty folders and symbolic links that lead outside. The path of the request is only looked
+   up in this list and never reaches the file system. The rules for the names of photos are here
+   too.
+3. It then reads the recipes that the answer needs (`server/src/recipe-directory/recipe-reader.ts`):
+   one for a recipe page, those of the folder for a folder page, all for a search. The reader keeps
+   the parsed recipes in memory and reads a file again only when its size, times or inode have
+   changed.
 4. `parseRecipe` from `cooklang` splits off the information block and turns the rest into
    sections, steps and notes. The server reads the information block with the `yaml` package
-   (`server/src/information-block.ts`).
-5. The server builds the response (`server/src/responses.ts`). It adds photos, looks up recipe
-   references and adds up the ingredient list. Amounts stay as written.
-6. The browser scales the recipe to the chosen servings (`web/src/scaled-recipe.ts`) and shows the
-   page. Each amount is scaled and rounded by `web/src/scaling.ts`.
+   (`server/src/recipe-directory/information-block.ts`).
+5. The server builds the response (`server/src/responses/responses.ts`). It adds photos, looks up
+   recipe references and adds up the ingredient list. Amounts stay as written.
+6. The browser scales the recipe to the chosen servings (`web/src/model/scaled-recipe.ts`) and shows
+   the page. Each amount is scaled and rounded by `web/src/model/scaling.ts`.
 
 A faulty recipe takes the same way. Its response has the error and, if it can be read, the
 text of the file in place of the content, and other recipes are not affected.
@@ -68,8 +98,9 @@ In `localStorage`, per browser and never sent to the server:
 | `timers` | All timers: running with their end time, paused with the time left, or done |
 | `timer-rung` | The end time of the last timer that rang, so that several open tabs ring only once |
 
-The step in cooking mode is kept in the history entry of the browser (`web/src/page-history.ts`),
-so it survives a reload. If `localStorage` is blocked, the app works without keeping the values above.
+The step in cooking mode is kept in the history entry of the browser
+(`web/src/browser/page-history.ts`), so it survives a reload. If `localStorage` is blocked, the app
+works without keeping the values above.
 
 ## Main decisions
 
@@ -83,8 +114,9 @@ so it survives a reload. If `localStorage` is blocked, the app works without kee
 - **Scaling runs in the browser**, so changing the servings needs no request.
 - **No login.** The app is meant for a trusted network.
 - **A reduced icon font.** The full Material Symbols font has over 5 MB. `npm run icons` makes
-  `web/src/fonts/icons.ttf` from it, with only the icons in `web/src/icon-names.ts`. The result is
-  in the repo, so a build doesn't need the font tools.
+  `web/src/fonts/icons.ttf` from it, with only the icons in
+  `web/src/components/shared/icon-names.ts`. The result is in the repo, so a build doesn't need the
+  font tools.
 
 ## Docker image
 

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createServer } from "./server.ts";
+import { createServer } from "./http/server.ts";
 
 const { RECIPES_DIR, PORT = "3000" } = process.env;
 
@@ -10,7 +10,7 @@ const port = Number(PORT);
 if (!Number.isInteger(port) || port < 1 || port > 65535) stop(`PORT must be a port number, not "${PORT}".`);
 
 // Only the development server asks for the API doc page. Its packages are missing in production.
-const beforeRoutes = process.argv.includes("--api-docs") ? (await import("./api-docs.ts")).addApiDocs : undefined;
+const beforeRoutes = process.argv.includes("--api-docs") ? (await import("./http/api-docs.ts")).addApiDocs : undefined;
 
 const webDirectory = fileURLToPath(new URL("../../web/dist", import.meta.url));
 const server = createServer({

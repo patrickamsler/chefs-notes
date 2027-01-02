@@ -28,5 +28,5 @@ In a module:
 
 ## Icons
 
-`web/src/icon-names.ts` lists all icons. After a change there, `npm run icons` makes the icon font
-again. It needs HarfBuzz (`brew install harfbuzz`).
+`web/src/components/shared/icon-names.ts` lists all icons. After a change there, `npm run icons`
+makes the icon font again. It needs HarfBuzz (`brew install harfbuzz`).

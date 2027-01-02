@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { EmptyState } from "../components/empty-state.tsx";
-import { Page, type PageProps } from "../components/layout.tsx";
-import { useApi } from "../use-api.ts";
+import { EmptyState } from "../components/shared/empty-state.tsx";
+import { Page, type PageProps } from "../components/frame/layout.tsx";
+import { useApi } from "../browser/use-api.ts";
 import { NotFoundPage } from "./not-found-page.tsx";
 
 interface ApiPageProps<T> extends Pick<PageProps, "back" | "search"> {

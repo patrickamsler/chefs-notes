@@ -1,7 +1,7 @@
 // Makes the icon font of the app: only the icons in use, in the one style they are shown in.
 // Needs HarfBuzz with FreeType, for example from `brew install harfbuzz`.
 import { execFileSync } from "node:child_process";
-import { ICON_NAMES } from "../web/src/icon-names.ts";
+import { ICON_NAMES } from "../web/src/components/shared/icon-names.ts";
 
 const SOURCE = "node_modules/material-symbols/material-symbols-rounded.woff2";
 const TARGET = "web/src/fonts/icons.ttf";

@@ -1,10 +1,10 @@
 import type { FolderResponse } from "server";
-import { folderAddress, folderApiAddress, parentPath, pathName } from "../addresses.ts";
-import { Breadcrumb } from "../components/breadcrumb.tsx";
-import { CardGrid, FolderCard, RecipeCard } from "../components/cards.tsx";
-import { EmptyState } from "../components/empty-state.tsx";
-import { PageHeading } from "../components/page-heading.tsx";
-import { formatCount } from "../format.ts";
+import { folderAddress, folderApiAddress, parentPath, pathName } from "../browser/addresses.ts";
+import { Breadcrumb } from "../components/shared/breadcrumb.tsx";
+import { CardGrid, FolderCard, RecipeCard } from "../components/shared/cards.tsx";
+import { EmptyState } from "../components/shared/empty-state.tsx";
+import { PageHeading } from "../components/shared/page-heading.tsx";
+import { formatCount } from "../model/format.ts";
 import { ApiPage } from "./api-page.tsx";
 
 /** The page of a folder, or home for the recipe directory itself. */

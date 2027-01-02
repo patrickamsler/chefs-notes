@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Route, Routes, useParams } from "react-router";
-import { PageFrame } from "./components/layout.tsx";
-import { usePageKey } from "./page-history.ts";
+import { PageFrame } from "./components/frame/layout.tsx";
+import { usePageKey } from "./browser/page-history.ts";
 import { FolderPage } from "./pages/folder-page.tsx";
 import { NotFoundPage } from "./pages/not-found-page.tsx";
 import { RecipePage } from "./pages/recipe-page.tsx";
 import { SearchPage } from "./pages/search-page.tsx";
-import { TimersProvider, TimerStore } from "./timers.ts";
+import { TimersProvider, TimerStore } from "./model/timers.ts";
 
 export function App() {
   const [timers] = useState(() => new TimerStore());
