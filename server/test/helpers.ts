@@ -24,9 +24,8 @@ export async function writeFileIn(directory: string, path: string, content: stri
   await writeFile(join(directory, path), content);
 }
 
-/** Opens a recipe directory without a server, or a temporary one with these files. `warnings` are those logged so far. */
-export async function openDirectory(source: string | Record<string, string | Uint8Array>) {
-  const location = typeof source === "string" ? source : await createDirectory(source);
+/** A logger for warnings, and those logged so far. */
+function createLogger() {
   const warnings: string[] = [];
   const stream = new Writable({
     write(line, _encoding, done) {
@@ -34,7 +33,13 @@ export async function openDirectory(source: string | Record<string, string | Uin
       done();
     },
   });
-  const logger = { level: "warn", stream };
+  return { logger: { level: "warn", stream }, warnings };
+}
+
+/** Opens a recipe directory without a server, or a temporary one with these files. */
+export async function openDirectory(source: string | Record<string, string | Uint8Array>) {
+  const location = typeof source === "string" ? source : await createDirectory(source);
+  const { logger, warnings } = createLogger();
   return { directory: new RecipeDirectory(location, fastify({ logger }).log), location, warnings };
 }
 
@@ -60,6 +65,8 @@ export interface TestServer {
   folder(path?: string): Promise<FolderResponse>;
   recipe(path: string): Promise<Recipe>;
   faultyRecipe(path: string): Promise<FaultyRecipe>;
+  /** The warnings logged so far. */
+  warnings: string[];
 }
 
 /** Starts the server on a directory, or on a temporary one with these files. */
@@ -68,7 +75,8 @@ export async function serve(
   webDirectory?: string,
 ): Promise<TestServer> {
   const recipeDirectory = typeof source === "string" ? source : await createDirectory(source);
-  const server = createServer({ recipeDirectory, webDirectory });
+  const { logger, warnings } = createLogger();
+  const server = createServer({ recipeDirectory, webDirectory, logger });
   onTestFinished(() => server.close());
 
   const get: TestServer["get"] = (url, headers = {}) => server.inject({ url, headers });
@@ -80,6 +88,7 @@ export async function serve(
   const getRecipe = (path: string) => getJson<RecipeResponse>(`/api/recipes/${encodePath(path)}`);
   return {
     get,
+    warnings,
     folder: (path) => getJson(path === undefined ? "/api/folders" : `/api/folders/${encodePath(path)}`),
     async recipe(path) {
       const recipe = await getRecipe(path);

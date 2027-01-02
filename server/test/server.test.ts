@@ -53,6 +53,12 @@ test("a faulty recipe is answered with its error", async () => {
   });
 });
 
+test("problems with a recipe are in the log of the server", async () => {
+  const server = await serve({ "a.cook": "---\ntitle: [1]\n---\n" });
+  await server.recipe("a.cook");
+  expect(server.warnings.join()).toContain("title");
+});
+
 test("a search finds recipes, also if the address repeats its words or has none", async () => {
   const server = await serve(DESIGN);
   const search = async (parameters: string) => {

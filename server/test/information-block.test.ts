@@ -6,17 +6,14 @@ function read(yaml: string) {
   return readInformation({ text: `${yaml}\n`, line: 2 });
 }
 
-function informationOf(yaml: string): Information {
+/** Reads an information block that is expected to have no error. */
+function readValid(yaml: string) {
   const result = read(yaml);
   if (!result.ok) throw new Error(result.error.kind);
-  return result.information;
+  return result;
 }
 
-function problemsOf(yaml: string): string[] {
-  const result = read(yaml);
-  if (!result.ok) throw new Error(result.error.kind);
-  return result.problems;
-}
+const informationOf = (yaml: string): Information => readValid(yaml).information;
 
 test("without an information block there is no information and no problem", () => {
   expect(readInformation(null)).toEqual({
@@ -92,8 +89,9 @@ test("only a web address in the source is a link", () => {
 });
 
 test("a value of the wrong kind is a problem, and the others are still read", () => {
-  expect(informationOf("title: [1]\ndescription: Good")).toMatchObject({ title: null, description: "Good" });
-  expect(problemsOf("title: [1]\ndescription: Good")).toEqual([expect.stringContaining("title")]);
+  const { information, problems } = readValid("title: [1]\ndescription: Good");
+  expect(information).toMatchObject({ title: null, description: "Good" });
+  expect(problems).toEqual([expect.stringContaining("title")]);
 });
 
 test("invalid YAML is an error with its line in the file", () => {

@@ -1,12 +1,13 @@
 import { join } from "node:path";
 import { expect, test } from "vitest";
 import type { Recipe, RecipeSection, StepItem } from "../src/api-types.ts";
+import type { RecipeEntry } from "../src/recipe-directory.ts";
 import { toFolderResponse, toRecipeCard, toRecipeResponse } from "../src/responses.ts";
 import { openDirectory, readEntry, TEST_DATA, toLine } from "./helpers.ts";
 
-/** Converts a recipe that is expected not to be faulty. */
-async function convert(text: string): Promise<Recipe> {
-  const response = toRecipeResponse(await readEntry(text));
+/** Converts a recipe that is expected not to be faulty, or one with this text. */
+async function convert(source: string | RecipeEntry): Promise<Recipe> {
+  const response = toRecipeResponse(typeof source === "string" ? await readEntry(source) : source);
   if (response.faulty) throw new Error(`Faulty: ${JSON.stringify(response.error)}`);
   return response;
 }
@@ -44,6 +45,19 @@ test("a recipe without an information block uses the file name", async () => {
   });
 });
 
+test("a recipe and its card have what the information block says", async () => {
+  const entry = await readEntry(
+    "---\ntitle: Soup\ndescription: Good\ntags: quick\nservings: 2\ntime: 1h\nsource: Grandma\n---\n",
+  );
+  const shared = { title: "Soup", description: "Good", tags: ["quick"], servings: 2 };
+  expect(await convert(entry)).toMatchObject({
+    ...shared,
+    time: { total: 60, prep: null, cook: null },
+    source: { text: "Grandma", url: null },
+  });
+  expect(toRecipeCard(entry)).toMatchObject(shared);
+});
+
 test("steps are numbered in each section, and those before the first stand in one without a name", async () => {
   const recipe = await convert("Boil.\n\n== Tea ==\n\nAdd.\n\nStir.\n\n> Hot.\n\n== Empty ==\n");
   expect(recipe.sections.map(outline)).toEqual([
@@ -60,20 +74,19 @@ test("step photos are counted across the whole recipe", async () => {
     "a.1.jpg": "",
     "a.3.jpg": "",
   });
-  const recipe = toRecipeResponse((await directory.readRecipe("a.cook"))!);
-  if (recipe.faulty) throw new Error("Faulty");
+  const recipe = await convert((await directory.readRecipe("a.cook"))!);
   const photos = recipe.sections.map(({ blocks }) => blocks.map((block) => block.type === "step" && block.photo));
   expect(photos).toEqual([["a.1.jpg"], [null, "a.3.jpg"]]);
 });
 
 test("ingredients are added up in each section that has some, and the steps keep what is written", async () => {
-  const recipe = await convert("@oil{1%tbsp} @oil{2%tbsp}\n\n== Next ==\n\n@oil{1%tbsp}\n\n== Empty ==\n");
+  const recipe = await convert("@oil{1%tbsp} @oil{2%tbsp}\n\n== Next ==\n\n@?oil{=1%tbsp}(warm)\n\n== Empty ==\n");
   expect(recipe.ingredients.map(({ section, ingredients }) => [section, ingredients.map(toLine)])).toEqual([
     [null, ["oil: 3 tbsp"]],
-    ["Next", ["oil: 1 tbsp"]],
+    ["Next", ["oil, warm, optional: =1 tbsp"]],
   ]);
   const ingredients = itemsOf(recipe).filter((item) => item.type === "ingredient");
-  expect(ingredients.map(toLine)).toEqual(["oil: 1 tbsp", "oil: 2 tbsp", "oil: 1 tbsp"]);
+  expect(ingredients.map(toLine)).toEqual(["oil: 1 tbsp", "oil: 2 tbsp", "oil, warm, optional: =1 tbsp"]);
 });
 
 test("cookware is listed once", async () => {
@@ -89,8 +102,7 @@ test("a recipe reference has the name and the path of its recipe", async () => {
     "a.cook": "@./Sauces/Red.cook{1%l} @./Sauces/Missing{} @Sauces/Red{}",
     "Sauces/Red.cook": "",
   });
-  const recipe = toRecipeResponse((await directory.readRecipe("a.cook"))!);
-  if (recipe.faulty) throw new Error("Faulty");
+  const recipe = await convert((await directory.readRecipe("a.cook"))!);
   const ingredients = itemsOf(recipe).filter((item) => item.type === "ingredient");
   expect(ingredients.map(({ name, recipe }) => [name, recipe])).toEqual([
     ["Red", "Sauces/Red.cook"],
@@ -127,7 +139,10 @@ test("names that differ only in case or accents are sorted by their path", async
     "2.cook": "---\ntitle: apfel\n---\n",
     "3.cook": "---\ntitle: Apfel\n---\n",
   });
-  const { recipes } = toFolderResponse((await directory.readFolder(""))!);
+  const folder = (await directory.readFolder(""))!;
+  // In the opposite order, so that only sorting can put them right.
+  const reversed = folder.recipes.toSorted((a, b) => (a.path < b.path ? 1 : -1));
+  const { recipes } = toFolderResponse({ ...folder, recipes: reversed });
   expect(recipes.map(({ path }) => path)).toEqual(["1.cook", "2.cook", "3.cook"]);
 });
 

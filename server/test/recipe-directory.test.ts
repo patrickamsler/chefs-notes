@@ -36,6 +36,8 @@ test("a folder has its own subfolders and recipes, and counts those below it", a
     ],
     recipeCount: 4,
   });
+  const top = (await directory.readFolder(""))!;
+  expect(top.folders.find(({ name }) => name === "Italian")).toMatchObject({ path: "Italian", recipeCount: 4 });
   const { folders } = (await directory.readFolder("Italian"))!;
   expect(folders).toEqual([{ path: "Italian/Desserts", name: "Desserts", recipeCount: 1, photo: null }]);
 });
