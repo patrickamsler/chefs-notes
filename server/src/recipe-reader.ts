@@ -2,8 +2,8 @@ import { readFile, stat } from "node:fs/promises";
 import { type Block, parseRecipe } from "cooklang";
 import type { FastifyBaseLogger } from "fastify";
 import type { FileError } from "./api-types.ts";
+import type { DirectoryListing, File } from "./directory-listing.ts";
 import { type Information, readInformation } from "./information-block.ts";
-import type { File, RecipeDirectory } from "./recipe-directory.ts";
 
 export type RecipeContent =
   { ok: true; information: Information; blocks: Block[] } | { ok: false; error: FileError; text: string | null };
@@ -32,8 +32,8 @@ export class RecipeReader {
   }
 
   /** Forgets the recipes that are gone. */
-  prune(directory: RecipeDirectory): void {
-    for (const path of this.cache.keys()) if (!directory.hasRecipe(path)) this.cache.delete(path);
+  prune(listing: DirectoryListing): void {
+    for (const path of this.cache.keys()) if (!listing.hasRecipe(path)) this.cache.delete(path);
   }
 }
 

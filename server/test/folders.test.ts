@@ -153,6 +153,25 @@ test("a folder photo may have any letter case and every photo format is found", 
   expect(top.recipes.map((recipe) => recipe.photo)).toEqual(["one.jpeg", "two.PNG"]);
 });
 
+test("of a photo in several formats, the preferred one is shown", async () => {
+  const server = await serve({
+    "a.cook": "",
+    "a.webp": "",
+    "a.png": "",
+    "a.jpeg": "",
+    "a.jpg": "",
+    "b.cook": "",
+    "b.webp": "",
+    "b.png": "",
+    "b.jpeg": "",
+    "c.cook": "",
+    "c.webp": "",
+    "c.png": "",
+  });
+  const { recipes } = await server.folder();
+  expect(recipes.map((recipe) => recipe.photo)).toEqual(["a.jpg", "b.jpeg", "c.png"]);
+});
+
 test("symbolic links are followed only inside the recipe directory", async () => {
   const outside = await createDirectory({ "secret.cook": "", "deep/secret.cook": "" });
   const directory = await createDirectory({ "Real/a.cook": "" });

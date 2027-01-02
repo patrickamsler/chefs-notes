@@ -1,4 +1,4 @@
-import { join, posix } from "node:path";
+import { posix } from "node:path";
 import type { Block, Cookware, Ingredient as ParsedIngredient, StepItem as ParsedStepItem } from "cooklang";
 import type {
   FolderResponse,
@@ -9,8 +9,7 @@ import type {
   StepItem,
 } from "./api-types.ts";
 import { addUpIngredients } from "./ingredient-list.ts";
-import { findPhotoNamed, type Folder, type RecipeDirectory, type RecipeEntry } from "./recipe-directory.ts";
-import type { RecipeContent } from "./recipe-reader.ts";
+import type { FolderEntry, RecipeEntry } from "./recipe-directory.ts";
 
 const { compare } = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 
@@ -19,52 +18,38 @@ export function sortBy<T extends { path: string }>(items: T[], getName: (item: T
   return items.toSorted((a, b) => compare(getName(a), getName(b)) || (a.path < b.path ? -1 : 1));
 }
 
-export function toFolderResponse(folder: Folder, recipeDirectoryPath: string, recipes: RecipeCard[]): FolderResponse {
-  const folders = folder.folders.map((child) => ({
-    path: child.path,
-    name: child.name,
-    recipeCount: child.recipeCount,
-    photo: findPhotoNamed(child, "folder")?.path ?? null,
-  }));
+export function toFolderResponse({ path, location, folders, recipes, recipeCount }: FolderEntry): FolderResponse {
   return {
-    path: folder.path,
-    directory: join(recipeDirectoryPath, folder.path),
-    folders: sortBy(folders, (child) => child.name),
-    recipes: sortBy(recipes, (recipe) => recipe.title),
-    recipeCount: folder.recipeCount,
+    path,
+    directory: location,
+    folders: sortBy(folders, (folder) => folder.name),
+    recipes: sortBy(recipes.map(toRecipeCard), (recipe) => recipe.title),
+    recipeCount,
   };
 }
 
-export function toRecipeCard({ file, folder }: RecipeEntry, content: RecipeContent): RecipeCard {
+export function toRecipeCard({ path, name, content, photo }: RecipeEntry): RecipeCard {
   const information = content.ok ? content.information : null;
   return {
-    path: file.path,
+    path,
     faulty: !content.ok,
-    title: information?.title ?? file.name,
+    title: information?.title ?? name,
     description: information?.description ?? null,
     tags: information?.tags ?? [],
     servings: information?.servings ?? null,
-    photo: findPhotoNamed(folder, file.name)?.path ?? null,
+    photo,
   };
 }
 
-export function toRecipeResponse(
-  { file, folder }: RecipeEntry,
-  directory: RecipeDirectory,
-  recipeDirectoryPath: string,
-  content: RecipeContent,
-): RecipeResponse {
-  const { path, name } = file;
+export function toRecipeResponse(recipe: RecipeEntry): RecipeResponse {
+  const { path, name, content, photo } = recipe;
   if (!content.ok) {
     const { error, text } = content;
-    return { path, faulty: true, title: name, file: join(recipeDirectoryPath, path), text, error };
+    return { path, faulty: true, title: name, file: recipe.location, text, error };
   }
 
   const { title, description, tags, servings, time, source } = content.information;
-  const sections = toSections(content.blocks, {
-    findStepPhoto: (number) => findPhotoNamed(folder, `${name}.${number}`)?.path ?? null,
-    findReferenced: (reference) => directory.findReferenced(reference, folder)?.path ?? null,
-  });
+  const sections = toSections(content.blocks, recipe);
   return {
     path,
     faulty: false,
@@ -74,20 +59,14 @@ export function toRecipeResponse(
     servings,
     time,
     source,
-    photo: findPhotoNamed(folder, name)?.path ?? null,
+    photo,
     ingredients: listIngredients(content.blocks),
     cookware: listCookware(sections),
     sections,
   };
 }
 
-interface Lookup {
-  /** `number` counts the steps of the whole recipe, from 1. */
-  findStepPhoto: (number: number) => string | null;
-  findReferenced: (reference: string) => string | null;
-}
-
-function toSections(blocks: Block[], { findStepPhoto, findReferenced }: Lookup): RecipeSection[] {
+function toSections(blocks: Block[], { findStepPhoto, findReferenced }: RecipeEntry): RecipeSection[] {
   let section: RecipeSection = { name: null, blocks: [] };
   const sections = [section];
   let stepsInRecipe = 0;
@@ -114,7 +93,7 @@ function toSections(blocks: Block[], { findStepPhoto, findReferenced }: Lookup):
   return sections.filter(({ name, blocks }) => name !== null || blocks.length > 0);
 }
 
-function toStepItem(item: ParsedStepItem, findReferenced: Lookup["findReferenced"]): StepItem {
+function toStepItem(item: ParsedStepItem, findReferenced: RecipeEntry["findReferenced"]): StepItem {
   if (item.type !== "ingredient") return item;
   const { isRecipeReference, ...ingredient } = item;
   if (!isRecipeReference) return { ...ingredient, recipe: null };

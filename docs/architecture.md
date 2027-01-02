@@ -23,13 +23,14 @@ Node runs the sources of `cooklang` and `server` directly. Only `web` is built, 
    frontend picks the page from the address and asks the API for its data (`web/src/app.tsx`,
    `web/src/use-api.ts`). Each navigation makes a new page, inside a frame that stays: the top bar,
    the search field and the timers (`web/src/components/layout.tsx`).
-2. On each API request, `RecipeDirectory` lists the whole recipe directory
-   (`server/src/recipe-directory.ts`). It leaves out names that start with a dot, empty folders and
-   symbolic links that lead outside. The path of the request is only looked up in this list and
-   never reaches the file system.
-3. `RecipeReader` (`server/src/recipe-reader.ts`) reads the recipes that the answer needs: one for
-   a recipe page, those of the folder for a folder page, all for a search. It keeps the parsed
-   recipes in memory and reads a file again only when its size, times or inode have changed.
+2. On each API request, the route asks `RecipeDirectory` (`server/src/recipe-directory.ts`) once.
+   That first lists the whole recipe directory (`server/src/directory-listing.ts`), without names
+   that start with a dot, empty folders and symbolic links that lead outside. The path of the
+   request is only looked up in this list and never reaches the file system. The rules for the
+   names of photos are here too.
+3. It then reads the recipes that the answer needs (`server/src/recipe-reader.ts`): one for a
+   recipe page, those of the folder for a folder page, all for a search. The reader keeps the
+   parsed recipes in memory and reads a file again only when its size, times or inode have changed.
 4. `parseRecipe` from `cooklang` splits off the information block and turns the rest into
    sections, steps and notes. The server reads the information block with the `yaml` package
    (`server/src/information-block.ts`).
