@@ -11,7 +11,7 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 - `npm run check` runs everything a pull request must pass. Its Playwright run builds the
   frontend, which alone catches broken Sass, and needs a browser:
   `npx playwright install --only-shell chromium`.
-- `npx vitest run test/notes.test.ts`, in the workspace, runs one test file.
+- `npx vitest run src/notes.test.ts`, in the workspace, runs one test file.
 - `npm run dev` serves the app on http://localhost:5173 with the recipes of `test-data/design`.
 - `npm run format` fixes the formatting, except in Markdown, `docs/` and `test-data/`.
 
@@ -19,7 +19,9 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 
 - `cooklang` has no file access and no runtime dependencies.
 - `server` owns the API types, in `src/api-types.ts`; `web` imports only types from it. A new
-  endpoint needs a description in `src/api-docs.ts`; don't add schemas to the routes.
+  endpoint needs a description in `src/http/api-docs.ts`; don't add schemas to the routes.
+- A test file is next to the code it tests. `.dockerignore` keeps tests out of the image by name:
+  `*.test.*`, `test-helpers.*` and `expected-recipes.json`.
 - Web tests open pages with a fake `fetch`, and don't look for class names of a module.
 - `test-data/design` is our own. The other folders in `test-data/` are fixed third-party
   copies, keep them unchanged.

@@ -1,10 +1,10 @@
 import type { SearchResponse } from "server";
-import { searchApiAddress } from "../addresses.ts";
-import { CardGrid, SearchResultCard } from "../components/cards.tsx";
-import { EmptyState } from "../components/empty-state.tsx";
-import { PageHeading } from "../components/page-heading.tsx";
-import { formatCount } from "../format.ts";
-import { useSearchNavigation } from "../page-history.ts";
+import { searchApiAddress } from "../browser/addresses.ts";
+import { CardGrid, SearchResultCard } from "../components/shared/cards.tsx";
+import { EmptyState } from "../components/shared/empty-state.tsx";
+import { PageHeading } from "../components/shared/page-heading.tsx";
+import { formatCount } from "../model/format.ts";
+import { useSearchNavigation } from "../browser/page-history.ts";
 import { ApiPage } from "./api-page.tsx";
 
 const SCOPE = "Search looks at titles, descriptions, tags and ingredients in all folders.";

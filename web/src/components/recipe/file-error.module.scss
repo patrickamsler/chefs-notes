@@ -1,0 +1,76 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+.fileError {
+  display: flex;
+  max-width: 760px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  @include m.type("headline");
+
+  @include m.desktop {
+    @include m.type("display");
+  }
+}
+
+.message {
+  --icon-size: 20px;
+
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 16px;
+  background: var(--kn-error-soft);
+  border-radius: t.$radius-block;
+  color: var(--kn-on-error-soft);
+  font-size: 14px;
+  gap: 12px;
+  line-height: 20px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.file {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.path {
+  @include m.type("body");
+
+  color: var(--kn-text-muted);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.source {
+  padding: 16px 0;
+  background: var(--kn-sunk);
+  border-radius: t.$radius-block;
+  font: 14px/24px t.$font-mono;
+  overflow-x: auto;
+  scrollbar-color: var(--kn-border) transparent;
+  scrollbar-width: none;
+
+  @include m.desktop {
+    scrollbar-width: thin;
+  }
+}
+
+.line {
+  min-height: 24px;
+  padding: 0 20px;
+  white-space: pre;
+}
+
+.bad {
+  background: var(--kn-error-soft);
+  color: var(--kn-on-error-soft);
+}

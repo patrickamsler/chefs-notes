@@ -8,4 +8,6 @@
 !web
 **/node_modules
 **/dist
-**/test
+**/*.test.*
+**/test-helpers.*
+**/expected-recipes.json

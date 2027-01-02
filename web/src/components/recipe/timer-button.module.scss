@@ -1,0 +1,22 @@
+@use "../../styles/tokens" as t;
+@use "../../styles/mixins" as m;
+
+// Time inside a cooking step: starts a timer
+.timerButton {
+  --icon-size: 1em;
+
+  @include m.state-layer;
+
+  display: inline-flex;
+  min-height: 1.35em;
+  align-items: center;
+  padding: 0 0.5em;
+  background: var(--kn-primary);
+  border-radius: t.$radius-control;
+  color: var(--kn-on-primary);
+  font-size: 0.9em;
+  font-weight: 500;
+  gap: 0.25em;
+  line-height: 1.35;
+  white-space: nowrap;
+}

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ICON_NAMES } from "../web/src/icon-names.ts";
+import { ICON_NAMES } from "../web/src/components/shared/icon-names.ts";
 
 test("the icon font is small and has every icon", async ({ page }) => {
   const fontSizes: Promise<number>[] = [];

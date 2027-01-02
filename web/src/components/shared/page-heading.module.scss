@@ -1,0 +1,22 @@
+@use "../../styles/mixins" as m;
+
+.pageHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  @include m.type("headline");
+
+  @include m.desktop {
+    @include m.type("headline-large");
+  }
+}
+
+.count {
+  @include m.type("body");
+
+  color: var(--kn-text-muted);
+  text-wrap: pretty;
+}

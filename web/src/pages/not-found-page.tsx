@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { EmptyState } from "../components/empty-state.tsx";
-import { Page } from "../components/layout.tsx";
+import { EmptyState } from "../components/shared/empty-state.tsx";
+import { Page } from "../components/frame/layout.tsx";
 
 export function NotFoundPage() {
   return (

@@ -1,6 +1,7 @@
 {
-  // No Node or DOM types: the parser must not touch files or the environment.
+  // No Node or DOM types: the parser must not touch files or the environment. Its tests may, see tsconfig.test.json.
   "extends": "../tsconfig.base.json",
   "compilerOptions": { "types": [] },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/test-helpers.ts"]
 }

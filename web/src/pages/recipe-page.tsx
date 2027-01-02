@@ -1,14 +1,14 @@
 import type { Recipe, RecipeResponse } from "server";
-import { folderAddress, parentPath, recipeApiAddress } from "../addresses.ts";
-import { Breadcrumb } from "../components/breadcrumb.tsx";
-import { CookingMode } from "../components/cooking-mode.tsx";
-import { FileError } from "../components/file-error.tsx";
-import { Icon } from "../components/icon.tsx";
-import { IngredientList } from "../components/ingredient-list.tsx";
-import { RecipeHeader } from "../components/recipe-header.tsx";
-import { Steps } from "../components/steps.tsx";
-import { useCookingNavigation } from "../page-history.ts";
-import { useScaledRecipe } from "../scaled-recipe.ts";
+import { folderAddress, parentPath, recipeApiAddress } from "../browser/addresses.ts";
+import { Breadcrumb } from "../components/shared/breadcrumb.tsx";
+import { CookingMode } from "../components/recipe/cooking-mode.tsx";
+import { FileError } from "../components/recipe/file-error.tsx";
+import { Icon } from "../components/shared/icon.tsx";
+import { IngredientList } from "../components/recipe/ingredient-list.tsx";
+import { RecipeHeader } from "../components/recipe/recipe-header.tsx";
+import { Steps } from "../components/recipe/steps.tsx";
+import { useCookingNavigation } from "../browser/page-history.ts";
+import { useScaledRecipe } from "../model/scaled-recipe.ts";
 import { ApiPage } from "./api-page.tsx";
 import styles from "./recipe-page.module.scss";
 
