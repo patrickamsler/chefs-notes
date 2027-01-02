@@ -1,6 +1,7 @@
 import type { SearchResponse, SearchResult } from "../api-types.ts";
 import type { RecipeEntry } from "../recipe-directory/recipe-directory.ts";
-import { listIngredientNames, sortBy, toRecipeCard } from "./responses.ts";
+import { listIngredientNames } from "./ingredient-list.ts";
+import { sortBy, toRecipeCard } from "./responses.ts";
 
 /** Finds the recipes in which every word matches somewhere. Those with all words in the title come first. */
 export function searchRecipes(query: string, recipes: RecipeEntry[]): SearchResponse {

@@ -1,14 +1,6 @@
-import { posix } from "node:path";
-import type { Block, Cookware, Ingredient as ParsedIngredient, StepItem as ParsedStepItem } from "cooklang";
-import type {
-  FolderResponse,
-  IngredientGroup,
-  RecipeCard,
-  RecipeResponse,
-  RecipeSection,
-  StepItem,
-} from "../api-types.ts";
-import { addUpIngredients } from "./ingredient-list.ts";
+import type { Block, Cookware, StepItem as ParsedStepItem } from "cooklang";
+import type { FolderResponse, RecipeCard, RecipeResponse, RecipeSection, StepItem } from "../api-types.ts";
+import { listIngredients, toIngredientName } from "./ingredient-list.ts";
 import type { FolderEntry, RecipeEntry } from "../recipe-directory/recipe-directory.ts";
 
 const { compare } = new Intl.Collator("en", { sensitivity: "base", numeric: true });
@@ -97,53 +89,11 @@ function toStepItem(item: ParsedStepItem, findReferenced: RecipeEntry["findRefer
   if (item.type !== "ingredient") return item;
   const { isRecipeReference, ...ingredient } = item;
   if (!isRecipeReference) return { ...ingredient, recipe: null };
-  return { ...ingredient, name: toRecipeName(item.name), recipe: findReferenced(item.name) };
+  return { ...ingredient, name: toIngredientName(item), recipe: findReferenced(item.name) };
 }
 
 function listItems(section: RecipeSection): StepItem[] {
   return section.blocks.flatMap((block) => (block.type === "step" ? block.items : []));
-}
-
-/** In the order they are mentioned. */
-export function listIngredientNames(blocks: Block[]): string[] {
-  return blocks
-    .flatMap((block) => (block.type === "step" ? block.items : []))
-    .filter((item) => item.type === "ingredient")
-    .map(toIngredientName);
-}
-
-function toIngredientName({ name, isRecipeReference }: ParsedIngredient): string {
-  return isRecipeReference ? toRecipeName(name) : name;
-}
-
-/** The last part of a recipe reference. */
-function toRecipeName(reference: string): string {
-  return posix.basename(reference).replace(/\.cook$/i, "");
-}
-
-function listIngredients(blocks: Block[]): IngredientGroup[] {
-  let group: { section: string | null; written: ParsedIngredient[] } = { section: null, written: [] };
-  const groups = [group];
-  for (const block of blocks) {
-    if (block.type === "section") {
-      group = { section: block.name, written: [] };
-      groups.push(group);
-    } else if (block.type === "step") {
-      group.written.push(...block.items.filter((item) => item.type === "ingredient"));
-    }
-  }
-  return groups
-    .filter(({ written }) => written.length > 0)
-    .map(({ section, written }) => ({
-      section,
-      // Added up by the names as written, because different references can end in the same name.
-      ingredients: addUpIngredients(written).map((ingredient) => ({
-        name: toIngredientName(ingredient),
-        amount: ingredient.amount,
-        preparation: ingredient.preparation,
-        optional: ingredient.optional,
-      })),
-    }));
 }
 
 /** Without repetitions. */

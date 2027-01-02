@@ -27,6 +27,10 @@ _Avoid_: Broken file, invalid recipe
 An ingredient of one Recipe that is itself another Recipe in the collection.
 _Avoid_: Sub-recipe, linked recipe
 
+**Ingredient list**:
+The ingredients of a Recipe, grouped by section, with equal ones added up.
+_Avoid_: Shopping list
+
 ### Servings
 
 **Written servings**:

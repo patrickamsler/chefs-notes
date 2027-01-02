@@ -79,14 +79,11 @@ test("step photos are counted across the whole recipe", async () => {
   expect(photos).toEqual([["a.1.jpg"], [null, "a.3.jpg"]]);
 });
 
-test("ingredients are added up in each section that has some, and the steps keep what is written", async () => {
-  const recipe = await convert("@oil{1%tbsp} @oil{2%tbsp}\n\n== Next ==\n\n@?oil{=1%tbsp}(warm)\n\n== Empty ==\n");
-  expect(recipe.ingredients.map(({ section, ingredients }) => [section, ingredients.map(toLine)])).toEqual([
-    [null, ["oil: 3 tbsp"]],
-    ["Next", ["oil, warm, optional: =1 tbsp"]],
-  ]);
+test("ingredients are added up in the list, and the steps keep what is written", async () => {
+  const recipe = await convert("@oil{1%tbsp} @oil{2%tbsp}");
+  expect(recipe.ingredients.map(({ ingredients }) => ingredients.map(toLine))).toEqual([["oil: 3 tbsp"]]);
   const ingredients = itemsOf(recipe).filter((item) => item.type === "ingredient");
-  expect(ingredients.map(toLine)).toEqual(["oil: 1 tbsp", "oil: 2 tbsp", "oil, warm, optional: =1 tbsp"]);
+  expect(ingredients.map(toLine)).toEqual(["oil: 1 tbsp", "oil: 2 tbsp"]);
 });
 
 test("cookware is listed once", async () => {
@@ -110,12 +107,6 @@ test("a recipe reference has the name and the path of its recipe", async () => {
     // Without the leading dot it is an ordinary ingredient.
     ["Sauces/Red", null],
   ]);
-  expect(recipe.ingredients[0]!.ingredients.map(({ name }) => name)).toEqual(["Red", "Missing", "Sauces/Red"]);
-});
-
-test("references to different recipes of the same name are not added up", async () => {
-  const recipe = await convert("@./A/Stock{1%l} @./B/Stock{2%l} @Stock{3%l} @./A/Stock{4%l}");
-  expect(recipe.ingredients[0]!.ingredients.map(toLine)).toEqual(["Stock: 5 l", "Stock: 2 l", "Stock: 3 l"]);
 });
 
 test("sorting ignores case and accents and reads numbers as numbers", async () => {
