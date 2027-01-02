@@ -1,21 +1,16 @@
 import type { SearchResponse, SearchResult } from "./api-types.ts";
 import type { RecipeEntry } from "./recipe-directory.ts";
-import type { RecipeContent } from "./recipe-reader.ts";
 import { listIngredientNames, sortBy, toRecipeCard } from "./responses.ts";
 
-interface SearchableRecipe {
-  entry: RecipeEntry;
-  content: RecipeContent;
-}
-
 /** Finds the recipes in which every word matches somewhere. Those with all words in the title come first. */
-export function searchRecipes(query: string, recipes: SearchableRecipe[]): SearchResponse {
+export function searchRecipes(query: string, recipes: RecipeEntry[]): SearchResponse {
   const words = toComparable(query).split(/\s+/).filter(Boolean);
   const titleMatches: SearchResult[] = [];
   const otherMatches: SearchResult[] = [];
 
-  for (const { entry, content } of words.length > 0 ? recipes : []) {
-    const card = toRecipeCard(entry, content);
+  for (const recipe of words.length > 0 ? recipes : []) {
+    const { content } = recipe;
+    const card = toRecipeCard(recipe);
     const title = toComparable(card.title);
     const ingredients = content.ok ? toSearchable(listIngredientNames(content.blocks)) : [];
     const tags = toSearchable(card.tags);
