@@ -1,7 +1,53 @@
-import type { Ingredient, Quantity } from "cooklang";
+import { posix } from "node:path";
+import type { Block, Ingredient, Quantity } from "cooklang";
+import type { IngredientGroup } from "../api-types.ts";
+
+/** The ingredients of each section that has some, with equal ones added up. */
+export function listIngredients(blocks: Block[]): IngredientGroup[] {
+  let group: { section: string | null; written: Ingredient[] } = { section: null, written: [] };
+  const groups = [group];
+  for (const block of blocks) {
+    if (block.type === "section") {
+      group = { section: block.name, written: [] };
+      groups.push(group);
+    } else if (block.type === "step") {
+      group.written.push(...block.items.filter((item) => item.type === "ingredient"));
+    }
+  }
+  return groups
+    .filter(({ written }) => written.length > 0)
+    .map(({ section, written }) => ({
+      section,
+      // Added up by the names as written, because different references can end in the same name.
+      ingredients: addUpIngredients(written).map((ingredient) => ({
+        name: toIngredientName(ingredient),
+        amount: ingredient.amount,
+        preparation: ingredient.preparation,
+        optional: ingredient.optional,
+      })),
+    }));
+}
+
+/** In the order they are mentioned. */
+export function listIngredientNames(blocks: Block[]): string[] {
+  return blocks
+    .flatMap((block) => (block.type === "step" ? block.items : []))
+    .filter((item) => item.type === "ingredient")
+    .map(toIngredientName);
+}
+
+/** As written, or the name of the recipe for a recipe reference. */
+export function toIngredientName({ name, isRecipeReference }: Ingredient): string {
+  return isRecipeReference ? toRecipeName(name) : name;
+}
+
+/** The last part of a recipe reference. */
+function toRecipeName(reference: string): string {
+  return posix.basename(reference).replace(/\.cook$/i, "");
+}
 
 /** Adds up entries that differ only in their quantity. Each stands where it is first mentioned. */
-export function addUpIngredients(ingredients: Ingredient[]): Ingredient[] {
+function addUpIngredients(ingredients: Ingredient[]): Ingredient[] {
   const entries = new Map<string, Ingredient>();
   for (const [index, ingredient] of ingredients.entries()) {
     const { name, amount, preparation, optional } = ingredient;
