@@ -1,17 +1,18 @@
 import { Fragment } from "react";
 import { Link } from "react-router";
-import type { Note as NoteBlock, NoteRun, RecipeSection, Step as StepBlock, StepItem } from "server";
+import type { Note as NoteBlock, NoteRun, Step as StepBlock, StepItem } from "server";
 import { photoAddress, recipeAddress } from "../addresses.ts";
 import { formatAmount } from "../format.ts";
+import type { ScaledRecipe } from "../scaled-recipe.ts";
 import { getTimerDuration } from "../timers.ts";
 import { Icon } from "./icon.tsx";
 import { TimerButton } from "./timer-button.tsx";
 import styles from "./steps.module.scss";
 
-export function Steps({ sections }: { sections: RecipeSection[] }) {
+export function Steps({ recipe }: { recipe: ScaledRecipe }) {
   return (
     <div className={styles.steps}>
-      {sections.map(({ name, blocks }, index) => (
+      {recipe.sections.map(({ name, blocks }, index) => (
         <section key={index} className={styles.stepSection}>
           {name !== null && <h2 className={styles.title}>{name}</h2>}
           {blocks.map((block, index) =>

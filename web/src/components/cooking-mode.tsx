@@ -1,8 +1,6 @@
-import type { Recipe } from "server";
 import { useCookingNavigation } from "../page-history.ts";
-import type { CookingStep } from "../cooking-steps.ts";
 import { formatServings } from "../format.ts";
-import type { Servings } from "../servings.ts";
+import type { CookingStep, ScaledRecipe, Servings } from "../scaled-recipe.ts";
 import { useTimerStore } from "../timers.ts";
 import { CookingBar } from "./app-bar.tsx";
 import { Icon } from "./icon.tsx";
@@ -13,16 +11,16 @@ import { TimerTray } from "./timer-tray.tsx";
 import styles from "./cooking-mode.module.scss";
 
 interface CookingModeProps {
-  /** With its amounts already scaled to `servings`. */
-  recipe: Recipe;
-  servings: Servings;
-  /** All steps of the recipe, at least one. */
-  steps: CookingStep[];
-  /** The step to show, counted from 1. */
-  current: number;
+  /** With at least one step. */
+  recipe: ScaledRecipe;
+  /** The step to show, counted in the whole recipe from 1. After the last one, the last one is shown. */
+  step: number;
 }
 
-export function CookingMode({ recipe, servings, steps, current }: CookingModeProps) {
+export function CookingMode({ recipe, step: requestedStep }: CookingModeProps) {
+  const { servings, steps } = recipe;
+  // The recipe may have fewer steps than when its timer was started.
+  const current = Math.min(requestedStep, steps.length);
   const { open, close } = useCookingNavigation();
   const { step, section, sectionSteps, notes } = steps[current - 1]!;
   const timers = useTimerStore();
