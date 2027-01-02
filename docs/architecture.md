@@ -42,7 +42,7 @@ Tests of the whole app in a real browser are in `e2e`.
 | `browser/` | Addresses, history, API requests, screen size and theme |
 
 `model/` and `browser/` don't import each other. The source files of `cooklang/src` are in no
-folders, because all of them are behind the one function `parseRecipe`. Its folder `samples/` has
+folders, because all of them are behind the one function `parseRecipe`. Its folder `sample-tests/` has
 only the tests that run the whole parser on the files in `test-data`.
 
 ## From file to page
