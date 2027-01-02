@@ -2,7 +2,6 @@ import type { SearchResponse } from "server";
 import { searchApiAddress } from "../addresses.ts";
 import { CardGrid, SearchResultCard } from "../components/cards.tsx";
 import { EmptyState } from "../components/empty-state.tsx";
-import { PageLayout } from "../components/layout.tsx";
 import { PageHeading } from "../components/page-heading.tsx";
 import { formatCount } from "../format.ts";
 import { useSearchNavigation } from "../page-history.ts";
@@ -13,10 +12,10 @@ const SCOPE = "Search looks at titles, descriptions, tags and ingredients in all
 export function SearchPage() {
   const { query: typed, leave } = useSearchNavigation();
   return (
-    <ApiPage<SearchResponse> address={searchApiAddress(typed.trim())} mobileSearch>
+    <ApiPage<SearchResponse> address={searchApiAddress(typed.trim())} search="everywhere" title={() => "Search"}>
       {/* Until the response to a changed text arrives, the page shows the results of the text before. */}
       {({ query, recipes }) => (
-        <PageLayout title="Search" mobileSearch>
+        <>
           <PageHeading
             title="Search"
             count={query === "" ? undefined : `${formatCount(recipes.length, "recipe")} in all folders`}
@@ -36,7 +35,7 @@ export function SearchPage() {
               ))}
             </CardGrid>
           )}
-        </PageLayout>
+        </>
       )}
     </ApiPage>
   );

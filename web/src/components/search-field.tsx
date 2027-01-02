@@ -1,13 +1,10 @@
-import { type ChangeEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useSearchNavigation } from "../page-history.ts";
+import { type ChangeEvent, useLayoutEffect, useRef, useState } from "react";
+import { usePageKey, useSearchNavigation } from "../page-history.ts";
 import { Icon } from "./icon.tsx";
 import styles from "./search-field.module.scss";
 
 /** How long typing must pause before the search page follows, in milliseconds. */
 const TYPING_PAUSE = 150;
-
-/** Set when the field opens another page, whose own field then goes on in its place. */
-let isHandingOver = false;
 
 interface SearchFieldProps {
   /** For the top bar. */
@@ -16,18 +13,21 @@ interface SearchFieldProps {
 
 export function SearchField({ bar = false }: SearchFieldProps) {
   const { query, isSearchPage, search, leave } = useSearchNavigation();
+  const pageKey = usePageKey();
   const [text, setText] = useState(query);
   const input = useRef<HTMLInputElement>(null);
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** Whether this field is what opens the next page. */
+  const isOpening = useRef(false);
 
+  // The field outlives the page. On another one it starts anew, unless it opened that page itself.
   useLayoutEffect(() => {
-    if (!isHandingOver) return;
-    isHandingOver = false;
-    input.current?.focus();
-    input.current?.setSelectionRange(query.length, query.length);
-    // Only when the field appears.
-  }, []);
-  useEffect(() => () => clearTimeout(pause.current), []);
+    setText(query);
+    if (!isOpening.current) input.current?.blur();
+    isOpening.current = false;
+    return () => clearTimeout(pause.current);
+    // Only when another page opens, not when its text changes.
+  }, [pageKey]);
 
   const change = ({ target: { value } }: ChangeEvent<HTMLInputElement>) => {
     setText(value);
@@ -35,8 +35,8 @@ export function SearchField({ bar = false }: SearchFieldProps) {
     if (isSearchPage) {
       pause.current = setTimeout(() => search(value), TYPING_PAUSE);
     } else if (/[\p{L}\p{N}]/u.test(value)) {
-      // Until then it may be a dead key, such as "´" for "é", and leaving this field would break it off.
-      isHandingOver = true;
+      // Until then it may be a dead key, such as "´" for "é", which is nothing to search for yet.
+      isOpening.current = true;
       search(value);
     }
   };
@@ -45,7 +45,7 @@ export function SearchField({ bar = false }: SearchFieldProps) {
     setText("");
     input.current?.focus();
     if (!isSearchPage) return;
-    isHandingOver = true;
+    isOpening.current = true;
     leave();
   };
 

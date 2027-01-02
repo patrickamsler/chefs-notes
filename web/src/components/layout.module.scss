@@ -26,6 +26,12 @@
   }
 }
 
+// Mobile only. Together with the padding of .page, its gap below is the same as
+// between the elements of the page.
+.search {
+  padding: 16px 16px 12px;
+}
+
 .page {
   display: flex;
   max-width: t.$page-max-width;

@@ -3,7 +3,6 @@ import { folderAddress, folderApiAddress, parentPath, pathName } from "../addres
 import { Breadcrumb } from "../components/breadcrumb.tsx";
 import { CardGrid, FolderCard, RecipeCard } from "../components/cards.tsx";
 import { EmptyState } from "../components/empty-state.tsx";
-import { PageLayout } from "../components/layout.tsx";
 import { PageHeading } from "../components/page-heading.tsx";
 import { formatCount } from "../format.ts";
 import { ApiPage } from "./api-page.tsx";
@@ -13,12 +12,13 @@ export function FolderPage({ path }: { path: string }) {
   const isHome = path === "";
   const back = isHome ? undefined : folderAddress(parentPath(path));
   return (
-    <ApiPage<FolderResponse> address={folderApiAddress(path)} back={back} mobileSearch>
-      {(folder) => (
-        <PageLayout back={back} title={isHome ? undefined : pathName(path)} mobileSearch>
-          <FolderContent folder={folder} />
-        </PageLayout>
-      )}
+    <ApiPage<FolderResponse>
+      address={folderApiAddress(path)}
+      back={back}
+      search="everywhere"
+      title={() => (isHome ? undefined : pathName(path))}
+    >
+      {(folder) => <FolderContent folder={folder} />}
     </ApiPage>
   );
 }

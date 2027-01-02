@@ -1,10 +1,10 @@
 import { Link } from "react-router";
 import { EmptyState } from "../components/empty-state.tsx";
-import { Layout } from "../components/layout.tsx";
+import { Page } from "../components/layout.tsx";
 
 export function NotFoundPage() {
   return (
-    <Layout back="/" title="Page not found">
+    <Page back="/" title="Page not found" fullWidth>
       <EmptyState
         wholePage
         icon="search_off"
@@ -15,6 +15,6 @@ export function NotFoundPage() {
           All recipes
         </Link>
       </EmptyState>
-    </Layout>
+    </Page>
   );
 }

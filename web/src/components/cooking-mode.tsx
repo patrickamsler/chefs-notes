@@ -7,7 +7,7 @@ import { useTimerStore } from "../timers.ts";
 import { CookingBar } from "./app-bar.tsx";
 import { Icon } from "./icon.tsx";
 import { IngredientRow } from "./ingredient-list.tsx";
-import { AppFrame } from "./layout.tsx";
+import { FrameReplacement } from "./layout.tsx";
 import { Note, StepPhoto, StepText } from "./steps.tsx";
 import { TimerTray } from "./timer-tray.tsx";
 import styles from "./cooking-mode.module.scss";
@@ -30,7 +30,7 @@ export function CookingMode({ recipe, servings, steps, current }: CookingModePro
   const ingredients = step.items.filter((item) => item.type === "ingredient");
 
   return (
-    <AppFrame title={recipe.title}>
+    <FrameReplacement>
       <CookingBar title={recipe.title} servings={describeServings(servings)} close={close} />
       <CookingProgress steps={steps} current={current} />
       {/* The key makes each step start at the top. */}
@@ -89,7 +89,7 @@ export function CookingMode({ recipe, servings, steps, current }: CookingModePro
           </button>
         )}
       </div>
-    </AppFrame>
+    </FrameReplacement>
   );
 }
 
