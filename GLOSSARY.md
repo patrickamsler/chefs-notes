@@ -54,3 +54,19 @@ A picture belonging to one step of a Recipe, numbered by that step's position in
 
 **Folder photo**:
 The picture that represents a Folder, stored inside it under the name `folder`.
+
+### Sync
+
+**Sync**:
+Bringing the Recipe directory and the Git server to the same state, started by a person.
+_Avoid_: Pull, push, update
+
+**Git server**:
+Where the shared copy of the Recipe directory's repository is kept.
+_Avoid_: Remote, origin
+
+**Waiting changes**:
+Differences between the Recipe directory and the Git server that the next Sync would exchange.
+
+**Conflict**:
+Changes to the same file on both sides that can't be combined. It stops the Sync.

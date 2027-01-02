@@ -39,6 +39,25 @@ The agreed behaviour. If the code does something else, check whether it is a bug
 - If an ingredient matches, the card shows the first match. A matching tag is highlighted and always visible.
 - Cards show up to three tags, then “+2” for the rest.
 
+## Sync with git
+
+Not built yet, see [#40](https://github.com/patrickamsler/chefs-notes/issues/40).
+
+- The sync button shows only if the recipe folder is a git repository with a git server and the app may write to it. Cooking mode doesn’t have it.
+- There is also no button if the recipe folder is only part of a larger repository, or if the repository uses Git LFS or submodules. The server log says why.
+- One click does everything: it saves the changes made in the recipe folder as a commit, gets the changes from the git server and sends yours. Files that `.gitignore` excludes are left out.
+- Syncing only happens on a click, never by itself.
+- A dot on the button means changes are waiting, in the recipe folder or on the git server. The app checks this when it opens and every 5 minutes. The check changes no files and shows no message if it fails.
+- While a sync runs, the icon turns and can’t be clicked. A click in another browser at the same moment joins the running sync.
+- Afterwards “Recipes synced” shows for 4 seconds, or “Already up to date” if there was nothing to do. The open page shows the new recipes at once. Other browsers follow at their next check, without a message.
+- If it fails, “Sync failed” and the reason stay until you close the message or try again. The dot stays too.
+- The reasons are: “The git server can’t be reached.”, “The git server didn’t accept the sign-in.”, “The git server didn’t accept the changes.”, “The recipe folder can’t be changed.”, “A merge or rebase in the recipe folder isn’t finished.”, “The recipe folder changed during the sync.” and “Something went wrong. The server log has the details.”
+- A failed sync changes no file and sends nothing. The one exception is a file edited in the last moment of a sync: the edit is kept, but the earlier changes may already be sent.
+- Changes to different parts of a recipe are combined. If git can’t do that, the sync stops, no file is changed and “Sync stopped” lists the files.
+- A recipe open in cooking mode stays as it is until you leave cooking mode. The message waits until then too.
+- Messages sit above the timers and never cover them.
+- After a reload, a running sync goes on and still shows its result. A message that was already showing is gone.
+
 ## Recipe file
 
 - Without a title in the file, the file name is used.
