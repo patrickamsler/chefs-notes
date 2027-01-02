@@ -1,19 +1,13 @@
 import { Fragment } from "react";
-import type { Cookware, Ingredient, Recipe } from "server";
+import type { Cookware, Ingredient } from "server";
 import { formatAmount, formatCount, formatServings } from "../format.ts";
 import type { IconName } from "../icon-names.ts";
-import type { Servings } from "../servings.ts";
+import type { ScaledRecipe, Servings } from "../scaled-recipe.ts";
 import { Icon } from "./icon.tsx";
 import styles from "./ingredient-list.module.scss";
 
-interface IngredientListProps {
-  /** With its amounts already scaled to `servings`. */
-  recipe: Recipe;
-  servings: Servings;
-}
-
-export function IngredientList({ recipe, servings }: IngredientListProps) {
-  const { ingredients, cookware } = recipe;
+export function IngredientList({ recipe }: { recipe: ScaledRecipe }) {
+  const { ingredients, cookware, servings } = recipe;
   const { isMultiplier, value, written, change } = servings;
   return (
     <aside aria-label="Ingredients" className={`card ${styles.ingredients}`}>

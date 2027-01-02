@@ -8,9 +8,7 @@ import { IngredientList } from "../components/ingredient-list.tsx";
 import { RecipeHeader } from "../components/recipe-header.tsx";
 import { Steps } from "../components/steps.tsx";
 import { useCookingNavigation } from "../page-history.ts";
-import { listCookingSteps } from "../cooking-steps.ts";
-import { scaleRecipe } from "../scaling.ts";
-import { useServings } from "../servings.ts";
+import { useScaledRecipe } from "../scaled-recipe.ts";
 import { ApiPage } from "./api-page.tsx";
 import styles from "./recipe-page.module.scss";
 
@@ -41,16 +39,12 @@ function RecipeBreadcrumb({ recipe }: { recipe: RecipeResponse }) {
 
 /** The recipe page or its cooking mode, which share the servings. */
 function ReadableRecipe({ recipe }: { recipe: Recipe }) {
-  const servings = useServings(recipe);
+  const scaled = useScaledRecipe(recipe);
   const { step, open } = useCookingNavigation();
-  const scaled = scaleRecipe(recipe, servings.value / servings.written);
-  const steps = listCookingSteps(scaled);
+  const canCook = scaled.steps.length > 0;
 
-  if (step !== null && steps.length > 0) {
-    // The recipe may have fewer steps than when its timer was started.
-    return <CookingMode recipe={scaled} servings={servings} steps={steps} current={Math.min(step, steps.length)} />;
-  }
-  const startCooking = steps.length > 0 && (
+  if (step !== null && canCook) return <CookingMode recipe={scaled} step={step} />;
+  const startCooking = canCook && (
     <button type="button" className="button button--filled button--large" onClick={() => open(recipe.path, 1)}>
       <Icon name="skillet" />
       Start cooking
@@ -61,8 +55,8 @@ function ReadableRecipe({ recipe }: { recipe: Recipe }) {
       <RecipeBreadcrumb recipe={recipe} />
       <RecipeHeader recipe={recipe} action={startCooking} />
       <div className={styles.recipeLayout}>
-        <IngredientList recipe={scaled} servings={servings} />
-        <Steps sections={scaled.sections} />
+        <IngredientList recipe={scaled} />
+        <Steps recipe={scaled} />
       </div>
     </>
   );

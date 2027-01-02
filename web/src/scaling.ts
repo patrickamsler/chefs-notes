@@ -1,4 +1,4 @@
-import type { Amount, Ingredient, Quantity, Recipe } from "server";
+import type { Amount, Quantity } from "server";
 
 /** Every other unit, and an amount without one, is countable. */
 const MEASURED_UNITS = new Set(
@@ -15,26 +15,6 @@ const FRACTIONS = [
 
 /** Wide enough for a third written as 0.33, also when it is doubled. */
 const FRACTION_TOLERANCE = 0.01;
-
-/** Scales the ingredient list and the ingredients of the steps. Times and cookware stay as they are. */
-export function scaleRecipe(recipe: Recipe, factor: number): Recipe {
-  const scale = <T extends Ingredient>(ingredient: T): T => ({
-    ...ingredient,
-    amount: ingredient.amount && scaleAmount(ingredient.amount, factor),
-  });
-  return {
-    ...recipe,
-    ingredients: recipe.ingredients.map((group) => ({ ...group, ingredients: group.ingredients.map(scale) })),
-    sections: recipe.sections.map((section) => ({
-      ...section,
-      blocks: section.blocks.map((block) =>
-        block.type === "step"
-          ? { ...block, items: block.items.map((item) => (item.type === "ingredient" ? scale(item) : item)) }
-          : block,
-      ),
-    })),
-  };
-}
 
 /** Scales and rounds an amount. With a factor of 1 it stays as written. */
 export function scaleAmount(amount: Amount, factor: number): Amount {

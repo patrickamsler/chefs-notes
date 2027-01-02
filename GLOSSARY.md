@@ -27,6 +27,18 @@ _Avoid_: Broken file, invalid recipe
 An ingredient of one Recipe that is itself another Recipe in the collection.
 _Avoid_: Sub-recipe, linked recipe
 
+### Servings
+
+**Written servings**:
+The number of servings that a Recipe's file gives. It may give none.
+
+**Chosen servings**:
+The number of servings someone wants to cook, kept per Recipe in the browser. For a Recipe without Written servings, it is how many times to make it.
+
+**Scaled recipe**:
+A Recipe with its amounts adjusted to the Chosen servings. It is still called that when they equal the Written servings and nothing changes.
+_Avoid_: Adjusted recipe, converted recipe
+
 ### Photos
 
 **Recipe photo**:

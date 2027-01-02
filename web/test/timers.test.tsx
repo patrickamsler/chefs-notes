@@ -163,6 +163,21 @@ test("timers run on other pages, and tapping one opens cooking mode at its step"
   expect(await screen.findByRole("heading", { level: 1, name: "Panzanella" })).toBeTruthy();
 });
 
+test("a timer of a step that is gone opens the last step of the recipe", async () => {
+  const steps = [1, 2, 3, 4, 5].map((minutes, index) => step([time(number(minutes))], { number: index + 1 }));
+  await openCooking({ ...salad, sections: [{ name: null, blocks: steps }] });
+  for (let i = 1; i < 5; i++) click("Next step");
+  click("Start timer, 5 minutes");
+
+  answer("/api/recipes/Salad.cook", recipe({ ...salad, sections: [{ name: null, blocks: steps.slice(0, 3) }] }));
+  await reload();
+  click("Go to Panzanella, step 5");
+  expect(await screen.findByText("Step 3 of 3")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Finish" })).toBeTruthy();
+  click("Previous");
+  expect(screen.getByText("Step 2 of 3")).toBeTruthy();
+});
+
 test("a finished timer rings once and stays until it is removed", async () => {
   await openCooking();
   click("Start timer, 8–10 minutes");
