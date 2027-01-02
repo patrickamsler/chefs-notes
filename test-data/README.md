@@ -1,7 +1,7 @@
 # Test data
 
-`design` is our own: the sample recipes shown in the pictures of `docs/design`, and the
-recipe directory for `npm run dev`. The photos are placeholders.
+`design` is our own: sample recipes that cover the app's cases, and the recipe directory for
+`npm run dev`. The photos are placeholders.
 
 The other folders are fixed copies of third-party Cooklang files, fetched on 2026-12-30.
 Don't change them. Each holds the MIT licence notice of its source.

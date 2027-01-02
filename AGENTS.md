@@ -4,7 +4,7 @@ Chef's Notes is a read-only web app for browsing and cooking from a directory of
 Cooklang recipes (`.cook` files). It never writes to that directory.
 
 When sources disagree: the user's prompts and the code first, then the spec, then
-`docs/design`.
+`docs/behaviour.md`.
 
 ## Commands
 
@@ -21,8 +21,8 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 - `server` owns the API types, in `src/api-types.ts`; `web` imports only types from it. A new
   endpoint needs a description in `src/api-docs.ts`; don't add schemas to the routes.
 - Web tests open pages with a fake `fetch`, and don't look for class names of a module.
-- `test-data/design` is our own and matches the design pictures. The other folders in
-  `test-data/` are fixed third-party copies, keep them unchanged.
+- `test-data/design` is our own. The other folders in `test-data/` are fixed third-party
+  copies, keep them unchanged.
 
 ## Docs — read the one matching your task
 
@@ -31,9 +31,8 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 - Naming a domain concept: `GLOSSARY.md`
 - Parser work: `docs/adr/0001-own-cooklang-parser.md` and the
   [Cooklang grammar](https://github.com/cooklang/spec/blob/main/EBNF.md)
-- Scaling, rounding, timers, cooking mode: `docs/design/behaviour.md`
-- UI work: `docs/design/README.md`, which maps screens, styles and components
-- Writing Sass or class names, adding an icon: `docs/styling.md`
+- Scaling, rounding, timers, cooking mode: `docs/behaviour.md`
+- UI work, writing Sass or class names, adding an icon: `docs/styling.md`
 - Publishing a version: `docs/releasing.md`; changing the `Dockerfile`: the Docker section of
   `docs/architecture.md`
 

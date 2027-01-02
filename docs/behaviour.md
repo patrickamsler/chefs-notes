@@ -1,6 +1,6 @@
 # How the app behaves
 
-Things the pictures don’t show. This is the agreed behaviour of the prototype.
+The agreed behaviour. If the code does something else, check whether it is a bug.
 
 ## Servings and amounts
 
