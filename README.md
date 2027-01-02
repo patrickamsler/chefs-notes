@@ -3,6 +3,11 @@
 A read-only web app for browsing and cooking from a directory of
 [Cooklang](https://cooklang.org) recipes (`.cook` files).
 
+<p>
+  <img src="docs/images/recipe-page.png" height="420" alt="A recipe page with its photo, ingredients and steps" />
+  <img src="docs/images/cooking-mode.png" height="420" alt="Cooking mode on a phone, with a timer running" />
+</p>
+
 It supports these parts of Cooklang:
 
 - **Ingredients and cookware**: listed on the recipe page, with equal ingredients added up.
