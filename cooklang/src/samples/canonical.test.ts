@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
-import type { Amount, NoteRun, StepItem } from "./index.ts";
-import { parsed } from "./test-helpers.ts";
+import type { Amount, NoteRun, StepItem } from "../index.ts";
+import { parsed } from "../test-helpers.ts";
 
 interface CanonicalTest {
   source: string;
@@ -14,7 +14,7 @@ interface CanonicalTest {
 }
 
 const suite: { tests: Record<string, CanonicalTest> } = parse(
-  readFileSync(new URL("../../test-data/spec/canonical.yaml", import.meta.url), "utf8"),
+  readFileSync(new URL("../../../test-data/spec/canonical.yaml", import.meta.url), "utf8"),
 );
 
 describe("the official Cooklang test suite", () => {

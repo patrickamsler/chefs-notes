@@ -1,14 +1,14 @@
 import { globSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
-import { type Amount, type Block, parseRecipe, type Quantity, type StepItem } from "./index.ts";
+import { type Amount, type Block, parseRecipe, type Quantity, type StepItem } from "../index.ts";
 import expectedRecipes from "./expected-recipes.json" with { type: "json" };
-import { parsed } from "./test-helpers.ts";
+import { parsed } from "../test-helpers.ts";
 
 // The expected blocks come from the official CLI (0.43.0), not from this parser. An item is
 // written as [name | amount | (preparation)], and the formatting of notes is left out.
 
-const root = fileURLToPath(new URL("../../", import.meta.url));
+const root = fileURLToPath(new URL("../../../", import.meta.url));
 const read = (path: string) => readFileSync(root + path, "utf8");
 const faultyRecipe = "test-data/design/Basics/Vegetable Stock.cook";
 
