@@ -9,7 +9,14 @@ import type {
   StepItem,
 } from "./api-types.ts";
 import { addUpIngredients } from "./ingredient-list.ts";
-import { findPhotoNamed, type Folder, type RecipeDirectory, type RecipeEntry } from "./recipe-directory.ts";
+import {
+  findFolderPhoto,
+  findRecipePhoto,
+  findStepPhoto,
+  type Folder,
+  type RecipeDirectory,
+  type RecipeEntry,
+} from "./recipe-directory.ts";
 import type { RecipeContent } from "./recipe-reader.ts";
 
 const { compare } = new Intl.Collator("en", { sensitivity: "base", numeric: true });
@@ -24,7 +31,7 @@ export function toFolderResponse(folder: Folder, recipeDirectoryPath: string, re
     path: child.path,
     name: child.name,
     recipeCount: child.recipeCount,
-    photo: findPhotoNamed(child, "folder")?.path ?? null,
+    photo: findFolderPhoto(child)?.path ?? null,
   }));
   return {
     path: folder.path,
@@ -35,7 +42,8 @@ export function toFolderResponse(folder: Folder, recipeDirectoryPath: string, re
   };
 }
 
-export function toRecipeCard({ file, folder }: RecipeEntry, content: RecipeContent): RecipeCard {
+export function toRecipeCard(entry: RecipeEntry, content: RecipeContent): RecipeCard {
+  const { file } = entry;
   const information = content.ok ? content.information : null;
   return {
     path: file.path,
@@ -44,16 +52,17 @@ export function toRecipeCard({ file, folder }: RecipeEntry, content: RecipeConte
     description: information?.description ?? null,
     tags: information?.tags ?? [],
     servings: information?.servings ?? null,
-    photo: findPhotoNamed(folder, file.name)?.path ?? null,
+    photo: findRecipePhoto(entry)?.path ?? null,
   };
 }
 
 export function toRecipeResponse(
-  { file, folder }: RecipeEntry,
+  entry: RecipeEntry,
   directory: RecipeDirectory,
   recipeDirectoryPath: string,
   content: RecipeContent,
 ): RecipeResponse {
+  const { file, folder } = entry;
   const { path, name } = file;
   if (!content.ok) {
     const { error, text } = content;
@@ -62,7 +71,7 @@ export function toRecipeResponse(
 
   const { title, description, tags, servings, time, source } = content.information;
   const sections = toSections(content.blocks, {
-    findStepPhoto: (number) => findPhotoNamed(folder, `${name}.${number}`)?.path ?? null,
+    findStepPhoto: (number) => findStepPhoto(entry, number)?.path ?? null,
     findReferenced: (reference) => directory.findReferenced(reference, folder)?.path ?? null,
   });
   return {
@@ -74,7 +83,7 @@ export function toRecipeResponse(
     servings,
     time,
     source,
-    photo: findPhotoNamed(folder, name)?.path ?? null,
+    photo: findRecipePhoto(entry)?.path ?? null,
     ingredients: listIngredients(content.blocks),
     cookware: listCookware(sections),
     sections,

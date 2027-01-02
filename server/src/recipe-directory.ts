@@ -102,8 +102,21 @@ export class RecipeDirectory {
   }
 }
 
+export function findFolderPhoto(folder: Folder): File | undefined {
+  return findPhotoNamed(folder, "folder");
+}
+
+export function findRecipePhoto({ file, folder }: RecipeEntry): File | undefined {
+  return findPhotoNamed(folder, file.name);
+}
+
+/** `number` counts the steps of the whole recipe, from 1. */
+export function findStepPhoto({ file, folder }: RecipeEntry, number: number): File | undefined {
+  return findPhotoNamed(folder, `${file.name}.${number}`);
+}
+
 /** Finds a photo by its name without extension. Letter case only doesn't matter for `folder`. */
-export function findPhotoNamed(folder: Folder, name: string): File | undefined {
+function findPhotoNamed(folder: Folder, name: string): File | undefined {
   const toComparable = (text: string) => (/^folder$/i.test(text) ? "folder" : toKey(text));
   const matches = folder.photos.filter((photo) => toComparable(photo.name) === toComparable(name));
   return matches.sort((a, b) => PHOTO_EXTENSIONS.indexOf(a.extension) - PHOTO_EXTENSIONS.indexOf(b.extension))[0];

@@ -26,7 +26,7 @@ Node runs the sources of `cooklang` and `server` directly. Only `web` is built, 
 2. On each API request, `RecipeDirectory` lists the whole recipe directory
    (`server/src/recipe-directory.ts`). It leaves out names that start with a dot, empty folders and
    symbolic links that lead outside. The path of the request is only looked up in this list and
-   never reaches the file system.
+   never reaches the file system. The rules for the names of photos are here too.
 3. `RecipeReader` (`server/src/recipe-reader.ts`) reads the recipes that the answer needs: one for
    a recipe page, those of the folder for a folder page, all for a search. It keeps the parsed
    recipes in memory and reads a file again only when its size, times or inode have changed.
