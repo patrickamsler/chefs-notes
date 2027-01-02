@@ -20,8 +20,7 @@ When sources disagree: the user's prompts and the code first, then the spec, the
 - `cooklang` has no file access and no runtime dependencies.
 - `server` owns the API types, in `src/api-types.ts`; `web` imports only types from it. A new
   endpoint needs a description in `src/api-docs.ts`; don't add schemas to the routes.
-- Server tests call the API on temporary recipe directories. Web tests open pages with a fake
-  `fetch`, and don't look for class names of a module.
+- Web tests open pages with a fake `fetch`, and don't look for class names of a module.
 - `test-data/design` is our own and matches the design pictures. The other folders in
   `test-data/` are fixed third-party copies, keep them unchanged.
 

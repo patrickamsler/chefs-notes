@@ -3,9 +3,10 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { Writable } from "node:stream";
 import { fileURLToPath } from "node:url";
-import type { LightMyRequestResponse } from "fastify";
+import fastify, { type LightMyRequestResponse } from "fastify";
 import { onTestFinished } from "vitest";
-import type { FaultyRecipe, FolderResponse, Recipe, RecipeResponse } from "../src/api-types.ts";
+import type { FaultyRecipe, FolderResponse, Ingredient, Recipe, RecipeResponse } from "../src/api-types.ts";
+import { RecipeDirectory, type RecipeEntry } from "../src/recipe-directory.ts";
 import { createServer } from "../src/server.ts";
 
 export const TEST_DATA = fileURLToPath(new URL("../../test-data/", import.meta.url));
@@ -23,6 +24,42 @@ export async function writeFileIn(directory: string, path: string, content: stri
   await writeFile(join(directory, path), content);
 }
 
+/** A logger for warnings, and those logged so far. */
+function createLogger() {
+  const warnings: string[] = [];
+  const stream = new Writable({
+    write(line, _encoding, done) {
+      warnings.push(String(line));
+      done();
+    },
+  });
+  return { logger: { level: "warn", stream }, warnings };
+}
+
+/** Opens a recipe directory without a server, or a temporary one with these files. */
+export async function openDirectory(source: string | Record<string, string | Uint8Array>) {
+  const location = typeof source === "string" ? source : await createDirectory(source);
+  const { logger, warnings } = createLogger();
+  return { directory: new RecipeDirectory(location, fastify({ logger }).log), location, warnings };
+}
+
+/** Reads the only recipe of a temporary directory, `Test.cook` with this text. */
+export async function readEntry(text: string): Promise<RecipeEntry> {
+  const { directory } = await openDirectory({ "Test.cook": text });
+  return (await directory.readRecipe("Test.cook"))!;
+}
+
+/** An ingredient as one line, such as "garlic, grated: 1 clove". */
+export function toLine({
+  name,
+  preparation,
+  optional,
+  amount,
+}: Pick<Ingredient, "name" | "preparation" | "optional" | "amount">): string {
+  const written = amount && [amount.fixed ? "=" : "", amount.quantity.text, amount.unit && ` ${amount.unit}`].join("");
+  return `${[name, preparation, optional && "optional"].filter(Boolean).join(", ")}: ${written}`;
+}
+
 export interface TestServer {
   get(url: string, headers?: Record<string, string>): Promise<LightMyRequestResponse>;
   folder(path?: string): Promise<FolderResponse>;
@@ -38,14 +75,8 @@ export async function serve(
   webDirectory?: string,
 ): Promise<TestServer> {
   const recipeDirectory = typeof source === "string" ? source : await createDirectory(source);
-  const warnings: string[] = [];
-  const stream = new Writable({
-    write(line, _encoding, done) {
-      warnings.push(String(line));
-      done();
-    },
-  });
-  const server = createServer({ recipeDirectory, webDirectory, logger: { level: "warn", stream } });
+  const { logger, warnings } = createLogger();
+  const server = createServer({ recipeDirectory, webDirectory, logger });
   onTestFinished(() => server.close());
 
   const get: TestServer["get"] = (url, headers = {}) => server.inject({ url, headers });
